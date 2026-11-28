@@ -1,0 +1,32 @@
+# Long-Horizon (N=100 Turns) Live LLM Cost, Token & Prefix-Cache Curve Telemetry
+# Hardware: Local RX 7900 GRE 16 GiB | llama-server Vulkan | Qwen3-8B-Q4_K_M (reasoning=off, cache_prompt=true)
+# Workload: 100 live foreground turns + 20 live background Delta-Only summary calls (120 total live LLM calls)
+# Pricing Reference: Input CNY 1.08/1M | Cached Input CNY 0.27/1M | Output CNY 4.32/1M
+
+=== SUMMARY ===
+fg_p50_ms=1098.2 | fg_p95_ms=1199.5 | bg_summary_p50_ms=586.3
+fg_max_prompt_tokens=863 (budget_cap=1800) | fg_avg_prompt_tokens=765.3 | T51..100_avg_prompt_tokens=798.3
+fg_prefix_cache_avg_pct=18.4% | T51..100_prefix_cache_pct=16.8%
+total_fg_tokens: in=76531 (cached=14055), out=5491
+total_bg_summary_tokens: in=8961, out=543
+topology_dynamic_promoted_secondary_hubs=5
+T1..10_bounded_cost_cny_full=0.00922
+T1..100_bounded_cost_cny_full=0.11840 (marginal T51..100 = CNY 0.00122/turn)
+T1..100_bounded_cost_cny_with_cache_discount=0.10701 (marginal T51..100 = CNY 0.00111/turn)
+T1..100_naive_unbounded_cost_cny=0.50059 (T100 single-turn input=8594 tok)
+cost_reduction_vs_naive: conservative=76.3% | with_cache_discount=78.6%
+
+=== PER-10-TURN CHECKPOINTS ===
+Turn | FG_In | FG_Cached | Cache% | FG_Out | FG_ms  | Naive_In | Cum_Bounded_Full | Cum_Bounded_Disc | Cum_Naive
+T001 |   246 |         4 |   1.6% |     55 |  910.4 |      246 | CNY      0.00050 | CNY      0.00050 | CNY  0.00050
+T005 |   506 |       166 |  32.8% |     59 | 1018.9 |      582 | CNY      0.00378 | CNY      0.00324 | CNY  0.00344
+T010 |   693 |       166 |  24.0% |     57 | 1051.4 |     1009 | CNY      0.00922 | CNY      0.00801 | CNY  0.00919
+T020 |   855 |       166 |  19.4% |     54 | 1134.2 |     1853 | CNY      0.02149 | CNY      0.01892 | CNY  0.02744
+T030 |   761 |       166 |  21.8% |     52 | 1049.5 |     2695 | CNY      0.03359 | CNY      0.02981 | CNY  0.05480
+T040 |   747 |       166 |  22.2% |     49 | 1022.5 |     3528 | CNY      0.04546 | CNY      0.04059 | CNY  0.09118
+T050 |   822 |       166 |  20.2% |     57 | 1145.0 |     4359 | CNY      0.05730 | CNY      0.05135 | CNY  0.13657
+T060 |   758 |       166 |  21.9% |     55 | 1079.1 |     5212 | CNY      0.06980 | CNY      0.06276 | CNY  0.19113
+T070 |   760 |       166 |  21.8% |     55 | 1062.6 |     6057 | CNY      0.08197 | CNY      0.07385 | CNY  0.25481
+T080 |   757 |       166 |  21.9% |     54 | 1049.2 |     6900 | CNY      0.09373 | CNY      0.08452 | CNY  0.32762
+T090 |   861 |       166 |  19.3% |     56 | 1122.2 |     7745 | CNY      0.10617 | CNY      0.09588 | CNY  0.40951
+T100 |   765 |       166 |  21.7% |     56 | 1106.0 |     8594 | CNY      0.11840 | CNY      0.10701 | CNY  0.50059
