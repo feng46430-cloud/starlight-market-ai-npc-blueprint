@@ -1,0 +1,16 @@
+# NPC-Count Scaling (N = 2, 5, 10, 20, 50 NPCs) Live Cost & Token Telemetry
+# Hardware: Local RX 7900 GRE 16 GiB | llama-server Vulkan | Qwen3-8B-Q4_K_M (reasoning=off)
+# Session Baseline: 3 trading days (8 live foreground turns + end-of-day reflections; unit reflection=74 in / 18 out tok)
+# Pricing Reference: Input CNY 1.08/1M | Cached Input CNY 0.27/1M | Output CNY 4.32/1M
+
+NPCs | Bounded_FG_In | Cache% | Bounded_P50 | Naive_FG_In | Naive_ms | Cost_ActiveSet_O(1) | Cost_AllReflect_O(N) | Cost_NaiveFullCast_O(N^2)
+N= 2 |           252 |  66.1% |     714.6ms |         244 |  885.1ms | CNY         0.00453 | CNY          0.00453 | CNY               0.00471
+N= 5 |           254 |  64.0% |     726.0ms |         386 |  868.4ms | CNY         0.00483 | CNY          0.00546 | CNY               0.00664
+N=10 |           254 |  70.1% |     711.6ms |         616 | 1008.6ms | CNY         0.00480 | CNY          0.00701 | CNY               0.01017
+N=20 |           254 |  70.1% |     742.9ms |        1096 | 1355.8ms | CNY         0.00483 | CNY          0.01019 | CNY               0.01750
+N=50 |           254 |  70.1% |     775.5ms |        2535 | 2272.6ms | CNY         0.00488 | CNY          0.01971 | CNY               0.03940
+
+=== KEY FINDINGS ===
+N=2 -> N=50 bounded_fg_prompt_tokens: 252 -> 254 tok (strictly O(1), <1800 redline)
+N=2 -> N=50 naive_fg_prompt_tokens:   244 -> 2535 tok (crosses 1800 redline at N=50; latency 885ms -> 2273ms)
+N=50 session cost: ActiveSet_O(1)=CNY 0.00488 (disc CNY 0.00373) vs AllReflect_O(N)=CNY 0.01971 (-75.2%) vs NaiveFullCast=CNY 0.03940 (-87.6%)
