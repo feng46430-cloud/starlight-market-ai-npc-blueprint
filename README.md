@@ -53,7 +53,7 @@
 
 ## 三、确定性护栏、评测校准与演进实录（下轨 · 工程与评测视角）
 
-直接拿 Prompt 控小模型容易被吹捧套出机密或乱编涨跌幅，因此把**资金账本、股价涨跌与机密披露额度（`DisclosureBudget`）**全部挪到规则层：额度为 `0` 时机密文本物理不进入模型上下文，模型只负责在给定信息边界内表演。
+直接拿 Prompt 控小模型容易被吹捧套出机密或乱编涨跌幅，因此把**资金账本、股价涨跌与机密披露额度（`DisclosureBudget`）**全部挪到规则层：额度为 `0` 时机密文本物理不进入模型上下文，异步写回通过 `requestEpoch == stateEpoch` 乐观锁防并发脏写，检索按需在 0ms 词法（`lean`）与向量精排（`rag`）间切换。
 
 ```mermaid
 flowchart LR
@@ -102,3 +102,16 @@ python repro/probe_reranker_cliff.py --endpoint http://127.0.0.1:18083/v1/rerank
 - [仓库说明](./NOTICE.md)
 
 </details>
+
+---
+
+## 四、后续演进 TODO 与已有方案
+
+下列条目对应单机原型走向公网高并发与长线世界时的已知边界，均已明确解决思路，按里程碑逐步推进：
+
+- [ ] **M2 真机视频收口**：录制 45–60 秒 Unity Editor 无剪辑 3 日闭环试玩视频并挂入首屏。
+- [ ] **高 DAU 抗恶意逻辑陷阱防 OOC**：保持前台 3 行极简容器壳不叠禁令，前置接入独立专用安全分类器（已通过 `0.0356` 边界实测否决复用通用检索精排），后台挂接低成本小模型做**异步只读抽审**，在不拖慢前台延迟的前提下拦截异常漂移。
+- [ ] **单机乐观锁 → 分布式高并发状态服务**：当前异步写回已实现 `requestEpoch == stateEpoch` 乐观锁（多 Agent 工作台另已验证 `CAS 409 + WAL` 幂等回退，见 [`ai-engineering-portfolio / 01`](https://github.com/feng46430-cloud/ai-engineering-portfolio/tree/main/01-multi-agent-orchestrator)）；后续云端多实例部署迁至无状态网关 + Redis/PG 版本号 CAS 队列，并补跑 `concurrency = 32 / 64` 真实排队压测（与当前 `concurrency = 1` 单玩家空载耗时分轨核算）。
+- [ ] **短局 → 长线开放世界记忆防崩坏**：当前短局已接入 Delta-Only 增量小计与空输出逃生口；向数月长线世界扩展时，采用**冷热记忆分层**（日常闲聊冷归档、关键抉择与蝴蝶锚点热调用）+ 滑动窗口双向防漂移（长上下文降噪实测见 [`ai-engineering-portfolio / 05`](https://github.com/feng46430-cloud/ai-engineering-portfolio/tree/main/05-rp-narrative-and-ablation)）。
+- [ ] **隐喻/无实体词漏召回兜底**：纯词法初筛对无实体词的隐喻指代存在假阴性盲区，保留“0ms 词法初筛 + 轻量 Embedding 语义粗筛（`-Profile rag`）”混合路由，后续按长程样本校准双路触发阈值。
+- [ ] **M3 公网 WebGL 可玩版与 CI 回归门禁**：导出 WebGL（由宿主页原生 HTML 侧栏承接中文 IME 与折叠调试台）并经边缘代理接入云端 Flash API（复用 `¥0.0055 / 局` 成本账本），将离线契约校验与抽样回归接入 CI/CD 流水线。
