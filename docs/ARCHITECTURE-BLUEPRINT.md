@@ -69,7 +69,7 @@ sequenceDiagram
    - 决策：删除全部业务机密关键词数组，运行期仅针对受保护真相（`UnderwaterFact`）做规整化比对——命中**连续 4 字新颖机密片段**或 **`≥ 5` 个新颖中文 2-gram**（自动豁免玩家原话已提及词元）才触发兜底，兼顾跨题材零硬编码与低误杀。
 7. **双层记忆与世界拓扑涌现：原子拆解、1-Hop 召回、VIP 固定槽与 Delta-Only 小计（`ADR-07`）**：
    - 纯静态设定无法随对话生长，纯关键词 RAG 又容易漏掉长期核心习惯或近期连续进展；无逃生口的总结器则会在无新进展回合硬凑废话污染上下文。
-   - 决策：在 `MarketTopologyStore` 落地四重闭环：① 原子事实拆解 + `evidenceQuote` 原话引用验真 + 沿 `LinksTo/OriginLinks` 的 **1-Hop 图扩展召回**；② 认识论分层（`LockedFloor` 锁死底盘、`BiasedDoubt` 挟私存疑禁晋升、高权重长期属性晋升 **VIP 固定槽 `PromotedSlots` + LRU 淘汰**、对立评价自动 `Contested` 双向互链）；③ 喂入近 2 条判重的 **Delta-Only 增量小计（`≤ 45` 字 + 空串 `""` 合法逃生口）**，读取时经 `[ROLLING_SUMMARIES]` 热窗口每轮常驻直注；④ 按 `ActivePlotSlotCap` 控流的双源交集暗线槽（`ForeshadowingSlot`），所有后台抽取均带 `cache_prompt: false` 且单卡下避开前台争抢缓存。
+   - 决策：在 `MarketTopologyStore` 落地五重闭环：① 原子事实拆解 + `evidenceQuote` 原话引用验真 + 沿精确节点边（禁全实体扫荡连坐）的 **1-Hop 图扩展召回**；② **有界扇出（母节点直接子节点 `≤ 4`、单节点出边 `≤ 4`）+ 子节点动态晋升独立成枝 + 满桶冷节点 LRU 淘汰**（避免超级枢纽“牵一发动全身”或长程冻结，`N = 100` 轮真实 C# 浸泡将最大直接子节点由 `23` 压至 `4`、动态晋升 `19` 个次级节点、单轮记忆注入稳守 `~293 tok`，见 [原始日志](../evidence/telemetry/topology_soak_100_raw.txt)）；③ 认识论分层（`LockedFloor` 锁死底盘、`BiasedDoubt` 挟私存疑禁晋升、高权重长期属性晋升 **VIP 固定槽 `PromotedSlots` + LRU 淘汰**、对立评价自动 `Contested` 双向互链）；④ 喂入近 2 条判重的 **Delta-Only 增量小计（`≤ 45` 字 + 空串 `""` 合法逃生口）**，读取时经 `[ROLLING_SUMMARIES]` 热窗口每轮常驻直注；⑤ 按 `ActivePlotSlotCap` 控流的双源交集暗线槽（`ForeshadowingSlot`），所有后台抽取均带 `cache_prompt: false` 且单卡下避开前台争抢缓存。
 8. **显式玩家独立身份与「双向禁教导演技」纯客观词条契约（`ADR-08`）**：
    - 匿名玩家（“同行熟人”）递咖啡后被拓扑记忆吸附成爱喝咖啡的另一名 NPC，导致连续多轮串人；看到角色拒答后若往配置里写反向演法/节奏处方，又会破坏自由涌现。
    - 决策：开局提供可落盘的独立玩家姓名并在角色档案中显式区隔于场内其他 NPC；契约门禁同步扫描源码与数据配置 JSON，机械拦截正/反向演法处方与业务死词表回流，让角色反应完全源于纯客观词条组装后的自主推演。

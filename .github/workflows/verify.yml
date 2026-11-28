@@ -23,6 +23,9 @@ jobs:
       - name: Verify scorecard recomputation and audit consistency
         run: python repro/verify_scorecard.py
 
+      - name: Verify N=100-turn bounded world-topology soak & dynamic child promotion
+        run: python repro/verify_topology_soak_100.py
+
       - name: Verify generic secret, local-path & file-type hygiene
         run: |
           python - << 'EOF'

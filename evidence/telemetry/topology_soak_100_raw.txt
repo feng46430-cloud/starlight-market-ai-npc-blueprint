@@ -1,0 +1,34 @@
+# Game.Core MarketTopologyStore — N=100-Turn Long-Horizon Soak & 64-Way StateEpoch Race
+# Engine: Unity 6 Game.Core (MarketTopologyStore.cs + MarketTopologyQueryHelper.cs + MarketEngine.cs)
+# Runtime: .NET 6.0 headless deterministic harness (zero LLM cost, 100% reproducible)
+# Workload: 100 turns, 99 distinct non-duplicate child facts under 1 mother hub across 5 sub-clusters,
+#           20 BiasedDoubt smear attempts, 10 Contested opposing views, 25 rolling summaries,
+#           plus 64-way stale stateEpoch optimistic-lock race.
+
+--- BEFORE FIX (CONTROLLED RED: Star-Hub + Hard Bucket Reject + Owner-Sweep 1-Hop) ---
+=== TOPOLOGY_SOAK_100_REPORT ===
+Turns=100 | DistinctFactIngest=23/99
+TotalNodesEnd=51 | FloorLockedIntact=3/3 | MaxBucketSize=24/24
+LateIngest(T30..100)=0/71 (0.0%)
+LateFactRecall(E100)=False
+MaxDirectChildrenPerParent=23 | MaxLinksOut=14 | PromotedSecondaryHubs=0
+CrossBranchOwnerCascadeHits=2
+MaxPromptAddonChars=618 (~309 tok) | MinPromptAddonChars=270 | MaxTopoHitsPerTurn=3
+MaxVipSlotsPerNpc=3/3 | BiasedDoubtPromoted=0/20
+ContestedDetections=10 | SummariesStored=25 (HotWindowInjected<=3)
+StateEpochRace64: StaleRejected=64/64 | StaleAccepted=0/64
+SOAK_VERDICT=FAIL_CONTROLLED_RED
+
+--- AFTER FIX (CONTROLLED GREEN: Bounded Fan-Out<=4 + Dynamic Child Promotion + Cold LRU + Exact-Edge 1-Hop) ---
+=== TOPOLOGY_SOAK_100_REPORT ===
+Turns=100 | DistinctFactIngest=99/99
+TotalNodesEnd=51 | FloorLockedIntact=3/3 | MaxBucketSize=24/24
+LateIngest(T30..100)=71/71 (100.0%)
+LateFactRecall(E100)=True
+MaxDirectChildrenPerParent=4 | MaxLinksOut=4 | PromotedSecondaryHubs=19
+CrossBranchOwnerCascadeHits=0
+MaxPromptAddonChars=586 (~293 tok) | MinPromptAddonChars=212 | MaxTopoHitsPerTurn=3
+MaxVipSlotsPerNpc=3/3 | BiasedDoubtPromoted=0/20
+ContestedDetections=10 | SummariesStored=25 (HotWindowInjected<=3)
+StateEpochRace64: StaleRejected=64/64 | StaleAccepted=0/64
+SOAK_VERDICT=PASS

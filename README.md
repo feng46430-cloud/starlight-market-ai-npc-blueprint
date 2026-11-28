@@ -63,7 +63,7 @@
 ## 三、确定性护栏、评测校准与演进实录（下轨 · 工程与评测视角）
 
 - **核心机制 · 零业务词表的物理隔离与防偷漏**：资金账本、股价涨跌与机密披露额度（`DisclosureBudget`）全部由规则层硬控；前置拆除手填业务关键词表，仅对尚未解锁真相的知情者启用 `12-token` 通用互斥三桶门禁（`chat | ask_conclusion | verify_detail`，`temperature=0` + `cache_prompt: false` 破除无思考 8B 布尔 Yes-Bias，解锁后当天持久生效）；后置以“连续 4 字新颖机密片段或 `≥ 5` 个新颖 2-gram”动态比对取代写死业务词表，换题材零改代码。
-- **工程支撑 · 状态安全、工具化对照与离线门禁**：状态机/记忆索引/拓扑图谱三层同步支持原子快照与回滚（`CaptureSnapshot / RollbackSnapshot`，防回退污染时间线），异步写回带 `requestEpoch == stateEpoch` 乐观锁，检索按需在 0ms 词法（`lean`）与向量精排（`rag`）间切换；配套内置 Unity 调参台（系统宏只读锁 + 实时展开预览）、折叠 X-Ray 一键 **「6 阶段受控 vs 裸模型无护栏（`RawCompare`）」** 现场对照，以及纯 C# `Game.Core` 解耦与离线 5 程序集编译/零假配置契约门禁。
+- **工程支撑 · 状态安全、百轮拓扑浸泡与离线门禁**：状态机/记忆索引/拓扑图谱三层同步支持原子快照与回滚（`CaptureSnapshot / RollbackSnapshot`，防回退污染时间线），异步写回带 `requestEpoch == stateEpoch` 乐观锁（64 路过期写回 `64/64` 拦截）；针对长线“超级枢纽爆炸”，在 `MarketTopologyStore` 落地**母节点有界扇出（`≤ 4`）+ 子节点动态晋升分枝 + 冷节点 LRU 淘汰 + 精确边 1-Hop 召回**——`N = 100` 轮实测对比（[原始日志](./evidence/telemetry/topology_soak_100_raw.txt) · [CI 复现脚本](./repro/verify_topology_soak_100.py)）将最大直接子节点由 `23` 压至 **`4`**、最大出边由 `14` 压至 **`4`**、动态晋升 **`19`** 个次级节点、后期新事实入库由 `0%` 升至 **`100%`**、跨分支连坐归零（`2 → 0`），单轮记忆注入严守 **`~293 tok`** 上界；配套内置 Unity 调参台、折叠 X-Ray **`RawCompare`** 对照与纯 C# `Game.Core` 离线 5 程序集编译门禁。
 
 ```mermaid
 flowchart LR
@@ -102,6 +102,9 @@ flowchart LR
 # 核验 Run 03 脱敏评测快照的评分重算与门禁定级（重算维度明细见脚本输出与评测笔记）
 python repro/verify_scorecard.py
 
+# 核验 N=100 轮世界拓扑浸泡（有界扇出<=4 + 子节点动态晋升 + 冷节点 LRU + 精确边 1-Hop）
+python repro/verify_topology_soak_100.py
+
 # （需本地 /v1/rerank 服务）复现 N=10 精排边界实验探针
 python repro/probe_reranker_cliff.py --endpoint http://127.0.0.1:18083/v1/rerank
 ```
@@ -121,7 +124,7 @@ python repro/probe_reranker_cliff.py --endpoint http://127.0.0.1:18083/v1/rerank
 
 - [ ] **M2 真机视频收口**：录制 45–60 秒 Unity Editor 无剪辑 3 日闭环试玩视频并挂入首屏。
 - [ ] **高 DAU 抗恶意逻辑陷阱防 OOC**：保持前台 3 行极简容器壳不叠禁令，前置接入独立专用安全分类器（已通过 `0.0356` 边界实测否决复用通用检索精排），后台挂接低成本小模型做**异步只读抽审**，在不拖慢前台延迟的前提下拦截异常漂移。
-- [ ] **单机乐观锁 → 分布式高并发状态服务**：当前异步写回已实现 `requestEpoch == stateEpoch` 乐观锁（多 Agent 工作台另已验证 `CAS 409 + WAL` 幂等回退，见 [`ai-engineering-portfolio / 01`](https://github.com/feng46430-cloud/ai-engineering-portfolio/tree/main/01-multi-agent-orchestrator)）；后续云端多实例部署迁至无状态网关 + Redis/PG 版本号 CAS 队列，并补跑 `concurrency = 32 / 64` 真实排队压测（与当前 `concurrency = 1` 单玩家空载耗时分轨核算）。
-- [ ] **短局 → 长线开放世界记忆防崩坏**：当前短局已接入 Delta-Only 增量小计与空输出逃生口；向数月长线世界扩展时，采用**冷热记忆分层**（日常闲聊冷归档、关键抉择与蝴蝶锚点热调用）+ 滑动窗口双向防漂移（长上下文降噪实测见 [`ai-engineering-portfolio / 05`](https://github.com/feng46430-cloud/ai-engineering-portfolio/tree/main/05-rp-narrative-and-ablation)）。
+- [ ] **单机乐观锁 → 分布式高并发状态服务**：单机/内存态已补齐 `requestEpoch == stateEpoch` 64 路过期拦截（`64/64`）与 `HITL CAS` **`concurrency = 64 × 10` 轮（640 次抢写严格每轮 1 胜 / 63 冲突、0 脏写，见 [`ai-engineering-portfolio / 01`](https://github.com/feng46430-cloud/ai-engineering-portfolio/tree/main/01-multi-agent-orchestrator/mve)）**；后续云端多实例部署迁至无状态网关 + Redis/PG 分布式版本号 CAS 队列，补跑公网真实网络排队延迟（与当前单玩家空载耗时分轨核算）。
+- [ ] **短局 → 数月开放世界冷热归档**：百轮拓扑浸泡已验证**有界扇出（`≤ 4`）+ 子节点动态晋升 + 冷节点 LRU 淘汰**（`100` 轮最大注入 `~293 tok`，见 [实测日志](./evidence/telemetry/topology_soak_100_raw.txt)）；面向数月超长存档时，再把被淘汰的冷节点接出至外部冷归档存储并叠加滑动窗口双向防漂移（长上下文降噪实测见 [`ai-engineering-portfolio / 05`](https://github.com/feng46430-cloud/ai-engineering-portfolio/tree/main/05-rp-narrative-and-ablation)）。
 - [ ] **隐喻/无实体词漏召回兜底**：纯词法初筛对无实体词的隐喻指代存在假阴性盲区，保留“0ms 词法初筛 + 轻量 Embedding 语义粗筛（`-Profile rag`）”混合路由，后续按长程样本校准双路触发阈值。
 - [ ] **M3 公网 WebGL 可玩版与 CI 回归门禁**：导出 WebGL（由宿主页原生 HTML 侧栏承接中文 IME 与折叠调试台）并经边缘代理接入云端 Flash API（复用 `¥0.0055 / 局` 成本账本），将离线契约校验与抽样回归接入 CI/CD 流水线。
