@@ -30,9 +30,9 @@
 
 **② 后台词条与世界拓扑动态涌现（原子事实拆解 × Delta-Only 增量小计）**  
 世界记忆并非开局静态写死，而是在对话推进中由 `MarketTopologyStore` 持续生长新词条（所有后台抽取均带 `cache_prompt: false` 防冲刷主缓存，并受 `requestEpoch == stateEpoch` 乐观锁保护）：
-- **原子词条拆解与原话验真**：按主体类型（`person / pair / object_or_place / event`）、持久度（`longterm / temporary`）与主客观性质（`objective / subjective`）将对话拆为最小原子事实，每条必须附带本轮原话引用（`evidenceQuote`）做核验，防止后台凭空编造词条，并按关键词与图谱边（`originLinks`）挂入记忆检索池。
-- **认识论分级与冲突自动互链**：底层真相由 `LockedFloor` 锁死不被模型覆写；带立场的传闻标为 `BiasedDoubt`（挟私存疑）隔离于客观事实；不同 NPC 对同一对象或事件给出相反评价时，自动标注多源冲突（`Contested`）并双向互链，后续交叉盘问时召回进上下文。
-- **Delta-Only 增量「小计」与空串逃生口**：每次滚动总结向模型喂入最近 2 条已有小计作判重，仅提取 `≤ 45` 字的新增增量事实；若本轮无新增信息则明确允许返回空串 `""`（避免模型为交差硬凑“本轮无进展”废话污染记忆）。
+- **原子词条拆解、原话验真与 1-Hop 图召回**：按主体类型（`person / pair / object_or_place / event`）、持久度（`longterm / temporary`）与主客观性质（`objective / subjective`）将对话拆为最小原子事实，每条必须附带本轮原话引用（`evidenceQuote`）做核验并挂入图谱与记忆库；召回时命中种子节点后沿 `LinksTo / OriginLinks` 做 **1-Hop 图扩展**，把关联与冲突节点一并拉回上下文。
+- **认识论分级、VIP 固定槽与冲突互链**：底层真相由 `LockedFloor` 锁死不被覆写；高权重长期属性晋升进**常驻 VIP 固定槽（`PromotedSlots`，带 LRU 上限，每轮必带防遗忘）**；带立场的传闻标为 `BiasedDoubt`（挟私存疑）且禁止晋升；不同 NPC 对同一对象给出相反评价时自动标为 `Contested` 并双向互链。
+- **Delta-Only 增量「小计」与热窗口常驻召回**：每次滚动总结喂入最近 2 条已有小计判重，仅提取 `≤ 45` 字的新增增量事实并允许无进展时返回空串 `""`；已写入的近期小计通过 **`[ROLLING_SUMMARIES]` 热窗口每轮常驻直注**，不依赖关键词碰运气召回。
 - **双源交集暗线槽（`ForeshadowingSlot`）**：由引擎按槽位上限（`ActivePlotSlotCap`）控制触发时机，将两条独立图谱节点（`sourceA ∩ sourceB`）交集涌现为新的待推进事件线索，驱动后续回合自然发酵。
 
 ### 3. 单局商业 ROI 账本（本机单 GPU `Qwen3-8B` 实测）
