@@ -4,13 +4,13 @@
 # Pricing Reference: Input CNY 1.08/1M | Cached Input CNY 0.27/1M | Output CNY 4.32/1M
 
 NPCs | Bounded_FG_In | Cache% | Bounded_P50 | Naive_FG_In | Naive_ms | Cost_ActiveSet_O(1) | Cost_AllReflect_O(N) | Cost_NaiveFullCast_O(N^2)
-N= 2 |           252 |  66.1% |     714.6ms |         244 |  885.1ms | CNY         0.00453 | CNY          0.00453 | CNY               0.00471
-N= 5 |           254 |  64.0% |     726.0ms |         386 |  868.4ms | CNY         0.00483 | CNY          0.00546 | CNY               0.00664
-N=10 |           254 |  70.1% |     711.6ms |         616 | 1008.6ms | CNY         0.00480 | CNY          0.00701 | CNY               0.01017
-N=20 |           254 |  70.1% |     742.9ms |        1096 | 1355.8ms | CNY         0.00483 | CNY          0.01019 | CNY               0.01750
-N=50 |           254 |  70.1% |     775.5ms |        2535 | 2272.6ms | CNY         0.00488 | CNY          0.01971 | CNY               0.03940
+N= 2 |           288 |  73.5% |     683.0ms |         279 |  858.3ms | CNY         0.00464 | CNY          0.00464 | CNY               0.00477
+N= 5 |           289 |  68.4% |     669.8ms |         421 |  856.0ms | CNY         0.00490 | CNY          0.00553 | CNY               0.00673
+N=10 |           289 |  73.7% |     704.8ms |         651 | 1013.6ms | CNY         0.00497 | CNY          0.00718 | CNY               0.01037
+N=20 |           289 |  73.7% |     707.6ms |        1131 | 1299.8ms | CNY         0.00498 | CNY          0.01034 | CNY               0.01767
+N=50 |           289 |  73.7% |     716.6ms |        2570 | 2246.5ms | CNY         0.00499 | CNY          0.01981 | CNY               0.03946
 
 === KEY FINDINGS ===
-N=2 -> N=50 bounded_fg_prompt_tokens: 252 -> 254 tok (strictly O(1), <1800 redline)
-N=2 -> N=50 naive_fg_prompt_tokens:   244 -> 2535 tok (crosses 1800 redline at N=50; latency 885ms -> 2273ms)
-N=50 session cost: ActiveSet_O(1)=CNY 0.00488 (disc CNY 0.00373) vs AllReflect_O(N)=CNY 0.01971 (-75.2%) vs NaiveFullCast=CNY 0.03940 (-87.6%)
+N=2 -> N=50 bounded_fg_prompt_tokens: 288 -> 289 tok (strictly O(1), <1800 redline)
+N=2 -> N=50 naive_fg_prompt_tokens:   279 -> 2570 tok (crosses 1800 redline at N=50; latency 858ms -> 2246ms)
+N=50 session cost: ActiveSet_O(1)=CNY 0.00499 (disc CNY 0.00361) vs AllReflect_O(N)=CNY 0.01981 (-74.8%) vs NaiveFullCast=CNY 0.03946 (-87.3%)
