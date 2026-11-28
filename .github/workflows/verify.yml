@@ -1,0 +1,51 @@
+name: Verify Evidence Scorecard & Repo Hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify scorecard recomputation and audit consistency
+        run: python repro/verify_scorecard.py
+
+      - name: Verify generic secret, local-path & file-type hygiene
+        run: |
+          python - << 'EOF'
+          import pathlib, re
+          root = pathlib.Path('.')
+          bad_ext = {'.cs', '.ps1', '.ipynb', '.dll', '.exe', '.gguf'}
+          secret_re = re.compile(r'(?:sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z\-_]{20,}|[A-Za-z]:\\Users\\)', re.I)
+          errs = []
+          for f in root.rglob('*'):
+              if not f.is_file() or '.git' in f.parts:
+                  continue
+              rel = f.relative_to(root).as_posix()
+              if f.suffix.lower() in bad_ext:
+                  errs.append(f'BAD_EXT:{rel}')
+              if f.suffix.lower() == '.json' and not rel.startswith('evidence/benchmarks/'):
+                  errs.append(f'UNEXPECTED_JSON:{rel}')
+              if f.suffix.lower() == '.py' and not rel.startswith('repro/'):
+                  errs.append(f'UNEXPECTED_PY:{rel}')
+              if f.suffix.lower() in {'.md', '.txt', '.json', '.py'}:
+                  m = secret_re.findall(f.read_text(encoding='utf-8', errors='ignore'))
+                  if m:
+                      errs.append(f'SECRET_OR_PATH:{rel}:{set(m)}')
+          if errs:
+              raise SystemExit(f'HYGIENE_GATE_FAILED: {errs}')
+          print('CI_HYGIENE_PASSED')
+          EOF

@@ -1,0 +1,9 @@
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.bak*
+*.conflict-*
+.vscode/
+.idea/

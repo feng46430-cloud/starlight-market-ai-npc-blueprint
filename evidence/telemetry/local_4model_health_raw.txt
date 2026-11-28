@@ -1,0 +1,26 @@
+﻿=== RAW LOCAL TELEMETRY CAPTURE (Windows PowerShell PerfCounter + curl) ===
+Captured Local Time : 2026-11-28 19:53:20 +08:00
+Host GPU            : AMD Radeon RX 7900 GRE (16 GiB Dedicated VRAM, Vulkan backend)
+Command 1           : Get-Counter '\GPU Process Memory(*)\Dedicated Usage' (filtered to llama-server PIDs)
+Command 2           : curl.exe -s -w " HTTP_%{http_code}" http://127.0.0.1:<port>/health
+
+[1] Active llama-server Processes
+   Id ProcessName  WorkingSet_MB StartTime
+   -- -----------  ------------- ---------
+31168 llama-server           287 11/28/2026 4:10:49 AM
+38488 llama-server         279.2 11/28/2026 4:10:52 AM
+49160 llama-server         261.6 11/28/2026 4:10:57 AM
+56992 llama-server         130.4 11/28/2026 4:10:53 AM
+
+[2] Windows GPU Dedicated VRAM Usage (Raw PerfCounter Samples)
+PID=31168 | pid_31168_luid_0x00000000_0x00013c83_phys_0 | DedicatedVRAM=2444.8 MiB  (18080: Qwen3.5-4B Q4_K_M, -c 4096)
+PID=38488 | pid_38488_luid_0x00000000_0x00013c83_phys_0 | DedicatedVRAM=1151.7 MiB  (18081: Qwen3-Embedding-0.6B)
+PID=49160 | pid_49160_luid_0x00000000_0x00013c83_phys_0 | DedicatedVRAM=548.1 MiB   (18083: bge-reranker-v2-m3)
+PID=56992 | pid_56992_luid_0x00000000_0x00013c83_phys_0 | DedicatedVRAM=5378.1 MiB  (18082: Qwen3-8B Q4_K_M, -c 8192)
+TOTAL_LLAMA_DEDICATED_VRAM_GIB=9.299
+
+[3] Live Loopback Health Endpoints
+127.0.0.1:18080/health -> {"status":"ok"} HTTP_200
+127.0.0.1:18081/health -> {"status":"ok"} HTTP_200
+127.0.0.1:18082/health -> {"status":"ok"} HTTP_200
+127.0.0.1:18083/health -> {"status":"ok"} HTTP_200
