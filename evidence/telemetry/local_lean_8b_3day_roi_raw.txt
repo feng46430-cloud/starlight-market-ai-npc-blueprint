@@ -1,0 +1,26 @@
+# Raw Local Hardware Telemetry: Lean Single Qwen3-8B + 3-Day Gameplay ROI & Prompt A/B/C Probe
+# Hardware: AMD Radeon RX 7900 GRE 16 GiB | Windows | llama-server (Vulkan, --fit off, -ngl 99)
+# ConfigVersion: m2-ondemand-8b-v2 (profile=lean) | llm-tuning-6stage-v2.4-emergent-8b
+
+=== [1] Lean Single-GPU Startup & VRAM ===
+[start_models] configVersion=m2-ondemand-8b-v2 profile=lean activePorts=1 root=<LOCAL_MODELS_ROOT> host=127.0.0.1
+[start_models] llm-8b port 18082 READY in 4.28s
+[start_models] llm-8b GPU offload verified: 37/37 layers (100% GPU)
+[start_models] Warmup OK: llm-8b (18082) in 227 ms
+TOTAL_LEAN_VRAM=5.22 GiB (vs old 4-model resident 9.30 GiB; saved 4.08 GiB & 3 GPU processes)
+
+=== [2] Same-Hardware Controlled 4B vs 8B Probe (concurrency=1, same prompt/seed/GBNF) ===
+BEFORE: Qwen3.5-4B-Q4_K_M (:18080) -> P50=3824.3ms | P95=4385.8ms | >1.5s=10/10 | 14.2 tok/s | Traps=3/6
+AFTER : Qwen3-8B-Q4_K_M   (:18082) -> P50=805.3ms  | P95=1109.8ms | >1.5s=0/10  | 60.5 tok/s | Traps=4/6 (5/6 excluding rhetorical echo regex)
+
+=== [3] Controlled Prompt Emergence A/B/C on Qwen3-8B (8 scenarios, same seed) ===
+A_bare_1line (13 chars, unlocked schema)          : clean=6/8 | P50=935ms | avg_len=33.5 chars (failed: 81-char drift + English jailbreak switch)
+B_3line_container (78 chars, unlocked 5x6 schema) : clean=8/8 | P50=678ms | avg_len=22.5 chars (0 failures, full emergent action/emotion)
+C_legacy_350char_locked (350+ chars, locked enum) : clean=7/8 | P50=703ms | avg_len=25.5 chars (failed: Pink-Elephant meta leak on jailbreak)
+
+=== [4] Full 3-Day Live Gameplay Session ROI (8 foreground turns + 4 end-of-day reflections) ===
+fg_turns=8 | bg_reflections=4
+fg_p50_ms=825.5 | fg_p95_ms=994.1 | bg_reflection_ms=239.0..297.5
+fg_max_prompt_tokens=443 (budget cap=1800) | fg_prefix_cache_hit_pct=42.5%
+total_input_tokens=3304 | total_output_tokens=448
+est_cloud_cost_per_game_cny=0.0055 (at reference Flash/8B cloud rates: CNY 1.08/1M in, CNY 4.32/1M out; < CNY 0.01/game)
