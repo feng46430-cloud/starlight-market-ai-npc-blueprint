@@ -2,6 +2,7 @@
 
 一个用 Unity 6 URP 搭的 **3 分钟 3D AI-NPC 情报博弈原型**。核心不是“做一个能陪聊的 AI 机器人”，而是探索怎么用普通家用单卡小模型（`Qwen3-8B`），让 NPC **既不被三句话套出底牌，又能被真线索撬开嘴，还能在聊天中自己长出世界记忆与戏剧反转**。
 
+[![Status: Archived](https://img.shields.io/badge/Status-Archived%20%C2%B7%20%E9%80%BB%E8%BE%91%E8%B7%91%E9%80%9A%20%26%20%E5%BC%95%E6%93%8E%E5%B7%B2%E8%A7%A3%E8%80%A6-64748b)](./docs/ARCHITECTURE-BLUEPRINT.md)
 [![CI Verify](https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/actions/workflows/verify.yml/badge.svg)](https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/actions/workflows/verify.yml)
 [![Unity 6 URP](https://img.shields.io/badge/Engine-Unity%206%20URP-111827)](https://unity.com/)
 [![Live Demo & X-Ray](https://img.shields.io/badge/Live%20Demo-1m49s%20%E5%AE%9E%E6%9C%BA%E5%BD%95%E5%B1%8F%20%2B%20%E4%BA%A4%E4%BA%92%E8%A7%A3%E6%9E%90-0284c7)](https://feng46430-cloud.github.io/starlight-market-ai-npc-blueprint/)
@@ -15,7 +16,8 @@
 ---
 
 > [!NOTE]
-> **范围与边界说明**：本项目为验证商业 AI 闭环与智能 NPC 运行期引擎架构的垂直技术原型，不承担金融实盘落地。受开源大模型内置的金融合规风控（RLHF）制约，当对话触及具体股票买卖指令或仓位建议时会触发底座侧硬拦截与风险提示，影响该题材下的部分表达张力；底层 6 阶段对话架构与具体题材解耦，可复用迁移至非金融交互场景。
+> **封库归档与引擎解耦声明**：本原型已完成 3 分钟盲测博弈全链路实机跑通、1 分 49 秒实机录屏验收与多轮重复压测，**底层 6 阶段 AI-NPC 运行期引擎（物理空金库 + 心理光棱镜 + 双层有界拓扑 + 自由涌现）已完成与具体业务题材的解耦**。本项目即日起**正式封库归档**，不再向金融题材叠加新功能，后续将复用同套引擎底座切入非金融新赛道。  
+> **题材边界说明**：受开源大模型内置金融合规风控（RLHF）制约，当对话触及具体股票买卖指令或仓位建议时会触发底座侧硬拦截与风险提示；底层引擎不绑定金融题材，可直接迁移复用。
 
 ---
 
