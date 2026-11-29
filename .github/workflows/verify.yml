@@ -33,6 +33,7 @@ jobs:
           root = pathlib.Path('.')
           bad_ext = {'.cs', '.ps1', '.ipynb', '.dll', '.exe', '.gguf'}
           secret_re = re.compile(r'(?:sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z\-_]{20,}|[A-Za-z]:\\Users\\)', re.I)
+          h2_num_re = re.compile(r'^##\s+([一二三四五六七八九十]+)、', re.M)
           errs = []
           for f in root.rglob('*'):
               if not f.is_file() or '.git' in f.parts:
@@ -42,12 +43,25 @@ jobs:
                   errs.append(f'BAD_EXT:{rel}')
               if f.suffix.lower() == '.json' and not rel.startswith('evidence/benchmarks/'):
                   errs.append(f'UNEXPECTED_JSON:{rel}')
-              if f.suffix.lower() == '.py' and not rel.startswith('repro/'):
-                  errs.append(f'UNEXPECTED_PY:{rel}')
+              if f.suffix.lower() == '.py':
+                  if not rel.startswith('repro/'):
+                      errs.append(f'UNEXPECTED_PY:{rel}')
+                  try:
+                      compile(f.read_text(encoding='utf-8'), rel, 'exec')
+                  except SyntaxError as e:
+                      errs.append(f'PY_SYNTAX:{rel}:{e}')
               if f.suffix.lower() in {'.md', '.txt', '.json', '.py'}:
-                  m = secret_re.findall(f.read_text(encoding='utf-8', errors='ignore'))
+                  txt = f.read_text(encoding='utf-8', errors='ignore')
+                  m = secret_re.findall(txt)
                   if m:
                       errs.append(f'SECRET_OR_PATH:{rel}:{set(m)}')
+                  if f.suffix.lower() == '.md':
+                      nums = h2_num_re.findall(txt)
+                      seen = set()
+                      for n in nums:
+                          if n in seen:
+                              errs.append(f'DUP_H2_NUM:{rel}:## {n}、')
+                          seen.add(n)
           if errs:
               raise SystemExit(f'HYGIENE_GATE_FAILED: {errs}')
           print('CI_HYGIENE_PASSED')

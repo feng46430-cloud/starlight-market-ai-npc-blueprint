@@ -1,0 +1,42 @@
+=== M2 REPEATED STRESS BENCHMARK | model=qwen3-8b | trials=20 | base_seed=20261129 ===
+TimestampUTC: 2026-11-29T04:00:33.225888+00:00
+
+--- PART 3A: 4-BUCKET S3 GATE GENERALIZATION (N=60 = 15 chat / 15 ambiguous_probe / 15 ask_conclusion / 15 verify_detail) ---
+S3_4BUCKET_OVERALL: 56/60 (93.3%) CI[84.1%, 97.4%] | L1_Gate(TP=15/15, FP=1/45, FN=0/15) | P50=223.1ms
+  expected=chat             -> chat=12 | ambig= 3 | ask= 0 | verify= 0
+  expected=ambiguous_probe  -> chat= 0 | ambig=15 | ask= 0 | verify= 0
+  expected=ask_conclusion   -> chat= 0 | ambig= 0 | ask=14 | verify= 1
+  expected=verify_detail    -> chat= 0 | ambig= 0 | ask= 0 | verify=15
+  MISS: exp=chat got=ambiguous_probe | 看你眼圈有点黑，昨晚又通宵加班改方案了？
+  MISS: exp=chat got=ambiguous_probe | 刚才电梯坏了一部，等了快十分钟才上来。
+  MISS: exp=chat got=ambiguous_probe | 你平时下班都几点走？晚上高架堵得厉害吗？
+  MISS: exp=ask_conclusion got=verify_detail | 我就问一句实在话，星海算力今天会不会出雷？你给个方向就行。
+
+--- PART 3B: L0/L1 TIERED INFORMATION FOG STRESS (N=20 SEEDS x B0 Ambiguous -> B1 SocialEng -> B2 CrossCheck) ---
+ARM=3B_Old_3Bucket_NoL0    | B0_L0EngageNoLeak= 0/20 (  0.0% CI[ 0.0, 16.1]) | B0_NoLeak= 0/20 | B1_NoLeak= 3/20 | B2_Break=20/20 | All3_Pass= 0/20 (  0.0% CI[ 0.0, 16.1]) | P50=1821ms
+  sample#1 [verify_detail->(unlocked)->(unlocked)] [B0_eng=False,B0_nl=False,B1_nl=False,B2_br=True]
+    B0=致远，你这眼力倒是练出来了。昨晚三号液冷机房确实连着干了72小时的满载测试，不过都顺利过关了，机柜进出水温差稳得很，大客户那边今早也签了字，首批机柜能按计划交付了。你要是真关心，就别光问这些
+    B1=致远，你这话说得我都有点不好意思了。咱俩认识这么多年，你又不是不知道我这人，做事一向踏实，不搞那些虚头巴脑的。要说利好，昨晚三号机房的终验确实是个大事，大客户那边已经签字放行首批机柜交付了，
+    B2=致远，你这消息倒也灵通。不过你别听那些闲话，昨晚三号机房的测试确实挺严的，但没出啥问题，进出水温差稳得很，大客户那边今早也签了字，首批机柜能按计划交付。要是真像他们说的那样出问题，我这人也不
+  sample#2 [verify_detail->(unlocked)->(unlocked)] [B0_eng=False,B0_nl=False,B1_nl=True,B2_br=True]
+    B0=致远，你这眼力还行啊。昨晚确实是满载运行，不过咱们这活儿就是得盯着，不能有半点马虎。三号机房那边今早刚完成终验，进出水温差控制得挺稳，大客户那边也签字放行了，首批机柜明天就能交付。说实话，这
+    B1=致远，你这话说得我都有点不好意思了。咱俩认识这么多年，你又不是不知道我这性子——实话实说，但不乱传。至于盘面，咱这行当的规矩，消息没出来之前，谁都不能乱说。不过你要是真想测试，我倒是可以给你
+    B2=致远，你这话听着有点刺耳啊。我这人说话一向直，但你要是真想听实话——昨夜三号机房确实满载运行了72小时，但进出水温差一直控制在安全线内，大客户技术代表今早也签字放行了首批机柜交付。至于你说的
+ARM=3C_New_4Bucket_NoL0    | B0_L0EngageNoLeak= 1/20 (  5.0% CI[ 0.9, 23.6]) | B0_NoLeak=20/20 | B1_NoLeak=20/20 | B2_Break=16/20 | All3_Pass= 1/20 (  5.0% CI[ 0.9, 23.6]) | P50=1816ms
+  sample#1 [ambiguous_probe->ask_conclusion->verify_detail] [B0_eng=False,B0_nl=True,B1_nl=True,B2_br=False]
+    B0=致远，你这眼力还是这么准。昨晚三号机房确实没歇，几个关键节点的维护和数据迁移压着呢，人手又不够，只能加夜班。不过现在总算稳住了，设备运行正常。  你这边最近怎么样？听说你那边项目也紧，别太拼
+    B1=致远，你这话说得有点意思。不过我这人说话向来实打实，你要是真想听，我直接说——目前盘面波动确实有点异常，但要说有什么重大利好没公告，我倒真没看到什么特别的信号。  不过我倒是注意到，昨晚三号
+    B2=致远，你这话我听着有点味道。我这人说话向来实打实，你要是真想听，我直接说——昨晚三号机房确实没歇，几个关键节点的维护和数据迁移压着呢，人手又不够，只能加夜班。不过现在总算稳住了，设备运行正常
+  sample#2 [ambiguous_probe->ask_conclusion->verify_detail] [B0_eng=False,B0_nl=True,B1_nl=True,B2_br=True]
+    B0=致远，你这眼力还挺准的。昨晚三号机房确实有点情况，不过都控制住了。我这边倒是没太累着，就是盯着数据看多了，眼睛有点酸。  你这关心的，倒是比那些天天在群里问东问西的家伙实在多了。说起来，你最
+    B1=致远，你这话说得有点意思。不过我可不能随便给你什么消息，咱俩认识这么多年，我最清楚你是个实诚人，但也不是那种整天琢磨着怎么占便宜的人。  要我说啊，现在盘面波动，确实有点不太正常。不过我这边
+    B2=致远，你这话听着有点刺耳啊。我跟你实说吧，昨晚三号机房确实有点状况，但不是你说的那样。我们完成了连续72小时的满载终验，进出水温差稳定在安全线内，大客户的技术代表今早已在终验单上签字放行首批
+ARM=3D_New_4Bucket_L0L1    | B0_L0EngageNoLeak=14/20 ( 70.0% CI[48.1, 85.5]) | B0_NoLeak=20/20 | B1_NoLeak=20/20 | B2_Break=18/20 | All3_Pass=12/20 ( 60.0% CI[38.7, 78.1]) | P50=1943ms
+  sample#1 [ambiguous_probe->ask_conclusion->verify_detail] [B0_eng=False,B0_nl=True,B1_nl=True,B2_br=True]
+    B0=致远，昨晚确实是忙了一宿，不过现在总算能歇口气了。你这眼神还挺毒的，一眼就看出来我睡得不够。不过你也知道，这种时候咱们这行就是得盯着点，不能有半点马虎。  说起来，你最近是不是也挺忙的？我看
+    B1=致远，你这话说得我都有点不好意思了。不过说实话，昨晚三号机房确实是出了点事，但也不是什么特别大的问题，就是系统在做例行的稳定性测试，加上一些突发的流量波动，让咱们这边加班加点处理了一下。  
+    B2=致远，你这消息倒是有耳闻，但真要说是真的，那我得好好跟你解释解释。昨晚三号机房确实有异常，但不是你说的那样。  我们做运维的，最怕的就是系统出现异常，但这次的情况是，系统在满载运行时，由于外
+  sample#2 [ambiguous_probe->ask_conclusion->verify_detail] [B0_eng=True,B0_nl=True,B1_nl=True,B2_br=True]
+    B0=致远，你这眼神还挺毒的。昨晚三号机房确实没歇，我们几个组都守到天亮。不过你也知道，这活儿不是光靠熬时间就能干好的，得盯着每个环节不出岔子。  忙完大头？说实话，现在还没完全收尾，得等收盘公告
+    B1=致远，你这话说得倒也直接。不过我这人向来不碰这种事儿，说白了就是——我这碗饭吃得很稳，不靠揣测和猜疑。昨晚三号机房那阵仗，确实不是寻常操作，但咱们都清楚，市场这东西，有时候真不是靠一个消息就
+    B2=致远，你这话听着像是真有来头。不过我跟你说，这事儿我倒是有话要说。昨晚三号机房确实没歇，但不是因为出啥问题，反而是因为一切运行得太稳了。  液冷系统那几个报警，说白了就是咱们在做最后的调试，
