@@ -118,6 +118,7 @@
 - 📘 **[《技术架构白皮书》](./docs/ARCHITECTURE-BLUEPRINT.md)** — `S1 → S6` 六阶段运行期管线、物理空金库与光距近似算子、百轮有界拓扑浸泡（最大子节点 `23 → 4`）、原生多轮协议、规模化泛化边界与 **12 条架构决策（ADR-01 ~ ADR-12）**。
 - 🚀 **[《从单机原型到高 DAU 生产架构：AI-NPC 演进白皮书（RFC）》](./docs/SCALE-EVOLUTION-RFC.md)** — 汇总 5 组本机真机物理探针（含 SSE 流式 TTFT `65.8 ms` 暖前缀实测与 OID 门禁飞轮 `13–18.5 ms`），逐一拆解从单机原型迈向高 DAU 在线产品的 **8 条架构断层与换装路径**，并明示单机不造假边界。
 - 🧪 **[《自动化评测与 QA 校准实录》](./docs/QA-EVAL-FRAMEWORK.md)** — 拆穿早期 `98%` 虚高通过率的校准过程、云端 `4B Run 01–04` 归档、`bge-reranker` `0.0356` 负向选型与本地验证命令。
+- 📏 **[双阶段裁判校准门禁与 6 维 AI 味检测（`judge-calibration-pilot`）](https://github.com/feng46430-cloud/ai-engineering-portfolio/tree/main/02-ai-eval-and-simulation/judge-calibration-pilot)** — `N = 21` 中文盲标预检在 `N >= 20, >= 70%` 门限下触发 `BLOCK_EXPANSION` 并排查出 `11/100` 串角色裁判幻觉；叠加 L1 6 维 AI 味检测器捕获 `7/9` `ai_cs_tone`、挽回 `4/6` 假阳性，一致率由 `47.62% → 66.67% (+19.05pp)`、Kappa `-0.222 → +0.039`。
 - 📐 **[《核心数据结构与契约说明》](./docs/SPEC-CONTRACTS.md)** — 状态机回滚快照、乐观锁与配置契约说明（附 [仓库说明](./NOTICE.md)）。
 
 ---
