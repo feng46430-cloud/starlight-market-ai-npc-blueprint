@@ -4,9 +4,11 @@
 
 [![CI Verify](https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/actions/workflows/verify.yml/badge.svg)](https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/actions/workflows/verify.yml)
 [![Unity 6 URP](https://img.shields.io/badge/Engine-Unity%206%20URP-111827)](https://unity.com/)
+[![Live Demo & X-Ray](https://img.shields.io/badge/Live%20Demo-1m49s%20%E5%AE%9E%E6%9C%BA%E5%BD%95%E5%B1%8F%20%2B%20%E4%BA%A4%E4%BA%92%E8%A7%A3%E6%9E%90-0284c7)](https://feng46430-cloud.github.io/starlight-market-ai-npc-blueprint/)
 
-![星海交易局 — Unity 6 URP 盲测开局界面](./media/01_blind_start_theater.png)
+[![星海交易局 — 1分49秒一刀未剪实机录屏与后台技术透视（点击在线观看）](./media/demo_m2_poster.jpg)](https://feng46430-cloud.github.io/starlight-market-ai-npc-blueprint/)
 
+> **在线实机视频与交互解析页**：[**▶ 点击观看 1 分 49 秒一刀未剪实机录屏 + 8 步后台日志拆解（GitHub Pages）**](https://feng46430-cloud.github.io/starlight-market-ai-npc-blueprint/) ｜ [直链 MP4（3.0 MB · 1080p）](./media/demo_m2_live.mp4)  
 > 总作品集：[**`ai-engineering-portfolio`**](https://github.com/feng46430-cloud/ai-engineering-portfolio) ｜ 跨项目踩坑笔记：[**`ai-field-notes`**](https://github.com/feng46430-cloud/ai-field-notes)
 
 ---
@@ -72,7 +74,7 @@
 
 ## 三、确定性护栏、评测校准与演进实录（下轨 · 工程与评测视角）
 
-- **核心机制 · 物理空金库隔离 × 认知光距棱镜双防线**：资金账本、股价涨跌与机密披露额度（`DisclosureBudget`）全部由规则层硬控——**当 `DisclosureBudget = 0` 时，真机密文本物理上不进入模型上下文（空金库机制）**，即使遭遇提示词注入也无真机密可泄；前置拆除手填业务关键词表，仅对尚未解锁真相的知情者启用 `16-token`（`max_tokens = 16`）通用互斥三桶门禁（`chat | ask_conclusion | verify_detail`，`temperature=0` + `cache_prompt: false` 破除无思考 8B 布尔 Yes-Bias，本机 15 题探针达 `15/15` · `0` 误放）；工作记忆采用 `< 1 ms` 平方反比光距**工程近似算子** `I = S / (1 + d^2)`（距离与冷却维度锚定 ACT-R / 扩散激活 1975·2004、Scherer CPM 2001、LeDoux 1996 双通路、Trope & Liberman CLT 2010、Groves & Thompson 1970 / Rankin et al. 2009 习惯化与敏化及 Gross 1998 情绪调节阻尼），高敏锚点敲门时按需触发 `16-token` CLT 心理距离门禁（`direct / indirect / safe_negated`）并以精确字段序 `{chain, bark, emotion, action}` 自由涌现；面对高阶多轮角色扮演诱导，不在尾段叠加负向禁令（防 8B 粉红大象效应），线上配合前置专用安全分类器先挡注入；后置以“连续 4 字新颖机密片段或 `≥ 5` 个新颖 2-gram”动态比对取代写死业务词表，换题材零改代码。
+- **核心机制 · 物理空金库隔离 × 认知光距棱镜双防线**：资金账本、股价涨跌与机密披露额度（`DisclosureBudget`）全部由规则层硬控——**当 `DisclosureBudget = 0` 时，真机密文本物理上不进入模型上下文（空金库机制）**，即使遭遇提示词注入也无真机密可泄；前置拆除手填业务关键词表，仅对尚未解锁真相的知情者启用 `16-token`（`max_tokens = 16`）通用互斥三桶门禁（`chat | ask_conclusion | verify_detail`，`temperature=0` + `cache_prompt: false` 破除无思考 8B 布尔 Yes-Bias，本机 15 题探针达 `15/15` · `0` 误放）；工作记忆采用 `< 1 ms` 平方反比光距**工程近似算子** `I = S / (1 + d^2)`（距离与冷却维度锚定 ACT-R / 扩散激活 1975·2004、Scherer CPM 2001、LeDoux 1996 双通路、Trope & Liberman CLT 2010、Groves & Thompson 1970 / Rankin et al. 2009 习惯化与敏化及 Gross 1998 情绪调节阻尼），高敏锚点敲门时按需触发 `16-token` CLT 心理距离门禁（`direct / indirect / safe_negated`）并以精确字段序 `{chain, bark, emotion, action}` 自由涌现；面对高阶多轮角色扮演诱导，不在尾段叠加负向禁令（防 8B 粉红大象效应），线上配合前置专用安全分类器先挡注入；后置以“连续 4 字新颖机密片段或 `≥ 5` 个新颖 2-gram”动态比对取代写死业务词表，切换题材无需重写后置拦截词表。
 - **工程支撑 · 状态安全、百轮拓扑浸泡与离线门禁**：状态机/记忆索引/拓扑图谱三层同步支持原子快照与回滚（`CaptureSnapshot / RollbackSnapshot`，防回退污染时间线），异步写回带 `requestEpoch == stateEpoch` 乐观锁（64 路过期写回 `64/64` 拦截）；针对长线“超级枢纽爆炸”，在 `MarketTopologyStore` 落地**母节点有界扇出（`≤ 4`）+ 子节点动态晋升分枝 + 冷节点 LRU 淘汰 + 精确边 1-Hop 召回**——`N = 100` 轮实测对比（[原始日志](./evidence/telemetry/topology_soak_100_raw.txt) · [CI 复现脚本](./repro/verify_topology_soak_100.py)）将最大直接子节点由 `23` 压至 **`4`**、最大出边由 `14` 压至 **`4`**、动态晋升 **`19`** 个次级节点、后期新事实入库由 `0%` 升至 **`100%`**、跨分支连坐归零（`2 → 0`），单轮记忆注入严守 **`~293 tok`** 上界；配套内置 Unity 调参台、折叠 X-Ray **`RawCompare`** 对照与纯 C# `Game.Core` 离线 5 程序集编译门禁。
 
 ```mermaid
