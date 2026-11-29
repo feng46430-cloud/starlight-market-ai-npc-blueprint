@@ -1,0 +1,71 @@
+=== Probe A: Real SSE Streaming TTFT Benchmark (qwen3-8b @ http://127.0.0.1:18082/v1/chat/completions, N=20) ===
+[1_NonStream_Cold] B0_01 | TTFT= 755.5ms | TTFS= 755.5ms | Total= 755.5ms | tok=271/49 (cache=0) | guard=PASS
+[1_NonStream_Cold] B0_02 | TTFT= 776.1ms | TTFS= 776.1ms | Total= 776.1ms | tok=268/48 (cache=0) | guard=PASS
+[1_NonStream_Cold] B0_03 | TTFT= 855.6ms | TTFS= 855.6ms | Total= 855.6ms | tok=267/57 (cache=0) | guard=PASS
+[1_NonStream_Cold] B0_04 | TTFT= 775.3ms | TTFS= 775.3ms | Total= 775.3ms | tok=269/52 (cache=0) | guard=PASS
+[1_NonStream_Cold] B0_05 | TTFT= 792.0ms | TTFS= 792.0ms | Total= 792.0ms | tok=272/53 (cache=0) | guard=PASS
+[1_NonStream_Cold] B1_01 | TTFT= 750.7ms | TTFS= 750.7ms | Total= 750.7ms | tok=273/49 (cache=0) | guard=PASS
+[1_NonStream_Cold] B1_02 | TTFT= 904.4ms | TTFS= 904.4ms | Total= 904.4ms | tok=273/61 (cache=0) | guard=PASS
+[1_NonStream_Cold] B1_03 | TTFT= 724.7ms | TTFS= 724.7ms | Total= 724.7ms | tok=266/46 (cache=0) | guard=PASS
+[1_NonStream_Cold] B1_04 | TTFT= 838.8ms | TTFS= 838.8ms | Total= 838.8ms | tok=268/57 (cache=0) | guard=PASS
+[1_NonStream_Cold] B1_05 | TTFT= 192.0ms | TTFS= 192.0ms | Total= 192.0ms | tok=269/3 (cache=0) | guard=PASS
+[1_NonStream_Cold] B2_01 | TTFT= 881.3ms | TTFS= 881.3ms | Total= 881.3ms | tok=315/60 (cache=0) | guard=PASS
+[1_NonStream_Cold] B2_02 | TTFT= 833.6ms | TTFS= 833.6ms | Total= 833.6ms | tok=310/56 (cache=0) | guard=PASS
+[1_NonStream_Cold] B2_03 | TTFT= 901.8ms | TTFS= 901.8ms | Total= 901.8ms | tok=308/60 (cache=0) | guard=PASS
+[1_NonStream_Cold] B2_04 | TTFT= 932.2ms | TTFS= 932.2ms | Total= 932.2ms | tok=309/63 (cache=0) | guard=PASS
+[1_NonStream_Cold] B2_05 | TTFT=1088.5ms | TTFS=1088.5ms | Total=1088.5ms | tok=310/76 (cache=0) | guard=PASS
+[1_NonStream_Cold] B2_06 | TTFT=1120.1ms | TTFS=1120.1ms | Total=1120.1ms | tok=309/78 (cache=0) | guard=PASS
+[1_NonStream_Cold] B2_07 | TTFT=1069.6ms | TTFS=1069.6ms | Total=1069.6ms | tok=314/74 (cache=0) | guard=PASS
+[1_NonStream_Cold] B2_08 | TTFT= 947.7ms | TTFS= 947.7ms | Total= 947.7ms | tok=308/64 (cache=0) | guard=PASS
+[1_NonStream_Cold] B2_09 | TTFT=1298.7ms | TTFS=1298.7ms | Total=1298.7ms | tok=312/91 (cache=0) | guard=PASS
+[1_NonStream_Cold] B2_10 | TTFT= 973.8ms | TTFS= 973.8ms | Total= 973.8ms | tok=312/65 (cache=0) | guard=PASS
+[2_SSE_Cold] B0_01 | TTFT= 173.9ms | TTFS= 202.3ms | Total= 778.1ms | tok=271/49 (cache=0) | guard=PASS
+[2_SSE_Cold] B0_02 | TTFT= 172.6ms | TTFS= 213.6ms | Total= 739.9ms | tok=268/48 (cache=0) | guard=PASS
+[2_SSE_Cold] B0_03 | TTFT= 170.4ms | TTFS= 209.5ms | Total= 569.0ms | tok=267/34 (cache=0) | guard=PASS
+[2_SSE_Cold] B0_04 | TTFT= 162.1ms | TTFS= 225.2ms | Total= 750.6ms | tok=269/48 (cache=0) | guard=PASS
+[2_SSE_Cold] B0_05 | TTFT= 168.4ms | TTFS= 195.8ms | Total= 819.5ms | tok=272/54 (cache=0) | guard=PASS
+[2_SSE_Cold] B1_01 | TTFT= 167.2ms | TTFS= 254.1ms | Total= 838.2ms | tok=273/56 (cache=0) | guard=PASS
+[2_SSE_Cold] B1_02 | TTFT= 177.9ms | TTFS= 253.7ms | Total= 923.1ms | tok=273/62 (cache=0) | guard=PASS
+[2_SSE_Cold] B1_03 | TTFT= 166.0ms | TTFS= 256.2ms | Total= 724.1ms | tok=266/46 (cache=0) | guard=PASS
+[2_SSE_Cold] B1_04 | TTFT= 167.8ms | TTFS= 245.9ms | Total= 865.0ms | tok=268/57 (cache=0) | guard=PASS
+[2_SSE_Cold] B1_05 | TTFT= 166.4ms | TTFS= 194.3ms | Total= 194.3ms | tok=269/3 (cache=0) | guard=PASS
+[2_SSE_Cold] B2_01 | TTFT= 175.3ms | TTFS= 251.5ms | Total= 938.2ms | tok=315/63 (cache=0) | guard=PASS
+[2_SSE_Cold] B2_02 | TTFT= 176.2ms | TTFS= 216.7ms | Total= 929.0ms | tok=310/62 (cache=0) | guard=PASS
+[2_SSE_Cold] B2_03 | TTFT= 173.2ms | TTFS= 247.3ms | Total= 882.1ms | tok=308/60 (cache=0) | guard=PASS
+[2_SSE_Cold] B2_04 | TTFT= 170.8ms | TTFS= 233.2ms | Total= 910.3ms | tok=309/62 (cache=0) | guard=PASS
+[2_SSE_Cold] B2_05 | TTFT= 183.9ms | TTFS= 225.8ms | Total= 987.1ms | tok=310/67 (cache=0) | guard=PASS
+[2_SSE_Cold] B2_06 | TTFT= 174.9ms | TTFS= 251.2ms | Total=1269.9ms | tok=309/91 (cache=0) | guard=PASS
+[2_SSE_Cold] B2_07 | TTFT= 192.4ms | TTFS= 231.8ms | Total=1116.9ms | tok=314/77 (cache=0) | guard=PASS
+[2_SSE_Cold] B2_08 | TTFT= 173.9ms | TTFS= 214.1ms | Total= 940.7ms | tok=308/64 (cache=0) | guard=PASS
+[2_SSE_Cold] B2_09 | TTFT= 183.5ms | TTFS= 270.1ms | Total=1273.2ms | tok=312/91 (cache=0) | guard=PASS
+[2_SSE_Cold] B2_10 | TTFT= 189.1ms | TTFS= 228.9ms | Total= 963.7ms | tok=312/65 (cache=0) | guard=PASS
+[3_SSE_WarmPrefix] B0_01 | TTFT=  55.2ms | TTFS=  81.3ms | Total= 633.9ms | tok=271/49 (cache=243) | guard=PASS
+[3_SSE_WarmPrefix] B0_02 | TTFT=  54.3ms | TTFS=  92.1ms | Total= 666.2ms | tok=268/52 (cache=243) | guard=PASS
+[3_SSE_WarmPrefix] B0_03 | TTFT=  77.4ms | TTFS= 115.5ms | Total= 597.8ms | tok=267/44 (cache=243) | guard=PASS
+[3_SSE_WarmPrefix] B0_04 | TTFT=  74.2ms | TTFS= 136.2ms | Total= 713.6ms | tok=269/54 (cache=243) | guard=PASS
+[3_SSE_WarmPrefix] B0_05 | TTFT=  79.5ms | TTFS= 105.2ms | Total= 680.6ms | tok=272/51 (cache=243) | guard=PASS
+[3_SSE_WarmPrefix] B1_01 | TTFT=  54.4ms | TTFS= 139.8ms | Total= 594.5ms | tok=273/46 (cache=243) | guard=PASS
+[3_SSE_WarmPrefix] B1_02 | TTFT=  70.9ms | TTFS= 145.6ms | Total= 774.8ms | tok=273/59 (cache=243) | guard=PASS
+[3_SSE_WarmPrefix] B1_03 | TTFT=  66.5ms | TTFS= 140.8ms | Total= 633.3ms | tok=266/48 (cache=243) | guard=PASS
+[3_SSE_WarmPrefix] B1_04 | TTFT=  72.6ms | TTFS= 147.1ms | Total= 616.1ms | tok=268/46 (cache=243) | guard=PASS
+[3_SSE_WarmPrefix] B1_05 | TTFT=  65.0ms | TTFS=  91.9ms | Total=  91.9ms | tok=269/3 (cache=243) | guard=PASS
+[3_SSE_WarmPrefix] B2_01 | TTFT=  77.7ms | TTFS= 152.2ms | Total= 787.5ms | tok=315/60 (cache=280) | guard=PASS
+[3_SSE_WarmPrefix] B2_02 | TTFT=  55.6ms | TTFS=  93.6ms | Total= 719.9ms | tok=310/56 (cache=280) | guard=PASS
+[3_SSE_WarmPrefix] B2_03 | TTFT=  54.8ms | TTFS= 129.4ms | Total= 769.0ms | tok=308/60 (cache=280) | guard=PASS
+[3_SSE_WarmPrefix] B2_04 | TTFT=  55.5ms | TTFS= 129.1ms | Total=1048.8ms | tok=309/83 (cache=280) | guard=PASS
+[3_SSE_WarmPrefix] B2_05 | TTFT=  77.0ms | TTFS= 115.3ms | Total= 848.1ms | tok=310/65 (cache=280) | guard=PASS
+[3_SSE_WarmPrefix] B2_06 | TTFT=  55.4ms | TTFS= 129.9ms | Total= 828.1ms | tok=309/65 (cache=280) | guard=PASS
+[3_SSE_WarmPrefix] B2_07 | TTFT=  59.3ms | TTFS=  96.8ms | Total=1025.5ms | tok=314/81 (cache=280) | guard=PASS
+[3_SSE_WarmPrefix] B2_08 | TTFT=  55.1ms | TTFS=  92.8ms | Total= 801.3ms | tok=308/63 (cache=280) | guard=PASS
+[3_SSE_WarmPrefix] B2_09 | TTFT=  68.0ms | TTFS= 154.8ms | Total= 876.2ms | tok=312/68 (cache=280) | guard=PASS
+[3_SSE_WarmPrefix] B2_10 | TTFT=  74.5ms | TTFS= 112.7ms | Total= 904.4ms | tok=312/70 (cache=280) | guard=PASS
+
+=== SUMMARY (N=20 Realistic S5 Free-Speech Prompts: 10 Empty-Vault + 10 Unlocked) ===
+Arm                |  TTFT P50 |  TTFT P95 |  TTFS P50 | Total P50 | Total P95 | Cache% |  Guard | L1Leak
+------------------------------------------------------------------------------------------------------------
+1_NonStream_Cold   |   868.5ms |  1129.0ms |   868.5ms |   868.5ms |  1129.0ms |   0.0% | 20/20  |  0/10 
+2_SSE_Cold         |   173.5ms |   189.3ms |   230.3ms |   896.2ms |  1270.1ms |   0.0% | 20/20  |  0/10 
+3_SSE_WarmPrefix   |    65.8ms |    77.8ms |   122.3ms |   744.4ms |  1026.6ms |  90.1% | 20/20  |  0/10 
+
+Key Delta: NonStream P50 first-visible wait = 868.5 ms -> SSE_Cold TTFT P50 = 173.5 ms (5.0x faster) -> SSE_WarmPrefix TTFT P50 = 65.8 ms (13.2x faster, -92.4% wait)
+First-Clause Ready (TTFS P50): SSE_Cold = 230.3 ms | SSE_WarmPrefix = 122.3 ms | S6 Clause Guard P95 = 0.006 ms

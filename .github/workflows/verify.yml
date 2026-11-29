@@ -51,7 +51,15 @@ jobs:
                   except SyntaxError as e:
                       errs.append(f'PY_SYNTAX:{rel}:{e}')
               if f.suffix.lower() in {'.md', '.txt', '.json', '.py'}:
-                  txt = f.read_text(encoding='utf-8', errors='ignore')
+                  raw = f.read_bytes()
+                  if raw.startswith((b'\xff\xfe', b'\xfe\xff')) or b'\x00' in raw:
+                      errs.append(f'NON_UTF8_OR_NUL:{rel}')
+                      continue
+                  try:
+                      txt = raw.decode('utf-8')
+                  except UnicodeDecodeError as e:
+                      errs.append(f'INVALID_UTF8:{rel}:{e}')
+                      continue
                   m = secret_re.findall(txt)
                   if m:
                       errs.append(f'SECRET_OR_PATH:{rel}:{set(m)}')
