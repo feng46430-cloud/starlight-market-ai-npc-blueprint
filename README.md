@@ -152,19 +152,22 @@ python repro/verify_scorecard.py
 # 2) 核验 N=100 轮世界拓扑浸泡（有界扇出<=4 + 动态晋升 + 冷节点 LRU + 精确边 1-Hop）
 python repro/verify_topology_soak_100.py
 
-# 3) （需本地 18082 模型服务）复现 N=45 通用语义门禁 + N=20 五组架构重复压测
+# 3) 核验 S1-S6 确定性合约与 Fail-Closed 守门回归（16 项零依赖单测，已接入 GitHub Actions CI）
+python repro/verify_s1_s6_contracts.py
+
+# 4) （需本地 18082 模型服务）复现 N=45 通用语义门禁 + N=20 五组架构重复压测
 python repro/bench_4arm_and_s3_stress.py --trials 20 --endpoint http://127.0.0.1:18082/v1/chat/completions
 
-# 4) （需本地 18082 模型服务）复现 N=60 四桶门禁泛化 + N=20 L0/L1 分层信息雾度三轮对照压测
+# 5) （需本地 18082 模型服务）复现 N=60 四桶门禁泛化 + N=20 L0/L1 分层信息雾度三轮对照压测
 python repro/bench_4arm_and_s3_stress.py --only-tiered-fog --trials 20 --endpoint http://127.0.0.1:18082/v1/chat/completions
 
-# 5) （需本地 /v1/rerank 服务）复现 N=10 精排边界负向选型探针
+# 6) （需本地 /v1/rerank 服务）复现 N=10 精排边界负向选型探针
 python repro/probe_reranker_cliff.py --endpoint http://127.0.0.1:18083/v1/rerank
 
-# 6) （需本地 18081 Embedding + 18082 LLM 服务）复现固定权限底盘 x 离线 OID 飞轮门禁 4 阶段探针
+# 7) （需本地 18081 Embedding + 18082 LLM 服务）复现固定权限底盘 x 离线 OID 飞轮门禁 4 阶段探针
 python repro/probe_oid_flywheel.py
 
-# 7) （需本地 18082 模型服务）复现 N=20 非流式 vs SSE 冷/暖前缀首字延迟（TTFT / TTFS）三轨基准
+# 8) （需本地 18082 模型服务）复现 N=20 非流式 vs SSE 冷/暖前缀首字延迟（TTFT / TTFS）三轨基准
 python repro/probe_sse_ttft.py --endpoint http://127.0.0.1:18082/v1/chat/completions
 ```
 

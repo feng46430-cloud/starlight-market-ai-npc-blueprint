@@ -26,6 +26,9 @@ jobs:
       - name: Verify N=100-turn bounded world-topology soak & dynamic child promotion
         run: python repro/verify_topology_soak_100.py
 
+      - name: Verify S1-S6 deterministic pipeline contracts & Fail-Closed guards
+        run: python repro/verify_s1_s6_contracts.py
+
       - name: Verify generic secret, local-path & file-type hygiene
         run: |
           python - << 'EOF'
