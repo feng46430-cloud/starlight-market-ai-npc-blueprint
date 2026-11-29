@@ -7,3 +7,6 @@ desktop.ini
 *.conflict-*
 .vscode/
 .idea/
+
+__pycache__/
+*.pyc
