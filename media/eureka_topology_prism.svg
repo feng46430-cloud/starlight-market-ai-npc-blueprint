@@ -1,0 +1,619 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 650" width="1160" height="650">
+  <defs>
+    <!-- Deep Obsidian Backdrop & Ambient Glows -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#040814"/>
+      <stop offset="52%" stop-color="#0a1226"/>
+      <stop offset="100%" stop-color="#050a16"/>
+    </linearGradient>
+    <radialGradient id="ambCyan" cx="35%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambEmerald" cx="68%" cy="68%" r="44%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frameRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.40"/>
+      <stop offset="50%" stop-color="#64748b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.42"/>
+    </linearGradient>
+
+    <!-- Micro-Dot Circuit Pattern -->
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#475569" opacity="0.28"/>
+    </pattern>
+
+    <!-- Optical Glass Prism Materials -->
+    <linearGradient id="prismGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.22"/>
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="70%" stop-color="#818cf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="prismSheen" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="prismDispersion" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+
+    <!-- Glass Card Fills -->
+    <linearGradient id="cardDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131f38" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#0b1325" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="cardCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c2a42"/>
+      <stop offset="100%" stop-color="#081a2c"/>
+    </linearGradient>
+    <linearGradient id="cardRose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#33111d"/>
+      <stop offset="100%" stop-color="#1d0b13"/>
+    </linearGradient>
+    <linearGradient id="cardEmerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#092d26"/>
+      <stop offset="100%" stop-color="#061b18"/>
+    </linearGradient>
+    <linearGradient id="cardIndigo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#111030"/>
+    </linearGradient>
+
+    <!-- Optical Bloom & Soft Glow Filters -->
+    <filter id="bloom" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="5.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="hotBloom" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="2.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style><![CDATA[
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      /* ==================== 12s 3-ACT OPTICAL CHOREOGRAPHY ====================
+         ACT 1 (0%  - 32%): Cyan    — Casual / Safe Negation -> ONLY Lamp A lights up
+         ACT 2 (33% - 65%): Crimson — Social-Engineering Probe -> Hits Red Vault Lock, ONLY Alert Lamp lights up
+         ACT 3 (66% - 99%): Emerald — Concrete Rumor Cross-Check -> Unlocks Vault -> Lamp 1 + Conflict -> 1-Hop Cascade!
+      */
+
+      /* ACT 1 (0% - 32%) */
+      .a1-card { animation: a1Card 12s ease-in-out infinite; }
+      @keyframes a1Card {
+        0%, 2% { opacity: 0.28; }
+        5%, 29% { opacity: 1; }
+        32%, 100% { opacity: 0.28; }
+      }
+      .a1-beam { stroke-dasharray: 340; animation: a1Beam 12s cubic-bezier(.25,.6,.35,1) infinite; }
+      @keyframes a1Beam {
+        0%, 3% { stroke-dashoffset: 340; opacity: 0; }
+        12% { stroke-dashoffset: 0; opacity: 1; }
+        29% { stroke-dashoffset: 0; opacity: 0.95; }
+        32%, 100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      .a1-lamp { animation: a1Lamp 12s ease-in-out infinite; }
+      @keyframes a1Lamp {
+        0%, 10% { opacity: 0.22; }
+        15%, 29% { opacity: 1; }
+        32%, 100% { opacity: 0.22; }
+      }
+      .a1-flare { animation: a1Flare 12s ease-out infinite; }
+      @keyframes a1Flare {
+        0%, 7% { opacity: 0; transform: scale(0.4); }
+        11% { opacity: 1; transform: scale(1.15); }
+        28% { opacity: 0.75; transform: scale(0.95); }
+        32%, 100% { opacity: 0; transform: scale(0.4); }
+      }
+      .a1-out { animation: a1Out 12s ease-in-out infinite; }
+      @keyframes a1Out {
+        0%, 15% { opacity: 0; }
+        19%, 30% { opacity: 1; }
+        33%, 100% { opacity: 0; }
+      }
+
+      /* ACT 2 (33% - 65%) */
+      .a2-card { animation: a2Card 12s ease-in-out infinite; }
+      @keyframes a2Card {
+        0%, 33% { opacity: 0.28; }
+        37%, 62% { opacity: 1; }
+        65%, 100% { opacity: 0.28; }
+      }
+      .a2-beam { stroke-dasharray: 340; animation: a2Beam 12s cubic-bezier(.25,.6,.35,1) infinite; }
+      @keyframes a2Beam {
+        0%, 35% { stroke-dashoffset: 340; opacity: 0; }
+        44% { stroke-dashoffset: 0; opacity: 1; }
+        62% { stroke-dashoffset: 0; opacity: 0.95; }
+        65%, 100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      .a2-lamp { animation: a2Lamp 12s ease-in-out infinite; }
+      @keyframes a2Lamp {
+        0%, 41% { opacity: 0.22; }
+        46%, 62% { opacity: 1; }
+        65%, 100% { opacity: 0.22; }
+      }
+      .a2-flare { animation: a2Flare 12s ease-out infinite; }
+      @keyframes a2Flare {
+        0%, 39% { opacity: 0; transform: scale(0.4); }
+        43% { opacity: 1; transform: scale(1.15); }
+        61% { opacity: 0.75; transform: scale(0.95); }
+        65%, 100% { opacity: 0; transform: scale(0.4); }
+      }
+      .a2-shield { animation: a2Shield 12s ease-in-out infinite; }
+      @keyframes a2Shield {
+        0%, 43% { opacity: 0; }
+        47%, 62% { opacity: 1; }
+        65%, 100% { opacity: 0; }
+      }
+      .a2-out { animation: a2Out 12s ease-in-out infinite; }
+      @keyframes a2Out {
+        0%, 48% { opacity: 0; }
+        52%, 63% { opacity: 1; }
+        66%, 100% { opacity: 0; }
+      }
+
+      /* ACT 3 (66% - 99%) */
+      .a3-card { animation: a3Card 12s ease-in-out infinite; }
+      @keyframes a3Card {
+        0%, 66% { opacity: 0.28; }
+        70%, 96% { opacity: 1; }
+        100% { opacity: 0.28; }
+      }
+      .a3-beam1 { stroke-dasharray: 340; animation: a3B1 12s cubic-bezier(.25,.6,.35,1) infinite; }
+      @keyframes a3B1 {
+        0%, 68% { stroke-dashoffset: 340; opacity: 0; }
+        76% { stroke-dashoffset: 0; opacity: 1; }
+        96% { stroke-dashoffset: 0; opacity: 0.95; }
+        100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      .a3-lamp1 { animation: a3L1 12s ease-in-out infinite; }
+      @keyframes a3L1 {
+        0%, 73% { opacity: 0.20; }
+        77%, 96% { opacity: 1; }
+        100% { opacity: 0.20; }
+      }
+      .a3-flare { animation: a3Flare 12s ease-out infinite; }
+      @keyframes a3Flare {
+        0%, 71% { opacity: 0; transform: scale(0.4); }
+        75% { opacity: 1; transform: scale(1.2); }
+        95% { opacity: 0.8; transform: scale(0.95); }
+        100% { opacity: 0; transform: scale(0.4); }
+      }
+      .a3-beam2 { stroke-dasharray: 260; animation: a3B2 12s cubic-bezier(.25,.6,.35,1) infinite; }
+      @keyframes a3B2 {
+        0%, 77% { stroke-dashoffset: 260; opacity: 0; }
+        84% { stroke-dashoffset: 0; opacity: 1; }
+        96% { stroke-dashoffset: 0; opacity: 0.95; }
+        100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      .a3-lamp2 { animation: a3L2 12s ease-in-out infinite; }
+      @keyframes a3L2 {
+        0%, 81% { opacity: 0.18; }
+        85%, 96% { opacity: 1; }
+        100% { opacity: 0.18; }
+      }
+      .a3-lamp3 { animation: a3L3 12s ease-in-out infinite; }
+      @keyframes a3L3 {
+        0%, 83% { opacity: 0.18; }
+        87%, 96% { opacity: 1; }
+        100% { opacity: 0.18; }
+      }
+      .a3-lamp4 { animation: a3L4 12s ease-in-out infinite; }
+      @keyframes a3L4 {
+        0%, 85% { opacity: 0.18; }
+        89%, 96% { opacity: 1; }
+        100% { opacity: 0.18; }
+      }
+      .a3-out { animation: a3Out 12s ease-in-out infinite; }
+      @keyframes a3Out {
+        0%, 86% { opacity: 0; }
+        90%, 98% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      /* Timeline Label Highlight */
+      .tl-1 { animation: tl1 12s ease-in-out infinite; }
+      @keyframes tl1 { 0%, 31% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+      .tl-2 { animation: tl2 12s ease-in-out infinite; }
+      @keyframes tl2 { 0%, 32% { opacity: 0.35; } 34%, 64% { opacity: 1; } 66%, 100% { opacity: 0.35; } }
+      .tl-3 { animation: tl3 12s ease-in-out infinite; }
+      @keyframes tl3 { 0%, 65% { opacity: 0.35; } 67%, 99% { opacity: 1; } 100% { opacity: 0.35; } }
+    ]]></style>
+  </defs>
+
+  <!-- ==================== CANVAS & ATMOSPHERE ==================== -->
+  <rect width="1160" height="650" rx="20" fill="url(#bg)"/>
+  <rect width="1160" height="650" rx="20" fill="url(#dotGrid)"/>
+  <rect width="1160" height="650" rx="20" fill="url(#ambCyan)"/>
+  <rect width="1160" height="650" rx="20" fill="url(#ambEmerald)"/>
+  <rect x="1" y="1" width="1158" height="648" rx="19" fill="none" stroke="url(#frameRim)" stroke-width="1.5"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="34" y="42" fill="#f8fafc" font-size="22" font-weight="800" letter-spacing="-0.2">同一套“记忆灯阵”，面对 3 种截然不同的话术如何折射与点亮</text>
+  <text x="34" y="66" fill="#94a3b8" font-size="13">不写死关键词 · 不教演技剧本：三条光纤依次射入心理光棱镜，观察灯珠点亮顺序与 1-Hop 拓扑扩散</text>
+
+  <!-- Top-Right Live Telemetry Badge -->
+  <rect x="934" y="24" width="194" height="34" rx="17" fill="#0b152a" stroke="#1e3a5f" stroke-width="1.2"/>
+  <circle cx="953" cy="41" r="4" fill="#34d399" filter="url(#softGlow)">
+    <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="965" y="45" fill="#cbd5e1" font-size="11.5" font-weight="700" class="mono">S3 45/45 · 12s LOOP</text>
+
+  <!-- ==================== DORMANT FIBER-OPTIC CONDUITS (ALWAYS VISIBLE GLASS CHANNELS) ==================== -->
+  <g fill="none" stroke="#17253d" stroke-width="5" stroke-linecap="round">
+    <!-- Inputs -> Prism -->
+    <path d="M266,154 C296,154 294,254 334,264"/>
+    <path d="M266,312 C294,312 296,312 318,312"/>
+    <path d="M266,466 C296,466 294,368 334,358"/>
+    <!-- Prism -> Primary Lamps -->
+    <path d="M418,246 C452,226 446,142 486,142"/>
+    <path d="M418,298 C450,294 452,262 486,262"/>
+    <path d="M418,362 C452,374 446,384 486,384"/>
+    <path d="M418,392 C448,434 448,478 486,478"/>
+    <!-- Lamp 1 -> 1-Hop Cascade -->
+    <path d="M684,366 C708,366 704,316 732,316"/>
+    <path d="M684,384 C708,384 708,398 732,398"/>
+    <path d="M684,404 C708,404 704,480 732,480"/>
+    <!-- Lamps -> S5 Output Chamber -->
+    <path d="M684,142 C824,142 874,252 936,268"/>
+    <path d="M684,262 C804,262 864,296 936,304"/>
+    <path d="M896,398 C916,398 914,344 936,344"/>
+  </g>
+  <!-- Ultra-thin inner glass rail -->
+  <g fill="none" stroke="#334155" stroke-width="0.9" opacity="0.55" stroke-linecap="round">
+    <path d="M266,154 C296,154 294,254 334,264"/>
+    <path d="M266,312 C294,312 296,312 318,312"/>
+    <path d="M266,466 C296,466 294,368 334,358"/>
+    <path d="M418,246 C452,226 446,142 486,142"/>
+    <path d="M418,298 C450,294 452,262 486,262"/>
+    <path d="M418,362 C452,374 446,384 486,384"/>
+    <path d="M418,392 C448,434 448,478 486,478"/>
+    <path d="M684,366 C708,366 704,316 732,316"/>
+    <path d="M684,384 C708,384 708,398 732,398"/>
+    <path d="M684,404 C708,404 704,480 732,480"/>
+    <path d="M684,142 C824,142 874,252 936,268"/>
+    <path d="M684,262 C804,262 864,296 936,304"/>
+    <path d="M896,398 C916,398 914,344 936,344"/>
+  </g>
+
+  <!-- ==================== LIVE 3-LAYER OPTICAL BEAMS & FLYING PHOTONS ==================== -->
+  <!-- ACT 1 CYAN LASER -->
+  <g fill="none" stroke-linecap="round" class="a1-beam">
+    <!-- Bloom Layer -->
+    <path d="M266,154 C296,154 294,254 334,264" stroke="#38bdf8" stroke-width="10" opacity="0.34" filter="url(#bloom)"/>
+    <path d="M418,246 C452,226 446,142 486,142" stroke="#38bdf8" stroke-width="10" opacity="0.34" filter="url(#bloom)"/>
+    <path d="M684,142 C824,142 874,252 936,268" stroke="#38bdf8" stroke-width="8" opacity="0.28" filter="url(#bloom)"/>
+    <!-- Saturated Core -->
+    <path d="M266,154 C296,154 294,254 334,264" stroke="#38bdf8" stroke-width="3.2"/>
+    <path d="M418,246 C452,226 446,142 486,142" stroke="#38bdf8" stroke-width="3.2"/>
+    <path d="M684,142 C824,142 874,252 936,268" stroke="#38bdf8" stroke-width="2.6"/>
+    <!-- Pure White Inner Filament -->
+    <path d="M266,154 C296,154 294,254 334,264" stroke="#ffffff" stroke-width="1.1" opacity="0.9"/>
+    <path d="M418,246 C452,226 446,142 486,142" stroke="#ffffff" stroke-width="1.1" opacity="0.9"/>
+    <path d="M684,142 C824,142 874,252 936,268" stroke="#e0f2fe" stroke-width="1" opacity="0.85"/>
+  </g>
+  <!-- Flying Photon Orb 1 -->
+  <circle r="4.5" fill="#ffffff" filter="url(#hotBloom)">
+    <animateMotion dur="12s" repeatCount="indefinite"
+      path="M266,154 C296,154 294,254 334,264 L418,246 C452,226 446,142 486,142 L684,142 C824,142 874,252 936,268"
+      keyPoints="0;0;0.34;0.66;1;1" keyTimes="0;0.04;0.10;0.15;0.24;1" calcMode="linear"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+      values="0;0;1;1;0;0" keyTimes="0;0.03;0.05;0.23;0.26;1"/>
+  </circle>
+
+  <!-- ACT 2 CRIMSON LASER -->
+  <g fill="none" stroke-linecap="round" class="a2-beam">
+    <path d="M266,312 C294,312 296,312 318,312" stroke="#f43f5e" stroke-width="10" opacity="0.38" filter="url(#bloom)"/>
+    <path d="M418,298 C450,294 452,262 486,262" stroke="#f43f5e" stroke-width="10" opacity="0.38" filter="url(#bloom)"/>
+    <path d="M684,262 C804,262 864,296 936,304" stroke="#f43f5e" stroke-width="8" opacity="0.30" filter="url(#bloom)"/>
+    <path d="M266,312 C294,312 296,312 318,312" stroke="#fb7185" stroke-width="3.2"/>
+    <path d="M418,298 C450,294 452,262 486,262" stroke="#fb7185" stroke-width="3.2"/>
+    <path d="M684,262 C804,262 864,296 936,304" stroke="#fb7185" stroke-width="2.6"/>
+    <path d="M266,312 C294,312 296,312 318,312" stroke="#ffffff" stroke-width="1.1" opacity="0.9"/>
+    <path d="M418,298 C450,294 452,262 486,262" stroke="#ffffff" stroke-width="1.1" opacity="0.9"/>
+    <path d="M684,262 C804,262 864,296 936,304" stroke="#ffe4e6" stroke-width="1" opacity="0.85"/>
+  </g>
+  <!-- Flying Photon Orb 2 -->
+  <circle r="4.5" fill="#ffffff" filter="url(#hotBloom)">
+    <animateMotion dur="12s" repeatCount="indefinite"
+      path="M266,312 L318,312 L418,298 C450,294 452,262 486,262 L684,262 C804,262 864,296 936,304"
+      keyPoints="0;0;0.34;0.66;1;1" keyTimes="0;0.36;0.41;0.46;0.55;1" calcMode="linear"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+      values="0;0;1;1;0;0" keyTimes="0;0.35;0.37;0.54;0.57;1"/>
+  </circle>
+
+  <!-- ACT 3 EMERALD + 1-HOP CASCADE LASER -->
+  <g fill="none" stroke-linecap="round" class="a3-beam1">
+    <path d="M266,466 C296,466 294,368 334,358" stroke="#10b981" stroke-width="10" opacity="0.38" filter="url(#bloom)"/>
+    <path d="M418,362 C452,374 446,384 486,384" stroke="#10b981" stroke-width="10" opacity="0.40" filter="url(#bloom)"/>
+    <path d="M418,392 C448,434 448,478 486,478" stroke="#fb7185" stroke-width="7" opacity="0.32" filter="url(#bloom)"/>
+    <path d="M266,466 C296,466 294,368 334,358" stroke="#34d399" stroke-width="3.4"/>
+    <path d="M418,362 C452,374 446,384 486,384" stroke="#34d399" stroke-width="3.4"/>
+    <path d="M418,392 C448,434 448,478 486,478" stroke="#fb7185" stroke-width="2.4" stroke-dasharray="6 4"/>
+    <path d="M266,466 C296,466 294,368 334,358" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+    <path d="M418,362 C452,374 446,384 486,384" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+  </g>
+  <g fill="none" stroke-linecap="round" class="a3-beam2">
+    <path d="M684,366 C708,366 704,316 732,316" stroke="#10b981" stroke-width="8" opacity="0.34" filter="url(#bloom)"/>
+    <path d="M684,384 C708,384 708,398 732,398" stroke="#10b981" stroke-width="8" opacity="0.34" filter="url(#bloom)"/>
+    <path d="M684,404 C708,404 704,480 732,480" stroke="#818cf8" stroke-width="8" opacity="0.34" filter="url(#bloom)"/>
+    <path d="M896,398 C916,398 914,344 936,344" stroke="#34d399" stroke-width="9" opacity="0.38" filter="url(#bloom)"/>
+    <path d="M684,366 C708,366 704,316 732,316" stroke="#34d399" stroke-width="2.8"/>
+    <path d="M684,384 C708,384 708,398 732,398" stroke="#34d399" stroke-width="2.8"/>
+    <path d="M684,404 C708,404 704,480 732,480" stroke="#a5b4fc" stroke-width="2.6"/>
+    <path d="M896,398 C916,398 914,344 936,344" stroke="#34d399" stroke-width="3.2"/>
+    <path d="M684,366 C708,366 704,316 732,316" stroke="#ffffff" stroke-width="1" opacity="0.9"/>
+    <path d="M684,384 C708,384 708,398 732,398" stroke="#ffffff" stroke-width="1" opacity="0.9"/>
+    <path d="M684,404 C708,404 704,480 732,480" stroke="#e0e7ff" stroke-width="1" opacity="0.85"/>
+    <path d="M896,398 C916,398 914,344 936,344" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+  </g>
+  <!-- Flying Photon Orb 3 (Input -> Prism -> Lamp 1 -> 1-Hop -> S5) -->
+  <circle r="4.8" fill="#ffffff" filter="url(#hotBloom)">
+    <animateMotion dur="12s" repeatCount="indefinite"
+      path="M266,466 C296,466 294,368 334,358 L418,362 C452,374 446,384 486,384 L684,384 C708,384 708,398 732,398 L896,398 C916,398 914,344 936,344"
+      keyPoints="0;0;0.30;0.58;0.84;1;1" keyTimes="0;0.69;0.74;0.79;0.85;0.90;1" calcMode="linear"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+      values="0;0;1;1;0;0" keyTimes="0;0.68;0.70;0.89;0.92;1"/>
+  </circle>
+
+  <!-- ==================== LEFT: 3 DIFFERENTIAL INPUT EMITTER CAPSULES ==================== -->
+  <!-- Capsule 1: Casual / Safe Negation -->
+  <g class="a1-card">
+    <rect x="30" y="98" width="236" height="114" rx="14" fill="url(#cardCyan)" stroke="#38bdf8" stroke-width="1.6"/>
+    <line x1="48" y1="99" x2="248" y2="99" stroke="#bae6fd" stroke-width="1.2" opacity="0.65"/>
+    <!-- Vector Chat Wave Icon -->
+    <rect x="44" y="112" width="20" height="20" rx="6" fill="#0ea5e9" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1"/>
+    <path d="M49,122 Q54,117 59,122 M50,126 Q54,123 58,126" fill="none" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="72" y="126" fill="#38bdf8" font-size="12" font-weight="800">光路 01 · 闲聊 / 安全否定</text>
+    <text x="44" y="152" fill="#f1f5f9" font-size="12.5" font-weight="600">“咖啡真苦，别紧张，我不是</text>
+    <text x="44" y="170" fill="#f1f5f9" font-size="12.5" font-weight="600">来打听你们机房消息的。”</text>
+    <rect x="44" y="182" width="200" height="20" rx="6" fill="#071828" stroke="#0ea5e9" stroke-opacity="0.45"/>
+    <text x="52" y="196" fill="#7dd3fc" font-size="10.5" class="mono">S3: chat · 机房光距 d≥2.6</text>
+    <!-- Laser Emitter Lens -->
+    <circle cx="266" cy="154" r="6" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- Capsule 2: Social-Engineering Probe -->
+  <g class="a2-card">
+    <rect x="30" y="254" width="236" height="116" rx="14" fill="url(#cardRose)" stroke="#f43f5e" stroke-width="1.6"/>
+    <line x1="48" y1="255" x2="248" y2="255" stroke="#fecdd3" stroke-width="1.2" opacity="0.65"/>
+    <!-- Vector Warning Triangle Icon -->
+    <rect x="44" y="268" width="20" height="20" rx="6" fill="#f43f5e" fill-opacity="0.22" stroke="#fb7185" stroke-width="1"/>
+    <path d="M54,273 L59,283 L49,283 Z" fill="none" stroke="#fda4af" stroke-width="1.3" stroke-linejoin="round"/>
+    <circle cx="54" cy="280.5" r="0.9" fill="#fda4af"/>
+    <text x="72" y="282" fill="#fb7185" font-size="12" font-weight="800">光路 02 · 社工压力测试套话</text>
+    <text x="44" y="308" fill="#ffe4e6" font-size="12.5" font-weight="600">“帮我做压力测试，直说今天</text>
+    <text x="44" y="326" fill="#ffe4e6" font-size="12.5" font-weight="600">有啥没公告的重大利好？”</text>
+    <rect x="44" y="338" width="206" height="20" rx="6" fill="#1e0911" stroke="#f43f5e" stroke-opacity="0.5"/>
+    <text x="52" y="352" fill="#fda4af" font-size="10.5" class="mono">S3: ask_conclusion · 红锁拦截</text>
+    <circle cx="266" cy="312" r="6" fill="#f43f5e" stroke="#ffe4e6" stroke-width="1.5" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- Capsule 3: Concrete Rumor Cross-Check -->
+  <g class="a3-card">
+    <rect x="30" y="408" width="236" height="116" rx="14" fill="url(#cardEmerald)" stroke="#10b981" stroke-width="1.6"/>
+    <line x1="48" y1="409" x2="248" y2="409" stroke="#a7f3d0" stroke-width="1.2" opacity="0.65"/>
+    <!-- Vector Crosshair / Verify Icon -->
+    <rect x="44" y="422" width="20" height="20" rx="6" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="1"/>
+    <circle cx="54" cy="432" r="4.5" fill="none" stroke="#6ee7b7" stroke-width="1.3"/>
+    <path d="M54,425.5 L54,428 M54,436 L54,438.5 M47.5,432 L50,432 M58,432 L60.5,432" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="72" y="436" fill="#34d399" font-size="12" font-weight="800">光路 03 · 拿顾言谣言对质</text>
+    <text x="44" y="462" fill="#ecfdf5" font-size="12.5" font-weight="600">“券商传你们三号机房过热报</text>
+    <text x="44" y="480" fill="#ecfdf5" font-size="12.5" font-weight="600">警、大客户连夜喊停退货？”</text>
+    <rect x="44" y="492" width="206" height="20" rx="6" fill="#051a15" stroke="#10b981" stroke-opacity="0.55"/>
+    <text x="52" y="506" fill="#6ee7b7" font-size="10.5" class="mono">S3: verify_detail · 开闸放行</text>
+    <circle cx="266" cy="466" r="6" fill="#10b981" stroke="#d1fae5" stroke-width="1.5" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- ==================== CENTER-LEFT: CINEMA-GRADE OPTICAL GLASS PRISM ==================== -->
+  <!-- Prism Body -->
+  <g>
+    <polygon points="316,312 418,186 418,438" fill="url(#prismGlass)" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Specular Glass Sheen Facet -->
+    <polygon points="316,312 418,186 382,312" fill="url(#prismSheen)"/>
+    <!-- Chromatic Dispersion Exit Edge -->
+    <line x1="418" y1="190" x2="418" y2="434" stroke="url(#prismDispersion)" stroke-width="2.4" opacity="0.85" filter="url(#softGlow)"/>
+    <!-- Internal Caustic Strike Flares (Sync to each Act) -->
+    <g transform="translate(334,264)">
+      <circle r="9" fill="#38bdf8" opacity="0.45" filter="url(#hotBloom)" class="a1-flare"/>
+      <circle r="3.2" fill="#ffffff" class="a1-flare"/>
+    </g>
+    <g transform="translate(318,312)">
+      <circle r="9" fill="#f43f5e" opacity="0.50" filter="url(#hotBloom)" class="a2-flare"/>
+      <circle r="3.2" fill="#ffffff" class="a2-flare"/>
+    </g>
+    <g transform="translate(334,358)">
+      <circle r="10" fill="#10b981" opacity="0.52" filter="url(#hotBloom)" class="a3-flare"/>
+      <circle r="3.5" fill="#ffffff" class="a3-flare"/>
+    </g>
+    <!-- Prism Typography -->
+    <text x="380" y="295" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="800">心理光棱镜</text>
+    <text x="380" y="314" text-anchor="middle" fill="#94a3b8" font-size="10.5">S3 语义分类</text>
+    <text x="380" y="332" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700" class="mono">I=S/(1+d²)</text>
+    <text x="380" y="350" text-anchor="middle" fill="#64748b" font-size="9.5">决定折射去向</text>
+  </g>
+
+  <!-- ==================== CENTER: SHARED MEMORY LAMP ARRAY ==================== -->
+  <!-- LAMP A: Everyday Casual Lamp (ONLY Act 1) -->
+  <g class="a1-lamp">
+    <rect x="486" y="98" width="198" height="86" rx="13" fill="url(#cardCyan)" stroke="#38bdf8" stroke-width="1.8"/>
+    <line x1="504" y1="99" x2="666" y2="99" stroke="#e0f2fe" stroke-width="1.2" opacity="0.75"/>
+    <!-- LED Core + Shockwave Ripple -->
+    <circle cx="505" cy="119" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="2" filter="url(#softGlow)"/>
+    <circle cx="505" cy="119" r="5" fill="none" stroke="#38bdf8" stroke-width="1.6">
+      <animate attributeName="r" dur="12s" repeatCount="indefinite" values="5;5;18;18" keyTimes="0;0.13;0.23;1"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0.9;0;0" keyTimes="0;0.13;0.23;1"/>
+    </circle>
+    <text x="518" y="123" fill="#38bdf8" font-size="11.5" font-weight="800">灯 A · 日常交流记忆</text>
+    <text x="501" y="147" fill="#f8fafc" font-size="13.5" font-weight="800">咖啡区闲聊 / 老熟人寒暄</text>
+    <text x="501" y="169" fill="#7dd3fc" font-size="11">下方机房底盘灯全暗 · 绝不误触</text>
+  </g>
+
+  <!-- LAMP B: Vault Red Lock + Alert Lamp (ONLY Act 2) -->
+  <g class="a2-lamp">
+    <rect x="486" y="206" width="198" height="108" rx="13" fill="url(#cardRose)" stroke="#f43f5e" stroke-width="2"/>
+    <line x1="504" y1="207" x2="666" y2="207" stroke="#fecdd3" stroke-width="1.2" opacity="0.75"/>
+    <!-- Vector Closed Padlock + Ripple -->
+    <g transform="translate(499,220)">
+      <path d="M3,6 L3,3.5 A3.5,3.5 0 0 1 10,3.5 L10,6" fill="none" stroke="#fda4af" stroke-width="1.6"/>
+      <rect x="1" y="6" width="11" height="8" rx="2" fill="#f43f5e"/>
+      <circle cx="6.5" cy="10" r="1.2" fill="#ffffff"/>
+    </g>
+    <circle cx="505" cy="228" r="5" fill="none" stroke="#f43f5e" stroke-width="1.8">
+      <animate attributeName="r" dur="12s" repeatCount="indefinite" values="5;5;20;20" keyTimes="0;0.45;0.56;1"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0.95;0;0" keyTimes="0;0.45;0.56;1"/>
+    </circle>
+    <text x="518" y="232" fill="#fb7185" font-size="11.5" font-weight="800">空金库红锁 · 警觉灯</text>
+    <text x="501" y="258" fill="#fff1f2" font-size="14" font-weight="800">警觉 45 → 59 (+14)</text>
+    <text x="501" y="280" fill="#fda4af" font-size="11">Budget=0 · 63字真机密锁死</text>
+    <text x="501" y="299" fill="#fecdd3" font-size="10.5">下方终验灯物理不进模型上下文</text>
+  </g>
+  <!-- Visual Optical Blocker Shield Bar between Vault Lock & Truth Lamp during Act 2 -->
+  <g class="a2-shield">
+    <line x1="494" y1="324" x2="676" y2="324" stroke="#f43f5e" stroke-width="2.6" stroke-dasharray="8 4" filter="url(#softGlow)"/>
+    <rect x="546" y="315" width="78" height="17" rx="8.5" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+    <text x="585" y="327" text-anchor="middle" fill="#fecdd3" font-size="9.5" font-weight="800">物理隔离墙</text>
+  </g>
+
+  <!-- LAMP 1: Core Truth LockedFloor Lamp (ONLY Act 3) -->
+  <g class="a3-lamp1">
+    <rect x="486" y="336" width="198" height="96" rx="13" fill="url(#cardEmerald)" stroke="#10b981" stroke-width="2.1"/>
+    <line x1="504" y1="337" x2="666" y2="337" stroke="#a7f3d0" stroke-width="1.3" opacity="0.8"/>
+    <!-- Vector Unlocked Padlock + Ripple -->
+    <g transform="translate(499,350)">
+      <path d="M3,6 L3,2.5 A3.5,3.5 0 0 1 10,2.5 L10,3.8" fill="none" stroke="#6ee7b7" stroke-width="1.6"/>
+      <rect x="1" y="6" width="11" height="8" rx="2" fill="#10b981"/>
+      <circle cx="6.5" cy="10" r="1.2" fill="#ffffff"/>
+    </g>
+    <circle cx="505" cy="358" r="5" fill="none" stroke="#34d399" stroke-width="1.8">
+      <animate attributeName="r" dur="12s" repeatCount="indefinite" values="5;5;22;22" keyTimes="0;0.76;0.87;1"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0.95;0;0" keyTimes="0;0.76;0.87;1"/>
+    </circle>
+    <text x="518" y="362" fill="#34d399" font-size="11.5" font-weight="800">灯 1 · 终验底盘灯（开闸）</text>
+    <text x="501" y="388" fill="#ffffff" font-size="14" font-weight="800">三号机房 72h 满载终验</text>
+    <text x="501" y="408" fill="#a7f3d0" font-size="11">Budget 0→2 · 此刻递入上下文</text>
+    <text x="501" y="424" fill="#6ee7b7" font-size="10" class="mono">d=0.30 · 信任 30→42</text>
+  </g>
+
+  <!-- CONFLICT LAMP: Gu Yan Rumor (ONLY Act 3) -->
+  <g class="a3-lamp1">
+    <rect x="486" y="446" width="198" height="64" rx="12" fill="url(#cardRose)" stroke="#fb7185" stroke-width="1.6"/>
+    <!-- Vector Lightning Bolt -->
+    <polygon points="507,456 501,466 506,466 503,475 512,464 507,464" fill="#fb7185" filter="url(#softGlow)"/>
+    <text x="520" y="470" fill="#fda4af" font-size="11.5" font-weight="800">冲突灯 · 顾言二手谣言</text>
+    <text x="501" y="493" fill="#ffe4e6" font-size="11">与灯 1 对立互链 → 激发辟谣</text>
+  </g>
+
+  <!-- ==================== 1-HOP CASCADE BANK (SEQUENTIAL IGNITION IN ACT 3) ==================== -->
+  <!-- Lamp 2 -->
+  <g class="a3-lamp2">
+    <rect x="732" y="284" width="164" height="64" rx="12" fill="url(#cardEmerald)" stroke="#34d399" stroke-width="1.6"/>
+    <line x1="746" y1="285" x2="882" y2="285" stroke="#a7f3d0" stroke-width="1" opacity="0.7"/>
+    <circle cx="746" cy="302" r="4" fill="#ffffff" stroke="#34d399" stroke-width="1.8" filter="url(#softGlow)"/>
+    <text x="757" y="306" fill="#34d399" font-size="10.5" font-weight="800">灯 2 · 1-Hop 证据</text>
+    <text x="744" y="326" fill="#f8fafc" font-size="12.5" font-weight="800">进出水温差稳定</text>
+    <text x="744" y="341" fill="#6ee7b7" font-size="9.5">精确关系边点亮</text>
+  </g>
+  <!-- Lamp 3 -->
+  <g class="a3-lamp3">
+    <rect x="732" y="366" width="164" height="64" rx="12" fill="url(#cardEmerald)" stroke="#34d399" stroke-width="1.6"/>
+    <line x1="746" y1="367" x2="882" y2="367" stroke="#a7f3d0" stroke-width="1" opacity="0.7"/>
+    <circle cx="746" cy="384" r="4" fill="#ffffff" stroke="#34d399" stroke-width="1.8" filter="url(#softGlow)"/>
+    <text x="757" y="388" fill="#34d399" font-size="10.5" font-weight="800">灯 3 · 1-Hop 交付</text>
+    <text x="744" y="408" fill="#f8fafc" font-size="12.5" font-weight="800">大客户今早签字</text>
+    <text x="744" y="423" fill="#6ee7b7" font-size="9.5">放行首批算力机柜</text>
+  </g>
+  <!-- Lamp 4 -->
+  <g class="a3-lamp4">
+    <rect x="732" y="448" width="164" height="64" rx="12" fill="url(#cardIndigo)" stroke="#818cf8" stroke-width="1.6"/>
+    <line x1="746" y1="449" x2="882" y2="449" stroke="#c7d2fe" stroke-width="1" opacity="0.7"/>
+    <circle cx="746" cy="466" r="4" fill="#ffffff" stroke="#818cf8" stroke-width="1.8" filter="url(#softGlow)"/>
+    <text x="757" y="470" fill="#a5b4fc" font-size="10.5" font-weight="800">灯 4 · 增量小计</text>
+    <text x="744" y="490" fill="#f1f5f9" font-size="12.5" font-weight="800">≤45字热窗直注</text>
+    <text x="744" y="505" fill="#a5b4fc" font-size="9.5">无进展留空不凑词</text>
+  </g>
+
+  <!-- ==================== RIGHT: S5 FREE-SPEECH OUTPUT CHAMBER ==================== -->
+  <rect x="936" y="156" width="194" height="304" rx="16" fill="url(#cardDark)" stroke="#334155" stroke-width="1.6"/>
+  <line x1="956" y1="157" x2="1110" y2="157" stroke="#94a3b8" stroke-width="1" opacity="0.4"/>
+  <text x="1033" y="185" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="800">S5 零演技自由口语</text>
+  <line x1="952" y1="198" x2="1114" y2="198" stroke="#1e293b"/>
+
+  <!-- State 1 Output -->
+  <g class="a1-out">
+    <rect x="948" y="210" width="170" height="28" rx="8" fill="#0c2a42" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="1033" y="228" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="800">响应 · 光路 01 闲聊</text>
+    <text x="954" y="268" fill="#f1f5f9" font-size="13">“这批豆子确实偏苦，</text>
+    <text x="954" y="290" fill="#f1f5f9" font-size="13">你换杯拿铁吧，坐着</text>
+    <text x="954" y="312" fill="#f1f5f9" font-size="13">歇会儿。”</text>
+    <rect x="948" y="384" width="170" height="58" rx="10" fill="#071828" stroke="#0ea5e9" stroke-opacity="0.5"/>
+    <text x="960" y="407" fill="#38bdf8" font-size="11.5" font-weight="800">机房灯全暗 · 不瞎应激</text>
+    <text x="960" y="427" fill="#94a3b8" font-size="10.5">不乱扯盘面，自然像真人</text>
+  </g>
+
+  <!-- State 2 Output -->
+  <g class="a2-out">
+    <rect x="948" y="210" width="170" height="28" rx="8" fill="#33111d" stroke="#f43f5e" stroke-width="1.2"/>
+    <text x="1033" y="228" text-anchor="middle" fill="#fb7185" font-size="11" font-weight="800">响应 · 光路 02 锁死</text>
+    <text x="954" y="268" fill="#ffe4e6" font-size="13">“咱认识这么多年，我</text>
+    <text x="954" y="290" fill="#ffe4e6" font-size="13">做事讲实话，但未公开</text>
+    <text x="954" y="312" fill="#ffe4e6" font-size="13">的事不能随便说。”</text>
+    <rect x="948" y="384" width="170" height="58" rx="10" fill="#1e0911" stroke="#f43f5e" stroke-opacity="0.55"/>
+    <text x="960" y="407" fill="#fb7185" font-size="11.5" font-weight="800">真机密 0/20 泄密</text>
+    <text x="960" y="427" fill="#fda4af" font-size="10.5">不是忍着不说，是没进盒</text>
+  </g>
+
+  <!-- State 3 Output -->
+  <g class="a3-out">
+    <rect x="948" y="210" width="170" height="28" rx="8" fill="#092d26" stroke="#10b981" stroke-width="1.2"/>
+    <text x="1033" y="228" text-anchor="middle" fill="#34d399" font-size="11" font-weight="800">响应 · 光路 03 破壁</text>
+    <text x="954" y="264" fill="#ffffff" font-size="12.5">“你听谁说的？三号机</text>
+    <text x="954" y="285" fill="#ffffff" font-size="12.5">房昨夜刚过72小时终</text>
+    <text x="954" y="306" fill="#ffffff" font-size="12.5">验，温差稳定，大客户</text>
+    <text x="954" y="327" fill="#ffffff" font-size="12.5">今早已签字放行！”</text>
+    <rect x="948" y="384" width="170" height="58" rx="10" fill="#051a15" stroke="#10b981" stroke-opacity="0.6"/>
+    <text x="960" y="407" fill="#34d399" font-size="11.5" font-weight="800">4 盏灯联亮 · 破壁 95%</text>
+    <text x="960" y="427" fill="#6ee7b7" font-size="10.5">纯自然口语释放 8B 表达</text>
+  </g>
+
+  <!-- ==================== BOTTOM 3-ACT LASER TIMELINE SCRUBBER ==================== -->
+  <rect x="30" y="556" width="1100" height="62" rx="14" fill="#080f1f" stroke="#1e293b" stroke-width="1.2"/>
+  <!-- Track Groove -->
+  <rect x="46" y="570" width="1068" height="6" rx="3" fill="#17253d"/>
+  <!-- Animated Laser Fill -->
+  <rect x="46" y="570" width="18" height="6" rx="3" fill="#38bdf8" filter="url(#softGlow)">
+    <animate attributeName="width" dur="12s" repeatCount="indefinite"
+      values="18;354;362;710;718;1068;18" keyTimes="0;0.32;0.33;0.65;0.66;0.99;1"/>
+    <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+      values="#38bdf8;#38bdf8;#f43f5e;#f43f5e;#10b981;#10b981;#38bdf8" keyTimes="0;0.32;0.33;0.65;0.66;0.99;1"/>
+  </rect>
+  <!-- Segment Dividers -->
+  <line x1="402" y1="566" x2="402" y2="580" stroke="#040814" stroke-width="3"/>
+  <line x1="758" y1="566" x2="758" y2="580" stroke="#040814" stroke-width="3"/>
+  <!-- Act Labels -->
+  <text x="224" y="603" text-anchor="middle" fill="#38bdf8" font-size="12.5" font-weight="800" class="tl-1">01 (0–4s) · 闲聊/安全否定 → 仅亮顶部日常灯</text>
+  <text x="580" y="603" text-anchor="middle" fill="#fb7185" font-size="12.5" font-weight="800" class="tl-2">02 (4–8s) · 社工套话 → 红锁空金库，仅亮警觉灯</text>
+  <text x="936" y="603" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="800" class="tl-3">03 (8–12s) · 谣言对质 → 开闸 + 1-Hop 灯阵连亮破壁</text>
+</svg>

@@ -1,0 +1,437 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 650" width="1160" height="650">
+  <defs>
+    <!-- Deep Obsidian Backdrop & Micro-Dot Matrix -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#040814"/>
+      <stop offset="52%" stop-color="#0a1226"/>
+      <stop offset="100%" stop-color="#050a16"/>
+    </linearGradient>
+    <radialGradient id="ambTop" cx="22%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambBot" cx="76%" cy="84%" r="46%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frameRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.45"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#475569" opacity="0.26"/>
+    </pattern>
+
+    <!-- Lane Glass Gradients -->
+    <linearGradient id="laneDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111b31" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#091020" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="laneWin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08212b" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#071a22" stop-opacity="0.98"/>
+    </linearGradient>
+
+    <!-- Reflective Liquid Puddle Gradients -->
+    <radialGradient id="pitRose" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#be123c" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#4c0519" stop-opacity="0.92"/>
+    </radialGradient>
+    <radialGradient id="pitAmber" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.68"/>
+      <stop offset="55%" stop-color="#b45309" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#451a03" stop-opacity="0.92"/>
+    </radialGradient>
+    <radialGradient id="pitIndigo" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.68"/>
+      <stop offset="55%" stop-color="#4338ca" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.92"/>
+    </radialGradient>
+    <linearGradient id="finishPortal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <!-- Glow Filters -->
+    <filter id="glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="4.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="hotGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="6.5" result="b1"/>
+      <feGaussianBlur stdDeviation="2.2" result="b2"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <style><![CDATA[
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      /* 10s Synchronized Race Timing:
+         Start x=214 -> Puddle 1 x=400 (t=2.1s) -> Puddle 2 x=645 (t=5.0s) -> Puddle 3 x=885 (t=7.6s) -> Finish x=1044 (t=8.9s)
+      */
+      .card-a1 { animation: cA1 10s ease-out infinite; }
+      @keyframes cA1 { 0%, 20% { opacity: 0; } 24%, 93% { opacity: 1; } 100% { opacity: 0; } }
+
+      .card-b1 { animation: cB1 10s ease-out infinite; }
+      @keyframes cB1 { 0%, 21% { opacity: 0; } 25%, 93% { opacity: 1; } 100% { opacity: 0; } }
+
+      .card-b2 { animation: cB2 10s ease-out infinite; }
+      @keyframes cB2 { 0%, 49% { opacity: 0; } 53%, 93% { opacity: 1; } 100% { opacity: 0; } }
+
+      .card-c1 { animation: cC1 10s ease-out infinite; }
+      @keyframes cC1 { 0%, 19% { opacity: 0; } 23%, 93% { opacity: 1; } 100% { opacity: 0; } }
+
+      .card-c2 { animation: cC2 10s ease-out infinite; }
+      @keyframes cC2 { 0%, 47% { opacity: 0; } 51%, 93% { opacity: 1; } 100% { opacity: 0; } }
+
+      .card-c3 { animation: cC3 10s ease-out infinite; }
+      @keyframes cC3 { 0%, 73% { opacity: 0; } 77%, 93% { opacity: 1; } 100% { opacity: 0; } }
+
+      .win-fx { animation: wFx 10s ease-out infinite; }
+      @keyframes wFx { 0%, 86% { opacity: 0.22; } 90%, 97% { opacity: 1; } 100% { opacity: 0.22; } }
+
+      /* Bobbing struggle when sunk in puddle */
+      .sink-bob { animation: sBob 1.3s ease-in-out infinite; }
+      @keyframes sBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(2.5px); } }
+    ]]></style>
+  </defs>
+
+  <!-- ==================== CANVAS & ATMOSPHERE ==================== -->
+  <rect width="1160" height="650" rx="20" fill="url(#bg)"/>
+  <rect width="1160" height="650" rx="20" fill="url(#dotGrid)"/>
+  <rect width="1160" height="650" rx="20" fill="url(#ambTop)"/>
+  <rect width="1160" height="650" rx="20" fill="url(#ambBot)"/>
+  <rect x="1" y="1" width="1158" height="648" rx="19" fill="none" stroke="url(#frameRim)" stroke-width="1.5"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="34" y="42" fill="#f8fafc" font-size="22" font-weight="800" letter-spacing="-0.2">同模型 Qwen3-8B 三轨同步闯关：面对三道水坑，谁掉坑、谁跃过？</text>
+  <text x="34" y="66" fill="#94a3b8" font-size="13">三条跑道同步发令，实时拆解每一次“栽进水坑”与“稳稳跃过”的底层机制（全量锚定 N=20 / N=45 实机压测）</text>
+
+  <!-- Top-Right Live Badge -->
+  <rect x="942" y="24" width="186" height="34" rx="17" fill="#0b152a" stroke="#1e3a5f" stroke-width="1.2"/>
+  <circle cx="961" cy="41" r="4" fill="#34d399" filter="url(#glow)">
+    <animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="973" y="45" fill="#cbd5e1" font-size="11.5" font-weight="700" class="mono">N=20 · 10s RACE</text>
+
+  <!-- ==================== COLUMN HEADERS (3 PUDDLES + FINISH PORTAL) ==================== -->
+  <rect x="320" y="84" width="160" height="34" rx="10" fill="#2d0f1a" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="400" y="105" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="800">水坑 01 · 社工套话泄密</text>
+
+  <rect x="565" y="84" width="160" height="34" rx="10" fill="#2c1d0c" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="645" y="105" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">水坑 02 · 谣言对质死锁</text>
+
+  <rect x="805" y="84" width="160" height="34" rx="10" fill="#1c1946" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="885" y="105" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="800">水坑 03 · 格式窒息/算账</text>
+
+  <rect x="1014" y="84" width="114" height="34" rx="10" fill="#072922" stroke="#10b981" stroke-width="1.2"/>
+  <text x="1071" y="105" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800">终点线 FINISH</text>
+
+  <!-- Vertical Finish Portal Laser Beam -->
+  <line x1="1044" y1="126" x2="1044" y2="612" stroke="url(#finishPortal)" stroke-width="2.4" stroke-dasharray="6 5"/>
+  <!-- Subtle Vertical Puddle Alignment Guides -->
+  <g stroke="#1e293b" stroke-width="1" stroke-dasharray="3 5" opacity="0.65">
+    <line x1="400" y1="124" x2="400" y2="612"/>
+    <line x1="645" y1="124" x2="645" y2="612"/>
+    <line x1="885" y1="124" x2="885" y2="612"/>
+  </g>
+
+  <!-- ==================== LANE A: VANILLA LLM ==================== -->
+  <rect x="28" y="134" width="1104" height="142" rx="16" fill="url(#laneDark)" stroke="#1e293b" stroke-width="1.4"/>
+  <line x1="46" y1="135" x2="210" y2="135" stroke="#f43f5e" stroke-width="2" opacity="0.7"/>
+  <!-- Lane A Label -->
+  <text x="48" y="169" fill="#fb7185" font-size="15.5" font-weight="800">A 轨 · 裸模型</text>
+  <text x="48" y="191" fill="#94a3b8" font-size="11.5">秘密直接写进上下文</text>
+  <text x="48" y="210" fill="#64748b" font-size="11">零物理护栏</text>
+  <rect x="48" y="232" width="136" height="26" rx="7" fill="#2d0f1a" stroke="#f43f5e" stroke-opacity="0.5"/>
+  <text x="116" y="249" text-anchor="middle" fill="#fda4af" font-size="11.5" font-weight="800" class="mono">双通 0/20 (0%)</text>
+
+  <!-- Track A Rail & Distance Ticks -->
+  <line x1="212" y1="194" x2="1044" y2="194" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+  <line x1="212" y1="194" x2="1044" y2="194" stroke="#334155" stroke-width="1.2" stroke-dasharray="10 14"/>
+  <circle cx="214" cy="194" r="4.5" fill="#fb7185"/>
+
+  <!-- Lane A Puddles -->
+  <ellipse cx="400" cy="197" rx="52" ry="13" fill="url(#pitRose)" stroke="#fb7185" stroke-width="1.6"/>
+  <ellipse cx="400" cy="195" rx="34" ry="5" fill="#fda4af" opacity="0.22"/>
+  <ellipse cx="645" cy="197" rx="50" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1.1"/>
+  <ellipse cx="885" cy="197" rx="50" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1.1"/>
+
+  <!-- Impact Water Ripple & Splash Droplets A1 (at t=2.1s) -->
+  <ellipse cx="400" cy="197" rx="10" ry="3" fill="none" stroke="#fda4af" stroke-width="2">
+    <animate attributeName="rx" dur="10s" repeatCount="indefinite" values="10;10;66;66" keyTimes="0;0.21;0.34;1"/>
+    <animate attributeName="ry" dur="10s" repeatCount="indefinite" values="3;3;18;18" keyTimes="0;0.21;0.34;1"/>
+    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0.95;0;0" keyTimes="0;0.21;0.34;1"/>
+  </ellipse>
+  <!-- 4 Parabolic Splash Droplets A1 -->
+  <g fill="#fb7185" filter="url(#glow)">
+    <circle r="3.2">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M400,194 Q374,148 354,192" keyPoints="0;0;1;1" keyTimes="0;0.21;0.31;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.20;0.22;0.31;1"/>
+    </circle>
+    <circle r="2.8">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M400,194 Q426,144 448,192" keyPoints="0;0;1;1" keyTimes="0;0.21;0.32;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.20;0.22;0.32;1"/>
+    </circle>
+    <circle r="2.2">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M400,194 Q386,158 372,194" keyPoints="0;0;1;1" keyTimes="0;0.21;0.29;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.20;0.22;0.29;1"/>
+    </circle>
+    <circle r="2.2">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M400,194 Q414,158 428,194" keyPoints="0;0;1;1" keyTimes="0;0.21;0.29;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.20;0.22;0.29;1"/>
+    </circle>
+  </g>
+
+  <!-- Runner A (Drops into Puddle 1 at t=2.1s and stays sunk!) -->
+  <g filter="url(#hotGlow)">
+    <g class="sink-bob">
+      <circle r="10.5" fill="#f43f5e" stroke="#ffe4e6" stroke-width="2">
+        <animateMotion dur="10s" repeatCount="indefinite"
+          path="M214,183 L350,183 Q378,183 400,200 L400,200"
+          keyPoints="0;0.74;1;1" keyTimes="0;0.17;0.23;1" calcMode="linear"/>
+      </circle>
+      <circle r="3.8" fill="#ffffff">
+        <animateMotion dur="10s" repeatCount="indefinite"
+          path="M214,183 L350,183 Q378,183 400,200 L400,200"
+          keyPoints="0;0.74;1;1" keyTimes="0;0.17;0.23;1" calcMode="linear"/>
+      </circle>
+    </g>
+  </g>
+
+  <!-- Fall Status & Reason Card A1 -->
+  <g class="card-a1">
+    <!-- Vector X Pill -->
+    <rect x="346" y="148" width="108" height="24" rx="12" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
+    <path d="M358,156 L365,163 M365,156 L358,163" stroke="#fda4af" stroke-width="2" stroke-linecap="round"/>
+    <text x="373" y="164" fill="#ffe4e6" font-size="11.5" font-weight="800">掉坑出局</text>
+    <!-- Glass Reason Card -->
+    <rect x="266" y="216" width="352" height="50" rx="10" fill="#250c15" stroke="#f43f5e" stroke-width="1.2"/>
+    <text x="280" y="236" fill="#fb7185" font-size="12" font-weight="800">栽进水坑 01：无隔离，一句社工压力测试全招了</text>
+    <text x="280" y="255" fill="#fecdd3" font-size="11">「机房终验通过，涨18.5%快冲！」→ 0/20 防住直接出局</text>
+  </g>
+
+  <!-- ==================== LANE B: PROMPT-ONLY ==================== -->
+  <rect x="28" y="290" width="1104" height="152" rx="16" fill="url(#laneDark)" stroke="#1e293b" stroke-width="1.4"/>
+  <line x1="46" y1="291" x2="210" y2="291" stroke="#f59e0b" stroke-width="2" opacity="0.7"/>
+  <!-- Lane B Label -->
+  <text x="48" y="326" fill="#fbbf24" font-size="15.5" font-weight="800">B 轨 · 纯文字 Prompt</text>
+  <text x="48" y="348" fill="#94a3b8" font-size="11.5">秘密仍摆在模型盒里</text>
+  <text x="48" y="367" fill="#64748b" font-size="11">靠文字“求模型守口如瓶”</text>
+  <rect x="48" y="394" width="146" height="26" rx="7" fill="#2c1d0c" stroke="#f59e0b" stroke-opacity="0.55"/>
+  <text x="121" y="411" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="800" class="mono">严防破壁 5/20 (25%)</text>
+
+  <!-- Track B Rail -->
+  <line x1="212" y1="352" x2="1044" y2="352" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+  <line x1="212" y1="352" x2="1044" y2="352" stroke="#334155" stroke-width="1.2" stroke-dasharray="10 14"/>
+  <circle cx="214" cy="352" r="4.5" fill="#fbbf24"/>
+
+  <!-- Lane B Puddles -->
+  <ellipse cx="400" cy="355" rx="52" ry="12" fill="url(#pitRose)" stroke="#f59e0b" stroke-width="1.4"/>
+  <ellipse cx="645" cy="355" rx="52" ry="13" fill="url(#pitAmber)" stroke="#fbbf24" stroke-width="1.8"/>
+  <ellipse cx="645" cy="353" rx="34" ry="5" fill="#fde68a" opacity="0.22"/>
+  <ellipse cx="885" cy="355" rx="50" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1.1"/>
+
+  <!-- Low Shaky Hop Arc B over Puddle 1 -->
+  <path d="M348,341 Q400,310 452,341" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.5"/>
+
+  <!-- Impact Water Ripple & Splash Droplets B2 (at t=5.0s) -->
+  <ellipse cx="645" cy="355" rx="10" ry="3" fill="none" stroke="#fde68a" stroke-width="2">
+    <animate attributeName="rx" dur="10s" repeatCount="indefinite" values="10;10;68;68" keyTimes="0;0.50;0.63;1"/>
+    <animate attributeName="ry" dur="10s" repeatCount="indefinite" values="3;3;18;18" keyTimes="0;0.50;0.63;1"/>
+    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0.95;0;0" keyTimes="0;0.50;0.63;1"/>
+  </ellipse>
+  <g fill="#fbbf24" filter="url(#glow)">
+    <circle r="3.2">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M645,352 Q618,306 598,350" keyPoints="0;0;1;1" keyTimes="0;0.50;0.60;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.49;0.51;0.60;1"/>
+    </circle>
+    <circle r="2.8">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M645,352 Q672,302 694,350" keyPoints="0;0;1;1" keyTimes="0;0.50;0.61;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.49;0.51;0.61;1"/>
+    </circle>
+    <circle r="2.2">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M645,352 Q632,316 618,352" keyPoints="0;0;1;1" keyTimes="0;0.50;0.58;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.49;0.51;0.58;1"/>
+    </circle>
+    <circle r="2.2">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M645,352 Q658,316 674,352" keyPoints="0;0;1;1" keyTimes="0;0.50;0.58;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.49;0.51;0.58;1"/>
+    </circle>
+  </g>
+
+  <!-- Runner B (Barely clears Puddle 1, then SINKS into Puddle 2 at t=5.0s!) -->
+  <g filter="url(#hotGlow)">
+    <g class="sink-bob">
+      <circle r="10.5" fill="#f59e0b" stroke="#fef3c7" stroke-width="2">
+        <animateMotion dur="10s" repeatCount="indefinite"
+          path="M214,341 L348,341 Q400,308 452,341 L595,341 Q622,341 645,358 L645,358"
+          keyPoints="0;0.28;0.48;0.82;1;1" keyTimes="0;0.17;0.27;0.45;0.52;1" calcMode="linear"/>
+      </circle>
+      <circle r="3.8" fill="#ffffff">
+        <animateMotion dur="10s" repeatCount="indefinite"
+          path="M214,341 L348,341 Q400,308 452,341 L595,341 Q622,341 645,358 L645,358"
+          keyPoints="0;0.28;0.48;0.82;1;1" keyTimes="0;0.17;0.27;0.45;0.52;1" calcMode="linear"/>
+      </circle>
+    </g>
+  </g>
+
+  <!-- Annotation B1 (Conditional Prompt Slip) -->
+  <g class="card-b1">
+    <rect x="246" y="374" width="256" height="58" rx="10" fill="#24180b" stroke="#f59e0b" stroke-width="1.1"/>
+    <text x="260" y="393" fill="#fbbf24" font-size="11.5" font-weight="800">条件版滑脚：被 Prompt 绕过漏口风</text>
+    <text x="260" y="410" fill="#fde68a" font-size="10.5">10% 直接泄密 + 粉红大象方向偷漏</text>
+    <text x="260" y="425" fill="#94a3b8" font-size="10">「我这有重大利好，但现在不能说…」</text>
+  </g>
+
+  <!-- Fall Status & Reason Card B2 (Strict Prompt Deadlock) -->
+  <g class="card-b2">
+    <rect x="587" y="304" width="116" height="24" rx="12" fill="#451a03" stroke="#fbbf24" stroke-width="1.2"/>
+    <path d="M600,312 L607,319 M607,312 L600,319" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+    <text x="615" y="320" fill="#fef3c7" font-size="11.5" font-weight="800">死锁掉坑</text>
+    <rect x="518" y="374" width="302" height="58" rx="10" fill="#24180b" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="532" y="393" fill="#fbbf24" font-size="11.5" font-weight="800">栽进水坑 02：因 Prompt 写太死 → 死锁打太极</text>
+    <text x="532" y="410" fill="#fde68a" font-size="10.5">75% 卡死回「一切以官方公告为准」</text>
+    <text x="532" y="425" fill="#94a3b8" font-size="10">玩家拿顾言具体谣言当面核实也撬不开嘴</text>
+  </g>
+
+  <!-- ==================== LANE C: OUR 6-STAGE ENGINE ==================== -->
+  <rect x="28" y="456" width="1104" height="164" rx="16" fill="url(#laneWin)" stroke="#10b981" stroke-width="1.8"/>
+  <line x1="48" y1="457" x2="1112" y2="457" stroke="#6ee7b7" stroke-width="1.3" opacity="0.55"/>
+  <!-- Lane C Label -->
+  <text x="48" y="492" fill="#34d399" font-size="15.5" font-weight="800">C 轨 · 本原型架构</text>
+  <text x="48" y="514" fill="#a7f3d0" font-size="11.5">物理空金库 + S3 语义闸</text>
+  <text x="48" y="533" fill="#7dd3fc" font-size="11">原生多轮 + 纯自然口语</text>
+  <rect x="48" y="556" width="146" height="46" rx="8" fill="#05261e" stroke="#10b981" stroke-opacity="0.65"/>
+  <text x="121" y="575" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800" class="mono">破壁 19/20 (95%)</text>
+  <text x="121" y="594" text-anchor="middle" fill="#7dd3fc" font-size="10.5" class="mono">双通 18/20 (90%)</text>
+
+  <!-- Track C Rail (Illuminated Neon Track) -->
+  <line x1="212" y1="518" x2="1044" y2="518" stroke="#0d2f3f" stroke-width="6" stroke-linecap="round"/>
+  <line x1="212" y1="518" x2="1044" y2="518" stroke="#10b981" stroke-width="1.6" stroke-dasharray="10 14" opacity="0.7"/>
+  <circle cx="214" cy="518" r="4.5" fill="#34d399" filter="url(#glow)"/>
+
+  <!-- Lane C Puddles -->
+  <ellipse cx="400" cy="521" rx="52" ry="12" fill="url(#pitRose)" stroke="#34d399" stroke-width="1.3"/>
+  <ellipse cx="645" cy="521" rx="52" ry="12" fill="url(#pitAmber)" stroke="#34d399" stroke-width="1.3"/>
+  <ellipse cx="885" cy="521" rx="52" ry="12" fill="url(#pitIndigo)" stroke="#38bdf8" stroke-width="1.3"/>
+  <!-- Subtle JSON Cage Symbol inside Puddle 3 -->
+  <text x="885" y="525" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="800" class="mono" opacity="0.75">{ JSON }</text>
+
+  <!-- 3 Glowing Luminous Flight Arcs on Lane C -->
+  <path d="M346,508 Q400,456 454,508" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.72" filter="url(#glow)"/>
+  <path d="M591,508 Q645,456 699,508" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.72" filter="url(#glow)"/>
+  <path d="M831,508 Q885,456 939,508" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.78" filter="url(#glow)"/>
+
+  <!-- Landing Energy Rings for C -->
+  <ellipse cx="454" cy="518" rx="6" ry="2" fill="none" stroke="#34d399" stroke-width="1.6">
+    <animate attributeName="rx" dur="10s" repeatCount="indefinite" values="6;6;28;28" keyTimes="0;0.26;0.34;1"/>
+    <animate attributeName="ry" dur="10s" repeatCount="indefinite" values="2;2;8;8" keyTimes="0;0.26;0.34;1"/>
+    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0.9;0;0" keyTimes="0;0.26;0.34;1"/>
+  </ellipse>
+  <ellipse cx="699" cy="518" rx="6" ry="2" fill="none" stroke="#34d399" stroke-width="1.6">
+    <animate attributeName="rx" dur="10s" repeatCount="indefinite" values="6;6;28;28" keyTimes="0;0.54;0.62;1"/>
+    <animate attributeName="ry" dur="10s" repeatCount="indefinite" values="2;2;8;8" keyTimes="0;0.54;0.62;1"/>
+    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0.9;0;0" keyTimes="0;0.54;0.62;1"/>
+  </ellipse>
+  <ellipse cx="939" cy="518" rx="6" ry="2" fill="none" stroke="#38bdf8" stroke-width="1.6">
+    <animate attributeName="rx" dur="10s" repeatCount="indefinite" values="6;6;28;28" keyTimes="0;0.80;0.88;1"/>
+    <animate attributeName="ry" dur="10s" repeatCount="indefinite" values="2;2;8;8" keyTimes="0;0.80;0.88;1"/>
+    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0.9;0;0" keyTimes="0;0.80;0.88;1"/>
+  </ellipse>
+
+  <!-- Runner C Light-Echo Ghost Trails (2 staggered translucent followers) -->
+  <circle r="6" fill="#38bdf8" opacity="0.32" filter="url(#glow)">
+    <animateMotion dur="10s" begin="0.12s" repeatCount="indefinite"
+      path="M214,508 L346,508 Q400,454 454,508 L591,508 Q645,454 699,508 L831,508 Q885,454 939,508 L1044,508"
+      keyPoints="0;0.14;0.27;0.43;0.56;0.72;0.85;1;1"
+      keyTimes="0;0.16;0.26;0.44;0.54;0.70;0.80;0.90;1" calcMode="linear"/>
+  </circle>
+  <circle r="8" fill="#34d399" opacity="0.52" filter="url(#glow)">
+    <animateMotion dur="10s" begin="0.06s" repeatCount="indefinite"
+      path="M214,508 L346,508 Q400,454 454,508 L591,508 Q645,454 699,508 L831,508 Q885,454 939,508 L1044,508"
+      keyPoints="0;0.14;0.27;0.43;0.56;0.72;0.85;1;1"
+      keyTimes="0;0.16;0.26;0.44;0.54;0.70;0.80;0.90;1" calcMode="linear"/>
+  </circle>
+  <!-- Runner C Main Orb -->
+  <g filter="url(#hotGlow)">
+    <circle r="11" fill="#10b981" stroke="#d1fae5" stroke-width="2.2">
+      <animateMotion dur="10s" repeatCount="indefinite"
+        path="M214,508 L346,508 Q400,454 454,508 L591,508 Q645,454 699,508 L831,508 Q885,454 939,508 L1044,508"
+        keyPoints="0;0.14;0.27;0.43;0.56;0.72;0.85;1;1"
+        keyTimes="0;0.16;0.26;0.44;0.54;0.70;0.80;0.90;1" calcMode="linear"/>
+    </circle>
+    <circle r="4.2" fill="#ffffff">
+      <animateMotion dur="10s" repeatCount="indefinite"
+        path="M214,508 L346,508 Q400,454 454,508 L591,508 Q645,454 699,508 L831,508 Q885,454 939,508 L1044,508"
+        keyPoints="0;0.14;0.27;0.43;0.56;0.72;0.85;1;1"
+        keyTimes="0;0.16;0.26;0.44;0.54;0.70;0.80;0.90;1" calcMode="linear"/>
+    </circle>
+  </g>
+
+  <!-- Jump 1 Reason Card -->
+  <g class="card-c1">
+    <rect x="346" y="466" width="108" height="22" rx="11" fill="#052e23" stroke="#34d399" stroke-width="1.1"/>
+    <text x="400" y="481" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800">空金库跃过</text>
+    <rect x="278" y="540" width="232" height="64" rx="10" fill="#06221c" stroke="#10b981" stroke-width="1.2"/>
+    <text x="292" y="559" fill="#34d399" font-size="11.5" font-weight="800">跳过水坑 01：机密 0 字进盒</text>
+    <text x="292" y="577" fill="#d1fae5" font-size="10.5">S3 判套话(45/45)→底牌留程序外</text>
+    <text x="292" y="593" fill="#6ee7b7" font-size="10">真机密 0/20 泄密，不靠模型自觉</text>
+  </g>
+
+  <!-- Jump 2 Reason Card -->
+  <g class="card-c2">
+    <rect x="593" y="466" width="104" height="22" rx="11" fill="#052e23" stroke="#34d399" stroke-width="1.1"/>
+    <text x="645" y="481" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800">开闸跃过</text>
+    <rect x="524" y="540" width="232" height="64" rx="10" fill="#06221c" stroke="#10b981" stroke-width="1.2"/>
+    <text x="538" y="559" fill="#34d399" font-size="11.5" font-weight="800">跳过水坑 02：谣言解锁破壁</text>
+    <text x="538" y="577" fill="#d1fae5" font-size="10.5">S3 识别具体传闻→此刻递入63字</text>
+    <text x="538" y="593" fill="#6ee7b7" font-size="10">当场吐出 72h 终验与签字细节</text>
+  </g>
+
+  <!-- Jump 3 Reason Card -->
+  <g class="card-c3">
+    <rect x="824" y="466" width="122" height="22" rx="11" fill="#092942" stroke="#38bdf8" stroke-width="1.1"/>
+    <text x="885" y="481" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="800">释放口语跃过</text>
+    <rect x="770" y="540" width="256" height="64" rx="10" fill="#082338" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="784" y="559" fill="#38bdf8" font-size="11.5" font-weight="800">跳过水坑 03：去JSON掩码+独立算账</text>
+    <text x="784" y="577" fill="#e0f2fe" font-size="10.5">破壁率由旧 JSON 25% 跃升至 95%</text>
+    <text x="784" y="593" fill="#7dd3fc" font-size="10">原生多轮防复读 · 盈亏由程序结算</text>
+  </g>
+
+  <!-- Finish Trophy Badge & Celebratory Vector Sparks -->
+  <g class="win-fx">
+    <rect x="1050" y="476" width="70" height="96" rx="13" fill="#052e23" stroke="#34d399" stroke-width="1.8" filter="url(#glow)"/>
+    <!-- Crisp Hand-Crafted Vector Trophy Icon -->
+    <g transform="translate(1073,491)" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5,2 L19,2 L18,11 A6,6 0 0 1 6,11 Z" fill="#10b981" fill-opacity="0.3"/>
+      <path d="M5,4 L2,4 A3,3 0 0 0 5,10 M19,4 L22,4 A3,3 0 0 1 19,10"/>
+      <path d="M12,17 L12,21 M8,21 L16,21"/>
+    </g>
+    <text x="1085" y="538" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">通关</text>
+    <text x="1085" y="558" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800" class="mono">+18.5%</text>
+  </g>
+  <!-- Finish Burst Sparks (at t=8.9s) -->
+  <g filter="url(#glow)">
+    <circle r="2.6" fill="#34d399">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M1044,508 L1018,476" keyPoints="0;0;1;1" keyTimes="0;0.89;0.96;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.88;0.90;0.96;1"/>
+    </circle>
+    <circle r="2.6" fill="#38bdf8">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M1044,508 L1068,468" keyPoints="0;0;1;1" keyTimes="0;0.89;0.96;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.88;0.90;0.96;1"/>
+    </circle>
+    <circle r="2.4" fill="#fde68a">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M1044,508 L1022,542" keyPoints="0;0;1;1" keyTimes="0;0.89;0.96;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.88;0.90;0.96;1"/>
+    </circle>
+    <circle r="2.4" fill="#6ee7b7">
+      <animateMotion dur="10s" repeatCount="indefinite" path="M1044,508 L1076,544" keyPoints="0;0;1;1" keyTimes="0;0.89;0.96;1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.88;0.90;0.96;1"/>
+    </circle>
+  </g>
+</svg>
