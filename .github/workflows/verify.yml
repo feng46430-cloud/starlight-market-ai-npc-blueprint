@@ -29,6 +29,9 @@ jobs:
       - name: Verify S1-S6 deterministic pipeline contracts & Fail-Closed guards
         run: python repro/verify_s1_s6_contracts.py
 
+      - name: Verify N=60 bi-temporal supersession, memory poisoning defense & metaphor recall
+        run: python repro/bench_memory_supersession_and_metaphor.py
+
       - name: Verify generic secret, local-path & file-type hygiene
         run: |
           python - << 'EOF'

@@ -140,7 +140,7 @@
    - **对应解法**：按竞争烈度物理拆层——① 玩家个人账本与私密关系按 `playerId` 分片继续走低竞争 CAS；② **全服共享热键禁用 CAS**，切换为 **Virtual Actor 单写者邮箱模式（如 Microsoft Orleans Grain / Akka Actor）**：每个热门实体归属唯一逻辑线程与异步收件箱（Mailbox），并发请求在内存单线程串行消费、微批聚合（Micro-batching）后异步刷盘（CQRS + 延迟持久化），辅以邮箱长度背压熔断（Backpressure），从物理上消灭 `409` 冲突重试。
 5. **有界拓扑 `LRU` 淘汰的长线记忆天花板与冷热分页解法**：
    - `MarketTopologyStore` 的 `≤ 4` 扇出上限、冷节点 `LRU` 淘汰与 `≤ 45` 字增量小计，本质是为守住单轮 `820 tok` 与防前缀缓存失效所做的**有界工作记忆（Bounded Working Graph）**硬资源封顶，而非无限生长的永久记忆；在 3 天短局有效，但在百小时长线 RPG 中直接销毁冷节点会导致早期关键事件失忆；
-   - **对应解法**：参照 **MemGPT / Letta（OS 虚拟内存分层架构）** 升级为冷热两级存储——① 保留当前有界图谱作为常驻 Prompt 的**热工作记忆（Working Context，锁死扇出 `≤ 4` 保延迟与成本）**；② 被 `LRU` 挤出的冷节点**不物理销毁，降级落盘至外部冷归档（Archival Storage，关系库/向量索引）**，仅当玩家后续显式触发历史实体或关键词时按需页换入（Paging-in）。
+   - **对应解法**：参照 **MemGPT / Letta（OS 虚拟内存分层架构）** 与 **Zep/Graphiti 双时态权威分层** 升级为冷热两级与抗投毒存储——① 保留当前有界图谱作为常驻 Prompt 的**热工作记忆（Working Context，锁死扇出 `≤ 4` 保延迟与成本）**；② 被 `LRU` 挤出的冷节点**不物理销毁，降级落盘至外部冷归档（Archival Storage）**按需页换入（Paging-in）；③ 引入 `SlotKey + AuthorityTier`（低权威玩家言论隔离进传闻桶，禁止覆写或失效高权威事实）与 `valid_until` 点位硬过滤杜绝旧真相诈尸（`N = 60` 三桶离线对照基准已接入 CI：[bench_memory_supersession_and_metaphor.py](./repro/bench_memory_supersession_and_metaphor.py)——0 词面重叠隐喻召回 `0% → 100%`、双时态旧真相诈尸率 `100% → 0%`、抗记忆投毒 `0% → 100%`、24-LRU 早期锚点存活 `0% → 100%`）。
 
 <details>
 <summary><strong>展开查看：本地一键复现脚本</strong></summary>
@@ -155,19 +155,22 @@ python repro/verify_topology_soak_100.py
 # 3) 核验 S1-S6 确定性合约与 Fail-Closed 守门回归（16 项零依赖单测，已接入 GitHub Actions CI）
 python repro/verify_s1_s6_contracts.py
 
-# 4) （需本地 18082 模型服务）复现 N=45 通用语义门禁 + N=20 五组架构重复压测
+# 4) 核验 N=60 长程记忆三桶完整性基准（0 词面重叠隐喻召回 100% + 双时态覆盖 0% 诈尸 + 抗投毒 100% + 24-LRU 冷归档页换入，已接入 CI）
+python repro/bench_memory_supersession_and_metaphor.py
+
+# 5) （需本地 18082 模型服务）复现 N=45 通用语义门禁 + N=20 五组架构重复压测
 python repro/bench_4arm_and_s3_stress.py --trials 20 --endpoint http://127.0.0.1:18082/v1/chat/completions
 
-# 5) （需本地 18082 模型服务）复现 N=60 四桶门禁泛化 + N=20 L0/L1 分层信息雾度三轮对照压测
+# 6) （需本地 18082 模型服务）复现 N=60 四桶门禁泛化 + N=20 L0/L1 分层信息雾度三轮对照压测
 python repro/bench_4arm_and_s3_stress.py --only-tiered-fog --trials 20 --endpoint http://127.0.0.1:18082/v1/chat/completions
 
-# 6) （需本地 /v1/rerank 服务）复现 N=10 精排边界负向选型探针
+# 7) （需本地 /v1/rerank 服务）复现 N=10 精排边界负向选型探针
 python repro/probe_reranker_cliff.py --endpoint http://127.0.0.1:18083/v1/rerank
 
-# 7) （需本地 18081 Embedding + 18082 LLM 服务）复现固定权限底盘 x 离线 OID 飞轮门禁 4 阶段探针
+# 8) （需本地 18081 Embedding + 18082 LLM 服务）复现固定权限底盘 x 离线 OID 飞轮门禁 4 阶段探针
 python repro/probe_oid_flywheel.py
 
-# 8) （需本地 18082 模型服务）复现 N=20 非流式 vs SSE 冷/暖前缀首字延迟（TTFT / TTFS）三轨基准
+# 9) （需本地 18082 模型服务）复现 N=20 非流式 vs SSE 冷/暖前缀首字延迟（TTFT / TTFS）三轨基准
 python repro/probe_sse_ttft.py --endpoint http://127.0.0.1:18082/v1/chat/completions
 ```
 
