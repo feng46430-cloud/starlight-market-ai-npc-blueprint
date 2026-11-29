@@ -61,12 +61,12 @@ flowchart LR
         G1 --> G2 --> G3 --> G4
     end
 
-    subgraph P["高 DAU 生产态（成熟在线演进目标）"]
-        P1["客户端 / 端侧 SLM (1B-4B) + SSE 流式渲染"]
-        P2["固定权限底盘 x 嵌入分类头 (13-18ms) + 离线 OID 飞轮"]
-        P3["分片 CAS (个人) + Virtual Actor 邮箱 (热门 NPC) + CQRS"]
-        P4["有界热图谱 + MemGPT 冷归档页换入 + 事件总线"]
-        P5["Semantic Cache + 模型分级路由 + 专用风控网关 & 灰度"]
+    subgraph P["高 DAU 生产态"]
+        P1["客户端 SLM + SSE 流式渲染"]
+        P2["权限底盘 + 分类头 + OID 飞轮"]
+        P3["分片 CAS + Actor 邮箱 + CQRS"]
+        P4["热图谱 + MemGPT 冷换入"]
+        P5["Semantic Cache + 路由 & 风控"]
         P1 --> P2 --> P3 --> P4 --> P5
     end
 

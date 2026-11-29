@@ -8,9 +8,11 @@
 
 ```mermaid
 flowchart LR
-    G0["Gate 0: 底线一票否决 (0 加分)<br/>安全红线 / 格式损坏 / 状态守恒"] --> PA["Phase A: 单玩家空载耗时<br/>concurrency=1 串行实测<br/>目标 P95<=1500ms | >2500ms 判 F"]
-    PA --> PB["Phase B: 批量并发回归<br/>多轮心流 + 盲评人设 + 反复读"]
-    PB --> SCORE["综合评分<br/>B(>=65) 可玩参考线 | C(>=55) 调优 | F(<55 或 VETO)"]
+    G0["Gate 0: 否决<br/>安全红线"]
+    PA["Phase A: 单机耗时<br/>P95<=1500ms"]
+    PB["Phase B: 并发回归"]
+    SCORE["综合评分<br/>B>=65 达标"]
+    G0 --> PA --> PB --> SCORE
 ```
 
 $$\text{TotalScore} = 0.30 \cdot S_{\text{latency}} + 0.25 \cdot S_{\text{flow}} + 0.20 \cdot S_{\text{persona}} + 0.15 \cdot S_{\text{hook}} + 0.10 \cdot S_{\text{fresh}}$$
