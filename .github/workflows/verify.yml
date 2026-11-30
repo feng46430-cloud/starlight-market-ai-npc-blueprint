@@ -32,6 +32,9 @@ jobs:
       - name: Verify N=60 bi-temporal supersession, memory poisoning defense & metaphor recall
         run: python repro/bench_memory_supersession_and_metaphor.py
 
+      - name: Verify M3 Optical Prism v2 cognition kernel & Talker Wave-1/Wave-2 gate (10/10)
+        run: python repro/probe_optical_prism_cognition.py
+
       - name: Verify generic secret, local-path & file-type hygiene
         run: |
           python - << 'EOF'

@@ -10,7 +10,7 @@
 [![星海交易局 — 1分49秒一刀未剪实机录屏与后台技术透视（点击在线观看）](./media/demo_m2_poster.jpg)](https://feng46430-cloud.github.io/starlight-market-ai-npc-blueprint/)
 
 > **在线实机视频与大白话交互页**：[**▶ 点击观看 1 分 49 秒一刀未剪实机录屏 + 8 步后台拆解（GitHub Pages）**](https://feng46430-cloud.github.io/starlight-market-ai-npc-blueprint/) ｜ [直链 MP4（3.0 MB · 1080p）](./media/demo_m2_live.mp4)  
-> **技术向直达**：[**《技术架构白皮书（12 条 ADR + 全链路工程细节）》**](./docs/ARCHITECTURE-BLUEPRINT.md) ｜ [**《评测校准与 QA 实录》**](./docs/QA-EVAL-FRAMEWORK.md)  
+> **技术向直达**：[**《技术架构白皮书（14 条 ADR + 全链路工程细节）》**](./docs/ARCHITECTURE-BLUEPRINT.md) ｜ [**《M3 光棱镜 v2 认知架构 RFC》**](./docs/OPTICAL-PRISM-COGNITION-RFC.md) ｜ [**《评测校准与 QA 实录》**](./docs/QA-EVAL-FRAMEWORK.md)  
 > 总作品集：[**`ai-engineering-portfolio`**](https://github.com/feng46430-cloud/ai-engineering-portfolio) ｜ 跨项目踩坑笔记：[**`ai-field-notes`**](https://github.com/feng46430-cloud/ai-field-notes)
 
 ---
@@ -115,8 +115,9 @@
 
 想看完整工程实现、底层公式与本地一键验真脚本，请直接进入以下专题文档：
 
-- 📘 **[《技术架构白皮书》](./docs/ARCHITECTURE-BLUEPRINT.md)** — `S1 → S6` 六阶段运行期管线、物理空金库与光距近似算子、百轮有界拓扑浸泡（最大子节点 `23 → 4`）、原生多轮协议、规模化泛化边界与 **12 条架构决策（ADR-01 ~ ADR-12）**。
-- 🚀 **[《从单机原型到高 DAU 生产架构：AI-NPC 演进白皮书（RFC）》](./docs/SCALE-EVOLUTION-RFC.md)** — 汇总 5 组本机真机物理探针（含 SSE 流式 TTFT `65.8 ms` 暖前缀实测与 OID 门禁飞轮 `13–18.5 ms`），逐一拆解从单机原型迈向高 DAU 在线产品的 **8 条架构断层与换装路径**，并明示单机不造假边界。
+- 📘 **[《技术架构白皮书》](./docs/ARCHITECTURE-BLUEPRINT.md)** — `S1 → S6` 六阶段运行期管线、物理空金库与光距近似算子、百轮有界拓扑浸泡（最大子节点 `23 → 4`）、原生多轮协议、规模化泛化边界与 **14 条架构决策（ADR-01 ~ ADR-14）**。
+- 🔮 **[《M3 光棱镜 v2 认知内核与快嘴分波涌现 RFC》](./docs/OPTICAL-PRISM-COGNITION-RFC.md)** — 下一代跨题材认知架构预研：共享客观动态拓扑灯阵 × 硬遮光板 × 双光源干涉 × 二维 `(P, N)` 与 4 条非对称颜料法则 × Talker 快嘴分波吐字，附 `10/10` 确定性光学 CI 探针与 9 组跨题材天台抽烟盲盒演变对照（明示本地 `Qwen3-8B` 实跑待补）。
+- 🚀 **[《从单机原型到高 DAU 生产架构：AI-NPC 演进白皮书（RFC）》](./docs/SCALE-EVOLUTION-RFC.md)** — 汇总 5 组本机真机物理探针 + M3 认知内核探针（含 SSE 流式 TTFT `65.8 ms` 暖前缀实测与 OID 门禁飞轮 `13–18.5 ms`），逐一拆解从单机原型迈向高 DAU 在线产品的 **8 条架构断层与换装路径**，并明示单机不造假边界。
 - 🧪 **[《自动化评测与 QA 校准实录》](./docs/QA-EVAL-FRAMEWORK.md)** — 拆穿早期 `98%` 虚高通过率的校准过程、云端 `4B Run 01–04` 归档、`bge-reranker` `0.0356` 负向选型与本地验证命令。
 - 📏 **[双阶段裁判校准门禁与 6 维 AI 味检测（`judge-calibration-pilot`）](https://github.com/feng46430-cloud/ai-engineering-portfolio/tree/main/02-ai-eval-and-simulation/judge-calibration-pilot)** — `N = 21` 中文盲标预检在 `N >= 20, >= 70%` 门限下触发 `BLOCK_EXPANSION` 并排查出 `11/100` 串角色裁判幻觉；叠加 L1 6 维 AI 味检测器捕获 `7/9` `ai_cs_tone`、挽回 `4/6` 假阳性，一致率由 `47.62% → 66.67% (+19.05pp)`、Kappa `-0.222 → +0.039`。
 - 📐 **[《核心数据结构与契约说明》](./docs/SPEC-CONTRACTS.md)** — 状态机回滚快照、乐观锁与配置契约说明（附 [仓库说明](./NOTICE.md)）。
@@ -159,19 +160,22 @@ python repro/verify_s1_s6_contracts.py
 # 4) 核验 N=60 长程记忆三桶完整性基准（0 词面重叠隐喻召回 100% + 双时态覆盖 0% 诈尸 + 抗投毒 100% + 24-LRU 冷归档页换入，已接入 CI）
 python repro/bench_memory_supersession_and_metaphor.py
 
-# 5) （需本地 18082 模型服务）复现 N=45 通用语义门禁 + N=20 五组架构重复压测
+# 5) 核验 M3 光棱镜 v2 认知内核（双光源干涉 + 淡灰凝核成黑 + 黑底反差火柴 + Talker Wave-1/Wave-2 门禁，10/10 断言已接入 CI；可选 --llm-url 接本地 8B）
+python repro/probe_optical_prism_cognition.py
+
+# 6) （需本地 18082 模型服务）复现 N=45 通用语义门禁 + N=20 五组架构重复压测
 python repro/bench_4arm_and_s3_stress.py --trials 20 --endpoint http://127.0.0.1:18082/v1/chat/completions
 
-# 6) （需本地 18082 模型服务）复现 N=60 四桶门禁泛化 + N=20 L0/L1 分层信息雾度三轮对照压测
+# 7) （需本地 18082 模型服务）复现 N=60 四桶门禁泛化 + N=20 L0/L1 分层信息雾度三轮对照压测
 python repro/bench_4arm_and_s3_stress.py --only-tiered-fog --trials 20 --endpoint http://127.0.0.1:18082/v1/chat/completions
 
-# 7) （需本地 /v1/rerank 服务）复现 N=10 精排边界负向选型探针
+# 8) （需本地 /v1/rerank 服务）复现 N=10 精排边界负向选型探针
 python repro/probe_reranker_cliff.py --endpoint http://127.0.0.1:18083/v1/rerank
 
-# 8) （需本地 18081 Embedding + 18082 LLM 服务）复现固定权限底盘 x 离线 OID 飞轮门禁 4 阶段探针
+# 9) （需本地 18081 Embedding + 18082 LLM 服务）复现固定权限底盘 x 离线 OID 飞轮门禁 4 阶段探针
 python repro/probe_oid_flywheel.py
 
-# 9) （需本地 18082 模型服务）复现 N=20 非流式 vs SSE 冷/暖前缀首字延迟（TTFT / TTFS）三轨基准
+# 10) （需本地 18082 模型服务）复现 N=20 非流式 vs SSE 冷/暖前缀首字延迟（TTFT / TTFS）三轨基准
 python repro/probe_sse_ttft.py --endpoint http://127.0.0.1:18082/v1/chat/completions
 ```
 

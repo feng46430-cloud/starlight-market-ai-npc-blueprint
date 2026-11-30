@@ -32,6 +32,14 @@
 | **Spike 4** | **百轮有界拓扑浸泡与长程成本曲线**（`N = 100` 轮真实记忆生长 vs 无界累加基线） | 最大直接子节点由 `23` 压至 **`4`**、动态晋升 `19` 个次级节点、记忆注入稳守 `~293 tok`；100 轮输入峰值 **`820 tok`**、累计成本 **`¥0.0875–0.1073`**（较无界基线 `¥0.4560` 降本 **`76.5%–80.8%`**） | [verify_topology_soak_100.py](../repro/verify_topology_soak_100.py)<br>[topology_soak_100_raw.txt](../evidence/telemetry/topology_soak_100_raw.txt)<br>[long_horizon_100_cost_raw.txt](../evidence/telemetry/long_horizon_100_cost_raw.txt) |
 | **Spike 5** | **Simulation LOD 多 NPC 扩张成本曲线**（`N = 2 → 50` NPC 焦点 + 活跃集分流） | `N = 50` 时前台稳守 `289 tok / 716.6 ms`（Cache `73.7%`）、单局 **`¥0.0050`**（较全员注入 `¥0.0395` 降本 **`87.3%`**，避免延迟恶化至 `2,246 ms`） | [npc_scaling_cost_raw.txt](../evidence/telemetry/npc_scaling_cost_raw.txt) |
 
+### 延伸预研探针（Spike 6 · M3 RFC 离线契约 + 隔离盲盒对照；本地 RX 7900 GRE / 8B 实机待补）
+
+> 为避免混淆已实机验证项与下一代预研项，下述 M3 认知内核探针**独立于上方 5 组 RX 7900 GRE 实机硬件铁证表**：
+
+- **Spike 6 · 光棱镜 v2 认知内核 × 非对称颜料吞噬凝核 × Talker 快嘴分波探针**（[OPTICAL-PRISM-COGNITION-RFC.md](./OPTICAL-PRISM-COGNITION-RFC.md) · [probe_optical_prism_cognition.py](../repro/probe_optical_prism_cognition.py)）：
+  - **已验**：零依赖确定性光学与分波门禁 **`10/10` 契约断言全绿**（`< 5 ms`，已接入 CI），排掉反向边缺失、2-Hop 乒乓回声与中文停用双字泄题 3 处底层缺陷；隔离盲盒轻量模型（`flash_lite`）完成 9 组跨题材天台抽烟演变对照（含淡灰凝黑、跨轮涟漪自然改口、Wave-1 窄光束修复急事被吞与 OOD `0` 传记呕吐）；
+  - **未验项**：本地 `RX 7900 GRE / 18082 Qwen3-8B` 真机批量吐词回归待后续补跑（脚本已内置 `--llm-url` 参数）。
+
 ### 重点拆解：Spike 1（SSE 流式首字延迟与前缀缓存放大效应）
 
 下表摘自本机 `Qwen3-8B-Q4_K_M`（`127.0.0.1:18082`）在 `N = 20` 组真实 `B0/B1/B2` 自由口语对话下的实机原始测量结果（`max_tokens = 165`，`enable_thinking = false`）：
@@ -128,6 +136,9 @@ python repro/bench_4arm_and_s3_stress.py --only-tiered-fog --trials 20 --endpoin
 
 # Spike 4（零模型依赖）：N=100 轮有界认知拓扑浸泡（子节点 <= 4 + 动态晋升 + LRU + 1-Hop）
 python repro/verify_topology_soak_100.py
+
+# Spike 6（M3 RFC · 零模型依赖，可选 --llm-url 接本地 18082）：光棱镜 v2 认知内核与分波门禁（10/10 契约）
+python repro/probe_optical_prism_cognition.py
 
 # 附加负向选型探针（需本地 18083）：N=10 bge-reranker 精排安全复用证伪
 python repro/probe_reranker_cliff.py --endpoint http://127.0.0.1:18083/v1/rerank

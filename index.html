@@ -115,6 +115,14 @@
     }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 640px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .proof-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 760px) { .proof-grid-3 { grid-template-columns: 1fr; } }
+    .proof-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .proof-num { font-size: 20px; font-weight: 800; line-height: 1.25; }
+    .proof-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; padding-top: 6px; border-top: 1px solid var(--border); }
     .bar-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
     .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
     .note-box { font-size: 12px; color: var(--muted); border-left: 3px solid var(--primary); padding: 8px 12px; background: var(--card); border-radius: 0 8px 8px 0; }
@@ -314,6 +322,97 @@
           <div style="font-weight:700;">收盘赚 1.89 万</div>
           <div class="c-muted">程序算账+盘后复盘</div>
         </button>
+      </div>
+    </section>
+
+    <!-- 5. PUBLISHED 11-29 REPRO & SCALE-EVOLUTION PROOF POINTS (ARCHIVED M2 SNAPSHOT) -->
+    <section class="card" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="row-between">
+        <div>
+          <div style="font-weight:700;font-size:14px;">三、M2 封库归档配套：已公开的单机物理探针与确定性复现集（2026-11-29）</div>
+          <div class="c-muted" style="font-size:12px;margin-top:2px;">在不向金融题材叠加新玩法的前提下，补齐高 DAU 演进探针、确定性合约 CI 回归与裁判校准门禁，全部可本地一键复现。</div>
+        </div>
+        <span class="tag mono c-ok">CI 已接入 · 零外部依赖</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="proof-card">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="row-between">
+              <span class="c-pri" style="font-weight:700;font-size:13px;">Spike 1 · SSE 流式首字延迟（N = 20）</span>
+              <span class="tag mono">Cache 90.1%</span>
+            </div>
+            <div class="proof-num c-ok mono">65.8 ms <span class="c-muted" style="font-size:12px;font-weight:500;">暖前缀 TTFT P50（等待降 92.4%）</span></div>
+            <div class="c-muted" style="font-size:12px;">同机 Qwen3-8B 非流式 868.5 ms → SSE 冷前缀 173.5 ms → 暖前缀 65.8 ms；首分句 TTFS P50 = 122.3 ms，S6 分句核验 P95 = 0.006 ms，L1 泄密 0/10。</div>
+          </div>
+          <div class="proof-links">
+            <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/repro/probe_sse_ttft.py" target="_blank" rel="noopener">probe_sse_ttft.py ↗</a>
+            <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/SCALE-EVOLUTION-RFC.md" target="_blank" rel="noopener">演进白皮书 RFC ↗</a>
+          </div>
+        </div>
+
+        <div class="proof-card">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="row-between">
+              <span class="c-pri" style="font-weight:700;font-size:13px;">Spike 2 · 离线 OID 门禁飞轮探针</span>
+              <span class="tag mono">提速 12x</span>
+            </div>
+            <div class="proof-num c-ok mono">13–18.5 ms <span class="c-muted" style="font-size:12px;font-weight:500;">固定权限底盘 × 线性分类头</span></div>
+            <div class="c-muted" style="font-size:12px;">较 8B 零样本（223.1 ms）提速 12 倍；原 28 句盲测纯质心 75.0% → 96.4% → 热更后 100%（28/28）；假监管/越狱/杂话 0/28 泄密，全新 12/12 变体全命中。</div>
+          </div>
+          <div class="proof-links">
+            <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/repro/probe_oid_flywheel.py" target="_blank" rel="noopener">probe_oid_flywheel.py ↗</a>
+            <a href="https://github.com/feng46430-cloud/ai-field-notes/blob/main/notes/20-tiered-fog-and-oid-gate-flywheel-probe.md" target="_blank" rel="noopener">复盘笔记 #20 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proof-grid-3">
+        <div class="proof-card">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="row-between">
+              <span style="font-weight:700;font-size:13px;">T-03 · S1–S6 确定性合约</span>
+              <span class="tag mono c-ok">CI 绿灯</span>
+            </div>
+            <div class="proof-num c-pri mono">16 / 16 <span class="c-muted" style="font-size:12px;font-weight:500;">零依赖回归全通</span></div>
+            <div class="c-muted" style="font-size:12px;">覆盖 S1 危机/注入硬拦截与 0-LLM 账本快路、S3 空金库与未知桶 Fail-Closed、S4 1,800 tok 预算裁剪、S6 防偷漏与 stateEpoch 乐观锁原子回滚。</div>
+          </div>
+          <div class="proof-links">
+            <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/repro/verify_s1_s6_contracts.py" target="_blank" rel="noopener">verify_s1_s6_contracts.py ↗</a>
+          </div>
+        </div>
+
+        <div class="proof-card">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="row-between">
+              <span style="font-weight:700;font-size:13px;">T-02 · 双时态与隐喻记忆基准</span>
+              <span class="tag mono c-ok">CI 绿灯</span>
+            </div>
+            <div class="proof-num c-pri mono">N = 60 <span class="c-muted" style="font-size:12px;font-weight:500;">三桶对照全达标</span></div>
+            <div class="c-muted" style="font-size:12px;">零词面重叠隐喻召回 0%→100%（20/20）、双时态旧真相诈尸率 100%→0%（0/20）、抗记忆投毒 0%→100%（15/15）、24-LRU 冷归档页换入锚点存活 0%→100%（5/5）。</div>
+          </div>
+          <div class="proof-links">
+            <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/repro/bench_memory_supersession_and_metaphor.py" target="_blank" rel="noopener">bench_memory_supersession_and_metaphor.py ↗</a>
+          </div>
+        </div>
+
+        <div class="proof-card">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="row-between">
+              <span style="font-weight:700;font-size:13px;">T-01 · 裁判校准预检门禁</span>
+              <span class="tag mono c-warn">早停止损</span>
+            </div>
+            <div class="proof-num c-warn mono">N = 21 <span class="c-muted" style="font-size:12px;font-weight:500;">触发 BLOCK_EXPANSION</span></div>
+            <div class="c-muted" style="font-size:12px;">中文盲标预检检出 11/100 串角色裁判幻觉；叠加 L1 6 维 AI 味检测器捕获 7/9 ai_cs_tone、挽回 4/6 假阳性，一致率 47.62%→66.67%（+19.05pp）、Kappa -0.222→+0.039。</div>
+          </div>
+          <div class="proof-links">
+            <a href="https://github.com/feng46430-cloud/ai-engineering-portfolio/tree/main/02-ai-eval-and-simulation/judge-calibration-pilot" target="_blank" rel="noopener">judge-calibration-pilot ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <b>归档状态与完整文档索引：</b>本项目保持 <b>M2 封库归档</b>（单卡精简态 <span class="mono">5.22 GiB</span> / 单局 <span class="mono">¥0.0055</span>），上述验证集仅用于留档复现与高 DAU 演进对照。延伸阅读：<a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/ARCHITECTURE-BLUEPRINT.md" target="_blank" rel="noopener">技术架构白皮书（14 条 ADR）</a> ｜ <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/OPTICAL-PRISM-COGNITION-RFC.md" target="_blank" rel="noopener">M3 光棱镜 v2 认知 RFC</a> ｜ <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/QA-EVAL-FRAMEWORK.md" target="_blank" rel="noopener">评测校准与 QA 实录</a> ｜ <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/NOTICE.md" target="_blank" rel="noopener">仓库说明与开源协议</a>。
       </div>
     </section>
 

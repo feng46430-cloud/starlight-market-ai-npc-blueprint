@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" role="img" aria-label="光棱镜 v2 认知内核与 Talker 快嘴分波吐字架构图">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .title { font-size: 20px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .sec { font-size: 13px; font-weight: 700; fill: #e2e8f0; }
+      .sec-sub { font-size: 11px; fill: #94a3b8; }
+      .card-h { font-size: 12px; font-weight: 700; fill: #f1f5f9; }
+      .card-b { font-size: 11px; fill: #cbd5e1; }
+      .muted { font-size: 10.5px; fill: #94a3b8; }
+      .badge { font-size: 10px; font-weight: 700; }
+    </style>
+    <marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#06b6d4"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f59e0b"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#10b981"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#ef4444"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#d946ef"/></marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1120" height="720" rx="16" fill="#0b1120"/>
+  <rect x="1" y="1" width="1118" height="718" rx="15" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <circle cx="34" cy="36" r="5" fill="#06b6d4"/>
+  <text x="48" y="40" class="t title">光棱镜 v2 认知内核：动态拓扑灯阵 × 非对称颜料吞噬 × Talker 快嘴分波吐字</text>
+  <text x="48" y="61" class="t sub">M3 Architecture RFC · 共享客观世界 (SSOT) × 物理遮光板 × 双光源干涉 × 2D 正交 (P, N) 混色 × 零演法自由涌现</text>
+  <rect x="874" y="24" width="106" height="24" rx="12" fill="#132238" stroke="#06b6d4" stroke-width="1"/>
+  <text x="927" y="40" text-anchor="middle" class="mono badge" fill="#38bdf8">光学算子 &lt; 1ms</text>
+  <rect x="990" y="24" width="106" height="24" rx="12" fill="#1a1730" stroke="#d946ef" stroke-width="1"/>
+  <text x="1043" y="40" text-anchor="middle" class="mono badge" fill="#e879f9">零演法指令</text>
+
+  <!-- TOP PIPELINE FRAME -->
+  <rect x="24" y="78" width="1072" height="352" rx="14" fill="#111827" stroke="#1f2937" stroke-width="1.4"/>
+
+  <!-- Column 1: Dual Light Sources -->
+  <rect x="38" y="92" width="178" height="324" rx="11" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="127" y="114" text-anchor="middle" class="t sec">① 双光源入射</text>
+  <text x="127" y="130" text-anchor="middle" class="t sec-sub">打破被动问答客服壳</text>
+
+  <rect x="50" y="144" width="154" height="82" rx="9" fill="#082f49" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="127" y="164" text-anchor="middle" class="t card-h" fill="#22d3ee">光源 A：玩家手电筒</text>
+  <text x="127" y="183" text-anchor="middle" class="t card-b">向量 + 词面双锚点</text>
+  <text x="127" y="200" text-anchor="middle" class="t card-b">轻离散意图 (&lt;50ms)</text>
+  <text x="127" y="216" text-anchor="middle" class="t muted">过滤停用词防误触</text>
+
+  <rect x="50" y="238" width="154" height="84" rx="9" fill="#3b2608" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="127" y="258" text-anchor="middle" class="t card-h" fill="#fbbf24">光源 B：内源主灯</text>
+  <text x="127" y="277" text-anchor="middle" class="t card-b">此刻手头急事 / 心事</text>
+  <text x="127" y="294" text-anchor="middle" class="t card-b">离屏状态机 0ms 驱动</text>
+  <text x="127" y="310" text-anchor="middle" class="t muted">先于玩家发问持续燃烧</text>
+
+  <rect x="50" y="334" width="154" height="70" rx="9" fill="#1e293b" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="127" y="355" text-anchor="middle" class="t card-h">通用拓扑根系</text>
+  <text x="127" y="373" text-anchor="middle" class="t muted">LockedFloor 常亮根柱</text>
+  <text x="127" y="390" text-anchor="middle" class="t muted">身份 · 关系分寸 · 底线槽</text>
+
+  <!-- Column 2: Mask & Central Prism -->
+  <rect x="232" y="92" width="186" height="324" rx="11" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="325" y="114" text-anchor="middle" class="t sec">② 遮光板 &amp; 中央棱镜</text>
+  <text x="325" y="130" text-anchor="middle" class="t sec-sub">信息盲区 + 性格折射率</text>
+
+  <rect x="246" y="144" width="158" height="62" rx="9" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+  <text x="325" y="165" text-anchor="middle" class="t card-h">硬 0/1 物理遮光板</text>
+  <text x="325" y="182" text-anchor="middle" class="t muted">未亲历/未听闻 = 物理全黑</text>
+  <text x="325" y="197" text-anchor="middle" class="t muted">0 字节防全知泄露</text>
+
+  <polygon points="325,216 402,316 248,316" fill="#0c2d3e" stroke="#06b6d4" stroke-width="2"/>
+  <text x="325" y="271" text-anchor="middle" class="t card-h" fill="#f8fafc">NPC 中央棱镜</text>
+  <text x="325" y="289" text-anchor="middle" class="t badge" fill="#22d3ee">性格 = 4通道折射率</text>
+  <text x="325" y="305" text-anchor="middle" class="t muted">同一世界折射不同视角</text>
+
+  <rect x="246" y="328" width="158" height="76" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1.1"/>
+  <text x="258" y="348" class="t card-b">家庭/风险通道：×1.45</text>
+  <text x="258" y="365" class="t card-b">亲密/利害通道：×1.35</text>
+  <text x="258" y="382" class="t card-b">工作急事通道：×1.30</text>
+  <text x="258" y="398" class="t muted">日常感官通道：×0.90</text>
+
+  <!-- Column 3: Shared Objective Dynamic Topology Lamp Array -->
+  <rect x="434" y="92" width="268" height="324" rx="11" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="568" y="114" text-anchor="middle" class="t sec">③ 共享客观动态拓扑灯阵 (SSOT)</text>
+  <text x="568" y="130" text-anchor="middle" class="t sec-sub">非回溯 2-Hop 扩散 · 晋升=前挪缩距 d</text>
+
+  <!-- Edges cleanly edge-to-edge -->
+  <line x1="558" y1="184" x2="574" y2="184" stroke="#ef4444" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="558" y1="198" x2="574" y2="256" stroke="#10b981" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="558" y1="274" x2="574" y2="332" stroke="#d946ef" stroke-width="2" marker-end="url(#am)"/>
+
+  <!-- 1-Hop Nodes -->
+  <rect x="448" y="158" width="110" height="52" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="1.6"/>
+  <text x="503" y="179" text-anchor="middle" class="t card-h">1-Hop 关键棱镜</text>
+  <text x="503" y="197" text-anchor="middle" class="t muted">门口贴 (P, N) 双色</text>
+
+  <rect x="448" y="236" width="110" height="54" rx="8" fill="#2a1215" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="503" y="258" text-anchor="middle" class="t card-h" fill="#fca5a5">凝核黑墨结论</text>
+  <text x="503" y="276" text-anchor="middle" class="t muted">自动植入 · d 缩至 0.22</text>
+
+  <rect x="448" y="314" width="110" height="50" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="503" y="335" text-anchor="middle" class="t muted">私密未解锁节点</text>
+  <text x="503" y="352" text-anchor="middle" class="t muted">遮光板拦截 = 0</text>
+
+  <!-- 2-Hop Nodes -->
+  <rect x="578" y="158" width="112" height="52" rx="8" fill="#2a1215" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="634" y="179" text-anchor="middle" class="t card-h" fill="#fca5a5">红光负向记忆</text>
+  <text x="634" y="197" text-anchor="middle" class="t muted">N 通道放大分流</text>
+
+  <rect x="578" y="236" width="112" height="54" rx="8" fill="#0d2b22" stroke="#10b981" stroke-width="1.5"/>
+  <text x="634" y="258" text-anchor="middle" class="t card-h" fill="#6ee7b7">绿光温情底色</text>
+  <text x="634" y="276" text-anchor="middle" class="t muted">油水不溶 · 永不销毁</text>
+
+  <rect x="578" y="314" width="112" height="50" rx="8" fill="#2b1236" stroke="#d946ef" stroke-width="1.8"/>
+  <text x="634" y="335" text-anchor="middle" class="t card-h" fill="#f0abfc">黑底反差火柴</text>
+  <text x="634" y="352" text-anchor="middle" class="t muted">高对比度瞬间亮起</text>
+
+  <rect x="448" y="376" width="242" height="28" rx="6" fill="#1e293b"/>
+  <text x="569" y="394" text-anchor="middle" class="t muted">扇出衰减 (除 √deg) + 侧抑制 (同簇只留 1 胜者)</text>
+
+  <!-- Column 4: Wave-1 / Wave-2 Gate -->
+  <rect x="718" y="92" width="174" height="324" rx="11" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="805" y="114" text-anchor="middle" class="t sec">④ 分波吐字门禁</text>
+  <text x="805" y="130" text-anchor="middle" class="t sec-sub">窄光束直觉 + 反差触发</text>
+
+  <rect x="730" y="148" width="150" height="92" rx="9" fill="#082f49" stroke="#06b6d4" stroke-width="1.6"/>
+  <text x="805" y="169" text-anchor="middle" class="t card-h" fill="#22d3ee">Wave-1 窄光束</text>
+  <text x="805" y="188" text-anchor="middle" class="t card-b">仅喂最刺眼 1~2 颗灯</text>
+  <text x="805" y="205" text-anchor="middle" class="t card-b">主峰 ≥1.5x 独享 1 槽</text>
+  <text x="805" y="224" text-anchor="middle" class="t muted">防模型端水 / 急事被吞</text>
+
+  <rect x="730" y="256" width="150" height="96" rx="9" fill="#2b1236" stroke="#d946ef" stroke-width="1.6"/>
+  <text x="805" y="277" text-anchor="middle" class="t card-h" fill="#f0abfc">Wave-2 条件门禁</text>
+  <text x="805" y="296" text-anchor="middle" class="t card-b">仅极性冲突时才触发!</text>
+  <text x="805" y="313" text-anchor="middle" class="t card-b">红→绿 / 黑→火柴 = 改口</text>
+  <text x="805" y="331" text-anchor="middle" class="t muted">同向或日常直接闭嘴收尾</text>
+
+  <rect x="730" y="364" width="150" height="40" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="805" y="388" text-anchor="middle" class="t muted">纯客观闪回 · 零情绪标签</text>
+
+  <!-- Column 5: Talker System-1 Emergence -->
+  <rect x="908" y="92" width="174" height="324" rx="11" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="995" y="114" text-anchor="middle" class="t sec">⑤ Talker 快嘴涌现</text>
+  <text x="995" y="130" text-anchor="middle" class="t sec-sub">System 1 无思考直出</text>
+
+  <rect x="920" y="148" width="150" height="92" rx="9" fill="#0d2b22" stroke="#10b981" stroke-width="1.6"/>
+  <text x="995" y="169" text-anchor="middle" class="t card-h" fill="#34d399">第一拍：脱口而出</text>
+  <text x="995" y="188" text-anchor="middle" class="t card-b">本地 4B/8B reasoning=off</text>
+  <text x="995" y="205" text-anchor="middle" class="t card-b">来不及统筹公关审查</text>
+  <text x="995" y="224" text-anchor="middle" class="t muted">首字极速上屏 (~200ms)</text>
+
+  <rect x="920" y="256" width="150" height="72" rx="9" fill="#1e293b" stroke="#d946ef" stroke-width="1.4"/>
+  <text x="995" y="277" text-anchor="middle" class="t card-h" fill="#e879f9">第二拍：边说边改口</text>
+  <text x="995" y="296" text-anchor="middle" class="t card-b">单轮续写 或 跨轮涟漪</text>
+  <text x="995" y="313" text-anchor="middle" class="t muted">根绝“虽然…但是…”公文腔</text>
+
+  <rect x="920" y="340" width="150" height="64" rx="9" fill="#3b2608" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="995" y="361" text-anchor="middle" class="t card-h" fill="#fbbf24">盘后异步拓扑演化</text>
+  <text x="995" y="378" text-anchor="middle" class="t muted">新事实植入 · 淡灰凝黑</text>
+  <text x="995" y="394" text-anchor="middle" class="t muted">热灯前挪 · 24-LRU 冷页</text>
+
+  <!-- Inter-column arrows -->
+  <line x1="204" y1="185" x2="280" y2="255" stroke="#06b6d4" stroke-width="2" marker-end="url(#ac)"/>
+  <line x1="204" y1="280" x2="262" y2="280" stroke="#f59e0b" stroke-width="2" marker-end="url(#aa)"/>
+  <line x1="402" y1="268" x2="438" y2="268" stroke="#06b6d4" stroke-width="2.2" marker-end="url(#ac)"/>
+  <line x1="702" y1="250" x2="726" y2="250" stroke="#06b6d4" stroke-width="2.2" marker-end="url(#ac)"/>
+  <line x1="880" y1="194" x2="916" y2="194" stroke="#10b981" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="880" y1="292" x2="916" y2="292" stroke="#d946ef" stroke-width="2" marker-end="url(#am)"/>
+
+  <!-- BOTTOM 2-COLUMN PANELS -->
+  <!-- Left Panel: 4 Pigment Laws -->
+  <rect x="24" y="446" width="490" height="250" rx="14" fill="#111827" stroke="#1f2937" stroke-width="1.4"/>
+  <text x="44" y="474" class="t sec" fill="#fbbf24">非线性关系动力学：4 条光学—颜料法则（替代复杂微分方程）</text>
+
+  <rect x="42" y="490" width="218" height="88" rx="9" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="511" class="t card-h" fill="#fca5a5">1. 非对称着色吞噬 (黑吃白)</text>
+  <text x="54" y="530" class="t card-b">背叛/底线违约吸收率 ε 极高</text>
+  <text x="54" y="547" class="t card-b">一滴浓黑指数染黑表层信任桶</text>
+  <text x="54" y="564" class="t muted">破镜难重圆 · 需十倍白漆稀释</text>
+
+  <rect x="276" y="490" width="220" height="88" rx="9" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="288" y="511" class="t card-h" fill="#6ee7b7">2. 油水不溶双层 (保又爱又恨)</text>
+  <text x="288" y="530" class="t card-b">黑墨只染黑“表层信任/亲近滤镜”</text>
+  <text x="288" y="547" class="t card-b">绝不擦除底层历史绿光记忆灯</text>
+  <text x="288" y="564" class="t muted">二维 (P, N) 正交不抵消</text>
+
+  <rect x="42" y="592" width="218" height="88" rx="9" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="613" class="t card-h" fill="#fbbf24">3. 淡灰凝核成黑 (最后稻草)</text>
+  <text x="54" y="632" class="t card-b">单次小敷衍仅淡灰几乎不变色</text>
+  <text x="54" y="649" class="t card-b">同类攒满 4 次自动凝结黑墨结论</text>
+  <text x="54" y="666" class="t muted">复现恋人/挚友因小事突然疏远</text>
+
+  <rect x="276" y="592" width="220" height="88" rx="9" fill="#0f172a" stroke="#d946ef" stroke-width="1.2"/>
+  <text x="288" y="613" class="t card-h" fill="#f0abfc">4. 黑底反差火柴 (浪子松动)</text>
+  <text x="288" y="632" class="t card-b">高黑预期下出现意外真善举</text>
+  <text x="288" y="649" class="t card-b">不秒漂白桶底，但炸出高对比高光</text>
+  <text x="288" y="666" class="t muted">对比度 = dose × (1 + 2.2 × 黑度)</text>
+
+  <!-- Right Panel: Rooftop Evolution Comparison -->
+  <rect x="530" y="446" width="566" height="250" rx="14" fill="#111827" stroke="#1f2937" stroke-width="1.4"/>
+  <text x="550" y="474" class="t sec" fill="#38bdf8">天台抽烟探针实测演变（同问：“欸，你现在平时还回你爸妈家么？”）</text>
+
+  <!-- Row 1 -->
+  <rect x="548" y="488" width="530" height="42" rx="7" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <rect x="556" y="497" width="84" height="24" rx="5" fill="#1e293b"/>
+  <text x="598" y="513" text-anchor="middle" class="t badge" fill="#94a3b8">无棱镜基线</text>
+  <text x="648" y="513" class="t card-b" font-size="10.2">「回，怎么不回，每周日雷打不动得回去一趟，不然我妈电话就轰炸过来了。」</text>
+
+  <!-- Row 2 -->
+  <rect x="548" y="538" width="530" height="42" rx="7" fill="#0f172a" stroke="#ef4444" stroke-width="1"/>
+  <rect x="556" y="547" width="84" height="24" rx="5" fill="#2a1215"/>
+  <text x="598" y="563" text-anchor="middle" class="t badge" fill="#fca5a5">第4次凝核黑</text>
+  <text x="648" y="563" class="t card-b" font-size="10.2">「害，现在哪有那闲工夫，上周回去吃顿饭折腾得够呛，这周俩人都快忙成狗了。」</text>
+
+  <!-- Row 3 -->
+  <rect x="548" y="588" width="530" height="46" rx="7" fill="#0f172a" stroke="#d946ef" stroke-width="1.2"/>
+  <rect x="556" y="599" width="84" height="24" rx="5" fill="#2b1236"/>
+  <text x="598" y="615" text-anchor="middle" class="t badge" fill="#f0abfc">涟漪边说改口</text>
+  <text x="648" y="608" class="t card-b" font-size="10.2">T1(抗拒)→T2漫至老爸微信与妈白发：「碎就碎呗，昨晚我爸还破天荒发微信</text>
+  <text x="648" y="625" class="t card-b" font-size="10.2">让我俩周末别回了，说别累着，其实他们也就是嘴上急，看见了还是心疼。」</text>
+
+  <!-- Row 4 -->
+  <rect x="548" y="642" width="530" height="42" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+  <rect x="556" y="651" width="84" height="24" rx="5" fill="#0d2b22"/>
+  <text x="598" y="667" text-anchor="middle" class="t badge" fill="#6ee7b7">反向 OOD 零泄</text>
+  <text x="648" y="667" class="t card-b" font-size="10.2">问食堂红烧肉咸不咸 →「可真不愧是食堂大厨的手艺，齁得我这一肚子水。」</text>
+</svg>

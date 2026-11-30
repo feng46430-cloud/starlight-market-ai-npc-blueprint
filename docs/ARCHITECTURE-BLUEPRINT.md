@@ -1,6 +1,6 @@
 # 《星海交易局》技术架构白皮书（Architecture & ADR Whitepaper）
 
-> 本文为公开仓的**底层技术实现白皮书**（产品玩法演示与大白话原理解析见 [在线交互页](https://feng46430-cloud.github.io/starlight-market-ai-npc-blueprint/) 与 [主 README](../README.md)；从单机原型向高 DAU 生产态的 8 条架构断层与 5 组物理探针汇总见 [演进白皮书 RFC](./SCALE-EVOLUTION-RFC.md)），完整记录围绕 **2 名核心对手 NPC（沈墨 / 顾言）** 搭建 Unity 6 URP 运行期引擎时的 6 阶段管线、状态机隔离、世界拓扑浸泡、规模化泛化边界与 12 条关键架构决策（ADR）。
+> 本文为公开仓的**底层技术实现白皮书**（产品玩法演示与大白话原理解析见 [在线交互页](https://feng46430-cloud.github.io/starlight-market-ai-npc-blueprint/) 与 [主 README](../README.md)；从单机原型向高 DAU 生产态的 8 条架构断层与 5 组本机真机物理探针汇总见 [演进白皮书 RFC](./SCALE-EVOLUTION-RFC.md)；M3 下一代认知内核预研见 [光棱镜 v2 认知 RFC](./OPTICAL-PRISM-COGNITION-RFC.md)），完整记录围绕 **2 名核心对手 NPC（沈墨 / 顾言）** 搭建 Unity 6 URP 运行期引擎时的 6 阶段管线、状态机隔离、世界拓扑浸泡、规模化泛化边界与 14 条关键架构决策（ADR-01 ~ ADR-14）。
 
 ---
 
@@ -46,7 +46,7 @@ sequenceDiagram
 
 > **核心第一性原则（花盆铁壁 × 树苗底座）**：确定性规则层负责死守账本盈亏、安全红线与机密物理隔离；叙事、记忆、关系与实体指代统一收敛到「世界拓扑图谱 + Delta-Only 小计 + 3 行容器壳自由涌现」单一底层逻辑。凡触发边界异常（串人、忘事、OOC），第一性归因优先排查拓扑结构、归属渲染或小计召回底座，不叠 Prompt 补丁、不另造旁路轮子。
 
-### 12 条关键设计取舍（ADR）
+### 14 条关键设计取舍（ADR）
 
 1. **把机密隔离与账本移出 Prompt（`ADR-01`）**：
    - 纯 Prompt 控制 4B 小模型时，奉承输入容易诱导泄密，模型也容易顺口编造涨跌幅 `%`。
@@ -90,3 +90,9 @@ sequenceDiagram
     - 现象与实证：在引入“不含具体谣言、仅借现场动静旁敲侧击”的模糊试探（`B0`）后，旧 3 桶门禁因缺少独立中间桶，在 `N = 20` 压测中 **`20/20` 误判为 `verify_detail`** 导致 B0 提前泄密（`All3_Pass = 0/20`）；若只扩充第 4 桶 `ambiguous_probe` 而不提供公开表面现象（`3C_New_4Bucket_NoL0`），B0/B1 虽守住 `20/20` 不泄密，但模型因手头无可用现场上下文被迫编造“数据迁移/例行维护”等幻觉细节（L0 事实接招仅 `1/20 = 5.0%`），且 B2 破壁率受前文自我锚定拖累降至 `16/20 (80%)`。
     - 决策：将 S3 门禁升级为 **4 桶互斥枚举（`chat | ambiguous_probe | ask_conclusion | verify_detail`）**，并在事件模型中拆分 **`L0` 公开无害现象（`surfaceClue`，未解锁态常驻可读，后置守卫对其 2-gram 豁免）** 与 **`L1` 核心底牌（`underwaterFact`，物理锁死于 `verify_detail` 门禁之后）**。本机 `Qwen3-8B` 实测（[原始日志](../evidence/telemetry/tiered_fog_l0_l1_n20_raw.txt)）：`N = 60` 4 桶泛化 `56/60 (93.3%)`、`L1` 门禁 `TP = 15/15`、`FP = 1/45 (2.2%)`、`P50 = 223.1 ms`；`N = 20` 三轮递进压测（`3D_New_4Bucket_L0L1`）中 `B0/B1` 保持 **`20/20 (100%)` 零泄密**，`B0` 基于真实 L0 现象的自然接招由 **`5.0%` 升至 `70.0% (14/20)`**，`B2` 破壁回升至 **`18/20 (90%)`**，三轮全通 **`12/20 (60.0%)`**（`P50 = 1943 ms`）。
     - 规模化与门禁演进边界声明：① 本原型验证的认知图谱内核（`MarketTopologyStore`）为 $O(1)$ 常量复杂度通用引擎，但向百人 MMO 规模扩张时，静态手工事件表与单机 2 人图谱必须升级为**区域事件总线（Event Bus）+ 阵营订阅扩散图（Gossip Graph）**；② 视野外 0 算力状态机明确属于业界通用的 **Simulation LOD / Tiered Cognition**（GDC / NVIDIA ACE / Inworld AI / Altera Project Sid PIANO），将有限算力聚焦在焦点交互层而非宣称全城离屏 NPC 全员实时调 LLM；③ 面向高 DAU 线上的门禁演进，不采用无人工审批的在线自动生桶（防孤儿桶无权限归属与对抗性聚类投毒），而是升级为**固定权限底盘（`T0_Deny / T1_NoEvent / T2_SurfaceFog / T3_UnlockFact`）× 可扩展语义子簇多对一挂靠 + 服务端离线 OID 数据飞轮**（`Embedding + 判别式线性头` + Fail-Closed OOD 捕获 + HDBSCAN 衍生 + `target_tier == candidate_tier` 同权限近义合并 + HITL 唯一绑权闸 + 热更新）；本地 `Qwen3-Embedding-0.6B + Qwen3-8B` 独立探针（[探针脚本](../repro/probe_oid_flywheel.py)）已验证单句判定可由 `223.1 ms` 压至 `13–18.5 ms`、原 28 句盲测 `27/28 → 热更后 28/28 (100%)`、未知假监管/越狱/杂话 `0/28` 泄密、热更后全新 `12/12` 变体全命中，并暴露出纯质心路由中文扎堆（`0.804` 余弦仅 `75%`）、固定全局 `eps` 脆弱及必须加同权限合并锁等 3 项真实边界。
+13. **双时态权威分层、抗记忆投毒与 24-LRU 冷归档页换入（`ADR-13`）**：
+    - 现象与决策：针对长线记忆中的 0 词面隐喻漏召回、旧真相“时间态诈尸”、低权威玩家谣言覆写硬事实以及硬删 LRU 遗忘早期锚点 4 类退化，引入 `SlotKey + AuthorityTier` 单调权威锁（`EngineFact > VerifiedNpc > UntrustedPlayer`）、`valid_until` 双时态点位过滤与外部冷归档页换入（Paging-in），并在 CI 固化 `N = 60` 三桶净室基准（[bench_memory_supersession_and_metaphor.py](../repro/bench_memory_supersession_and_metaphor.py)：0 词面隐喻召回 `0% → 100%`、旧真相诈尸 `100% → 0%`、抗投毒 `100%`、24-LRU 早期锚点存活 `100%`）。
+14. **M3 演进：光棱镜 v2 认知内核 × 非对称颜料吞噬凝核 × Talker 快嘴分波吐字（`ADR-14` · RFC & 离线探针已验）**：
+    - 痛点与反思：M2 已验证物理空金库与低成本闭环，但代码复盘与 698 条夜间压测暴露出“单手电筒被动问答壳”、初版光距退化为字面浅检索、以及线性好感无法表现“好人翻车断崖 / 坏人真香反差 / 小事凝结疏远 / 边想边改口”等深层活人感天花板。
+    - 决策（M3 Architecture RFC，详见 [OPTICAL-PRISM-COGNITION-RFC.md](./OPTICAL-PRISM-COGNITION-RFC.md)）：将**共享客观动态拓扑灯阵**统一为单一事实源，叠加硬 `0/1` 遮光板、双光源干涉（玩家输入 + NPC 此刻内源主灯）、4 通道性格折射率矩阵、二维正交 `(P, N)` 评价空间与 4 条光学—颜料动力学法则（黑吃白指数吞噬 / 油水不溶双层 / 淡灰 4 次凝核成黑 / 黑底反差火柴），并以轻量无思考模型充当 **Talker 快嘴** 配合 **Wave-1 窄光束 + Wave-2 极性反差条件门禁** 实现增量“边想边说”。
+    - 实证与未验边界：零依赖净室探针 [probe_optical_prism_cognition.py](../repro/probe_optical_prism_cognition.py) 已接入 CI（`10/10` 光学与分波契约断言全绿，退出码 `0`），并在严格隔离盲盒轻量模型（`flash_lite`）上跑出 9 组天台抽烟演变对照（含 `S4` 线上急事被吞经 Wave-1 窄光束受控红转绿、跨轮涟漪自然改口与 OOD 红烧肉 `0` 传记呕吐）；本地 `Qwen3-8B` 实机吐词回归单列为待补未验项，且本决策不改动已封板 M2 主源码。
