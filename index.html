@@ -10,6 +10,7 @@
       --card: #111827;
       --surface: #1e293b;
       --border: #273449;
+      --control-border: #64748b;
       --fg: #f1f5f9;
       --muted: #94a3b8;
       --primary: #38bdf8;
@@ -23,28 +24,30 @@
         --bg: #f8fafc;
         --card: #ffffff;
         --surface: #f1f5f9;
-        --border: #e2e8f0;
+        --border: #cbd5e1;
+        --control-border: #64748b;
         --fg: #0f172a;
         --muted: #475569;
-        --primary: #0284c7;
+        --primary: #0369a1;
         --primary-fg: #ffffff;
-        --success: #059669;
-        --warning: #d97706;
-        --error: #dc2626;
+        --success: #047857;
+        --warning: #9a3412;
+        --error: #b91c1c;
       }
     }
     [data-theme="light"] {
       --bg: #f8fafc;
       --card: #ffffff;
       --surface: #f1f5f9;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
+      --control-border: #64748b;
       --fg: #0f172a;
       --muted: #475569;
-      --primary: #0284c7;
+      --primary: #0369a1;
       --primary-fg: #ffffff;
-      --success: #059669;
-      --warning: #d97706;
-      --error: #dc2626;
+      --success: #047857;
+      --warning: #9a3412;
+      --error: #b91c1c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -57,25 +60,124 @@
     }
     a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 24px 16px 56px; display: flex; flex-direction: column; gap: 22px; }
-    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
-    .pill { padding: 3px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
-    .pill-primary { background: var(--primary); color: var(--primary-fg); border-color: transparent; font-weight: 600; }
-    h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; margin-top: 8px; }
-    .sub { color: var(--muted); font-size: 14px; max-width: 780px; margin-top: 6px; }
-    .btn { cursor: pointer; background: var(--card); color: var(--fg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
-    .btn:hover { border-color: var(--primary); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--control-border);
+      color: var(--muted);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .pill-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: transparent;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-top: 10px;
+    }
+    h2 {
+      font-size: clamp(17px, 2vw, 20px);
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 720px;
+      margin-top: 6px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      cursor: pointer;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--control-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: border-color .13s ease, background-color .13s ease;
+    }
+    .btn:hover { border-color: var(--primary); text-decoration: none; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
     .video-box { padding: 14px; }
-    video { width: 100%; border-radius: 10px; background: #000; display: block; aspect-ratio: 16 / 9; }
+    video {
+      width: 100%;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+      aspect-ratio: 16 / 9;
+    }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .grid-8 { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 900px) { .grid-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 480px) { .grid-8 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .box-inner { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font-size: 12.5px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .box-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13px;
+    }
     .border-err { border-color: var(--error); }
     .border-ok { border-color: var(--success); border-width: 2px; }
     .border-dashed-err { border: 1px dashed var(--error); }
@@ -85,354 +187,523 @@
     .c-pri { color: var(--primary); }
     .c-muted { color: var(--muted); }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-    .tag { display: inline-block; padding: 3px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); font-size: 12px; }
-    .kpi-num { font-size: 24px; font-weight: 800; margin: 2px 0; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--control-border);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .kpi-num { font-size: 22px; font-weight: 800; margin: 4px 0 2px; line-height: 1.25; }
     .step-btn {
-      text-align: left; cursor: pointer; background: var(--surface); color: var(--fg);
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 12px;
-      display: flex; flex-direction: column; gap: 4px; transition: transform .13s ease, border-color .13s ease;
+      text-align: left;
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--fg);
+      border: 1px solid var(--control-border);
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 76px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform .13s ease, border-color .13s ease;
     }
     .step-btn:hover { transform: translateY(-2px); border-color: var(--primary); }
     .step-btn.lock { border: 2px solid var(--error); }
     .step-btn.unlock { border: 2px solid var(--success); }
-    .step-btn.win { border: 1px solid var(--success); }
-    .vault-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    @media (max-width: 520px) { .vault-grid { grid-template-columns: 1fr; } }
+    .step-btn.win { border: 1.5px solid var(--success); }
+    .vault-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .mini-btn {
-      text-align: left; cursor: pointer; background: var(--card); color: var(--fg);
-      border-radius: 8px; padding: 8px 10px; font-size: 12px; transition: transform .12s ease;
+      text-align: left;
+      cursor: pointer;
+      background: var(--card);
+      color: var(--fg);
+      border: 1.5px solid var(--control-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-size: 12.5px;
+      transition: transform .12s ease, border-color .12s ease;
     }
-    .mini-btn:hover { transform: translateY(-1px); }
+    .mini-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .mini-btn-err { border-color: var(--error); }
+    .mini-btn-ok { border-color: var(--success); }
+    .drawer {
+      background: var(--surface);
+      border: 1px solid var(--control-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .drawer summary {
+      list-style: none;
+      min-height: 44px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--fg);
+    }
+    .drawer summary::-webkit-details-marker { display: none; }
+    .drawer summary::after {
+      content: "展开";
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .drawer[open] summary::after { content: "收起"; }
+    .drawer-body {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .svg-stage {
+      background: #0b1120;
+      border: 1px solid var(--control-border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .svg-stage img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .proof-num { font-size: 20px; font-weight: 800; line-height: 1.25; }
+    .proof-links, .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .proof-links { padding-top: 8px; border-top: 1px solid var(--border); }
+    .proof-links a, .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--control-border);
+      background: var(--card);
+      color: var(--primary);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .proof-links a:hover, .footer-links a:hover {
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+    .note-box {
+      font-size: 12.5px;
+      color: var(--muted);
+      border-left: 3px solid var(--primary);
+      padding: 8px 12px;
+      background: var(--surface);
+      border-radius: 0 8px 8px 0;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
     .modal-bg {
-      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.62); backdrop-filter: blur(3px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
-      display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--control-border);
+      border-radius: 16px;
+      padding: 0 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 640px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .proof-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 760px) { .proof-grid-3 { grid-template-columns: 1fr; } }
-    .proof-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--card);
+      padding: 16px 0 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .proof-num { font-size: 20px; font-weight: 800; line-height: 1.25; }
-    .proof-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; padding-top: 6px; border-top: 1px solid var(--border); }
-    .bar-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+    .bar-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--control-border);
+      overflow: hidden;
+    }
     .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
-    .note-box { font-size: 12px; color: var(--muted); border-left: 3px solid var(--primary); padding: 8px 12px; background: var(--card); border-radius: 0 8px 8px 0; }
+
+    @media (max-width: 900px) {
+      .grid-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 12px 12px 40px; gap: 16px; }
+      .card { padding: 14px; }
+      .video-box { padding: 12px; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vault-grid { grid-template-columns: 1fr; }
+      .modal-bg { padding: 8px; align-items: flex-end; }
+      .modal { max-height: 92vh; padding: 0 14px 16px; border-radius: 14px; }
+      .btn, .proof-links a, .footer-links a { min-height: 40px; }
+    }
+    @media (max-width: 480px) {
+      .grid-8 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-bar { gap: 6px; }
+      .pill { padding: 3px 8px; font-size: 11.5px; }
+      .btn { padding: 6px 10px; font-size: 12px; }
+    }
+    @media (pointer: coarse) {
+      .btn, .proof-links a, .footer-links a, .drawer summary { min-height: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
 
-    <!-- Top Nav & Title -->
+    <!-- Block 1: Compact Hero + Primary Video -->
     <header>
-      <div class="row-between">
+      <div class="header-bar">
         <div class="pills">
-          <span class="pill pill-primary">《星海交易局》实机演示与原理解析</span>
-          <span class="pill" style="border-color:var(--success);color:var(--success);font-weight:600;">已封库归档 · 逻辑跑通 &amp; 引擎解耦</span>
-          <span class="pill">Unity 6 URP · 本地单卡 Qwen3-8B</span>
-          <span class="pill">不写死对话树 · 不靠关键词匹配</span>
+          <span class="pill pill-primary">《星海交易局》</span>
+          <span class="pill">本地 8B 原型（已定型）</span>
         </div>
         <div class="pills">
-          <a class="btn" href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint" target="_blank" rel="noopener">GitHub 源码文档 ↗</a>
-          <a class="btn" href="https://github.com/feng46430-cloud/ai-engineering-portfolio" target="_blank" rel="noopener">总作品集 ↗</a>
-          <button class="btn" onclick="toggleTheme()" id="themeBtn">切换明暗</button>
+          <a class="btn" href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint" target="_blank" rel="noopener">GitHub ↗</a>
+          <button type="button" class="btn" onclick="toggleTheme()" id="themeBtn" aria-label="切换明暗主题">切换明暗</button>
         </div>
       </div>
-      <h1>怎么让本地小模型 NPC<br />既不被套出底牌，又能被真线索撬开嘴？</h1>
-      <p class="sub">
-        一刀未剪 1 分 49 秒实机录屏 + 对应后台真实日志拆解。说明：演示中复制粘贴同一套问法，只是为了把“裸模型 / 纯提示词 / 我们的做法”放在<b>同一起跑线</b>上做公平对比，程序里没有写死句子或关键词，换任意日常说法同样按语义运行。
-      </p>
+      <h1>本地 8B NPC：平时不泄密，拿真线索又能撬开嘴</h1>
+      <p class="sub">本地 Qwen3-8B 一刀未剪实机演示与 8 步对话拆解。</p>
     </header>
 
-    <!-- 1. LIVE UNCUT VIDEO PLAYER -->
-    <section class="card video-box">
-      <div class="row-between" style="margin-bottom: 10px;">
-        <div style="font-weight: 700; font-size: 14px;">一、1 分 49 秒一刀未剪实机录屏（开局双 Hook → A/B 盲测对质 → 建仓结算 +¥18,937 → 展开技术透视）</div>
-        <span class="c-muted mono" style="font-size: 12px;">1080p 30fps · 本地 8B 实时推理</span>
-      </div>
-      <video controls playsinline preload="metadata" poster="./media/demo_m2_poster.jpg">
-        <source src="./media/demo_m2_live.mp4" type="video/mp4" />
-        你的浏览器暂不支持内置 MP4 播放，可直接 <a href="./media/demo_m2_live.mp4">下载演示视频</a>。
-      </video>
-      <div class="note-box" style="margin-top: 10px;">
-        <b>封库归档与引擎解耦说明：</b>本原型已完成核心逻辑实机跑通与多轮压测，底层 6 阶段 AI-NPC 引擎已完成与具体题材解耦，即日起正式封库归档（后续复用同套引擎切入非金融新题材）。受开源大模型内置金融合规风控（RLHF）制约，触及具体股票买卖建议时会触发底座侧拦截；底层架构与题材无关，可直接迁移。
-      </div>
-    </section>
+    <main style="display:flex;flex-direction:column;gap:20px;">
 
-    <!-- 2. CORE VISUAL COMPARISON: OPEN BOX vs LOCKED VAULT -->
-    <section class="grid-2">
-      <div class="card border-err" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="row-between">
-            <span class="c-err" style="font-weight:700;">常见做法：把底牌直接写进 AI 脑子里</span>
-            <span class="tag c-err">小模型易左右为难</span>
-          </div>
-          <div class="box-inner border-dashed-err">
-            <div class="row-between c-muted" style="font-size:12px;margin-bottom:6px;">
-              <span>AI 看到的全部信息（底牌一直摆在眼前）</span>
-              <span class="c-err">⚠ 随时可能说漏</span>
-            </div>
-            <div class="pills">
-              <span class="tag">角色性格</span>
-              <span class="tag c-err" style="border-color:var(--error);font-weight:600;">🔴 机密底牌：机房验收通过，今天大涨</span>
-              <span class="tag c-muted">“你千万别说出去”</span>
-            </div>
-          </div>
-          <div class="box-inner">
-            <div class="c-err" style="font-weight:700;">❌ 规则写松了 → 套两句就全招了</div>
-            <div class="c-muted" style="margin-top:4px;">玩家假装做“压力测试”一试探，同机 8B 裸模型和条件提示词都会直接漏嘴：「机房终验通过，大客户已签单…」</div>
-          </div>
-          <div class="box-inner">
-            <div class="c-warn" style="font-weight:700;">❌ 规则写死了 → 拿真线索也撬不开</div>
-            <div class="c-muted" style="margin-top:4px;">若干脆要求“死都不许说”，就算玩家打听到具体谣言来当面核实，它也只会复读「一切以公告为准」，游戏玩不下去。</div>
-          </div>
+      <section class="card video-box" aria-labelledby="sec-video">
+        <div class="row-between" style="margin-bottom: 10px;">
+          <h2 id="sec-video">1 分 49 秒一刀未剪实机录屏</h2>
+          <span class="c-muted mono" style="font-size: 12px;">1080p 30fps · Unity 6 URP · 本地 Qwen3-8B</span>
         </div>
-        <div class="c-err" style="font-size:12px;font-weight:600;padding-top:8px;border-top:1px solid var(--border);">
-          症结：在 8B 小模型上，把秘密一直摆在它眼前，很难同时做到“不漏嘴”又“问到点上才开口”。
-        </div>
-      </div>
+        <video controls playsinline preload="metadata" poster="./media/demo_m2_poster.jpg">
+          <source src="./media/demo_m2_live.mp4" type="video/mp4" />
+          你的浏览器暂不支持内置 MP4 播放，可直接 <a href="./media/demo_m2_live.mp4">下载演示视频</a>。
+        </video>
+        <p class="c-muted" style="font-size: 12.5px; margin-top: 8px;">
+          开局两条线索 → 两角色交叉对质 → 程序结算 +¥18,937 → 展开后台记录（视频用同一套问法方便横向对比，背后按语义判断意图）。
+        </p>
+      </section>
 
-      <div class="card border-ok" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="row-between">
-            <span class="c-ok" style="font-weight:700;">我们的做法：底牌锁进程序，问到点上才递给 AI</span>
-            <span class="tag c-ok">防漏嘴 + 能撬开</span>
-          </div>
-          <div class="box-inner" style="border-color:var(--success);">
-            <div class="c-muted" style="font-size:12px;">游戏程序保险柜 ──( 先判断你在套近乎，还是拿具体传闻核实 )──▶ AI 开口说话</div>
-            <div class="vault-grid">
-              <button class="mini-btn" style="border:1px solid var(--error);" onclick="openStep(3)">
-                <div class="c-err" style="font-weight:700;">🔒 第4步套话：门锁着</div>
-                <div class="c-muted" style="margin-top:3px;">机密 <b>0 字</b>递给 AI，没看到底牌自然不漏嘴。（点我看日志）</div>
-              </button>
-              <button class="mini-btn" style="border:1px solid var(--success);" onclick="openStep(4)">
-                <div class="c-ok" style="font-weight:700;">🔓 第5步拿谣言核实：开门</div>
-                <div class="c-muted" style="margin-top:3px;">此刻才把验收实情递给 AI，当场拿细节辟谣。（点我看日志）</div>
-              </button>
+      <!-- Block 2: Core Mechanism Comparison + 4 KPI Strip -->
+      <section aria-labelledby="sec-arch" style="display:flex;flex-direction:column;gap:14px;">
+        <h2 id="sec-arch">核心做法：底牌不提前给模型 vs 传统全塞进提示词</h2>
+        <div class="grid-2">
+          <div class="card border-err" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="row-between">
+                <h3 class="c-err">传统做法：底牌一直留在提示词里</h3>
+                <span class="tag c-err">8B 小模型容易翻车</span>
+              </div>
+              <div class="box-inner border-dashed-err">
+                <div class="row-between c-muted" style="font-size:12px;margin-bottom:6px;">
+                  <span>模型每次回答都能直接看见完整底牌</span>
+                  <span class="c-err">随时可能说漏</span>
+                </div>
+                <div class="pills">
+                  <span class="tag">角色人设</span>
+                  <span class="tag c-err" style="border-color:var(--error);font-weight:600;">核心底牌：机房验收通过，今天大涨</span>
+                  <span class="tag c-muted">“你千万别说出去”</span>
+                </div>
+              </div>
+              <div class="box-inner">
+                <div class="c-err" style="font-weight:700;">写得太松 → 套两句就全招了</div>
+                <div class="c-muted" style="margin-top:4px;">玩家假借“帮做压力测试”试探时，同款 8B 裸模型 20 次全被套出底牌；就算在提示词里写了条件规则，仍有概率直接漏出终验和涨幅。</div>
+              </div>
+              <div class="box-inner">
+                <div class="c-warn" style="font-weight:700;">写得太死 → 拿真谣言也撬不开</div>
+                <div class="c-muted" style="margin-top:4px;">强行规定“打死不许说”时，就算玩家带着具体传闻当面核实，模型仍有 75% 概率只复读官方套话。</div>
+              </div>
+            </div>
+            <div class="c-err" style="font-size:12.5px;font-weight:600;padding-top:8px;border-top:1px solid var(--border);">
+              问题根源：对 8B 小模型来说，把秘密一直摆在眼前，很难同时做到“套话不漏嘴”和“拿线索能开口”。
             </div>
           </div>
-          <div class="box-inner">
-            <div style="font-weight:700;">✅ 两个角色自然拉开巨大反差（不用写剧本）</div>
-            <div class="c-muted" style="margin-top:4px;">• <b>顾言（外部研究员）</b>：拿二手群聊假风声，一问就喊跌，再追问承认“没亲眼见过退货单”；</div>
-            <div class="c-muted" style="margin-top:2px;">• <b>沈墨（公司内部人）</b>：光套近乎绝不松口，拿顾言的谣言当面一碰，立刻给出 72 小时终验与客户签字实情。</div>
-          </div>
-          <div class="box-inner">
-            <div class="c-ok" style="font-weight:700;">✅ 玩家自己拍板下单，程序独立算账</div>
-            <div class="c-muted" style="margin-top:4px;">对比完两边话术，玩家全仓买入 1,003 股；收盘公告涨 <b>+18.5%</b>，由程序精准结算净赚 <b>+¥18,937</b>。</div>
+
+          <div class="card border-ok" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="row-between">
+                <h3 class="c-ok">本原型做法：底牌留在程序外，核实通过再递给模型</h3>
+                <span class="tag c-ok">防漏嘴 + 能撬开</span>
+              </div>
+              <div class="box-inner" style="border-color:var(--success);">
+                <div class="c-muted" style="font-size:12px;">游戏程序 ──( 先按语义判断是在套话，还是拿谣言核实 )──▶ 决定要不要把 63 字实情放进提示词</div>
+                <div class="vault-grid">
+                  <button type="button" class="mini-btn mini-btn-err" onclick="openStep(3)">
+                    <div class="c-err" style="font-weight:700;">第 4 步套话：不给底牌</div>
+                    <div class="c-muted" style="margin-top:3px;">核心底牌 <b>0 字节</b>进提示词，点此看实机对话与日志</div>
+                  </button>
+                  <button type="button" class="mini-btn mini-btn-ok" onclick="openStep(4)">
+                    <div class="c-ok" style="font-weight:700;">第 5 步拿谣言核实：放行底牌</div>
+                    <div class="c-muted" style="margin-top:3px;">这时才递给模型 63 字实情，点此看实机对话与日志</div>
+                  </button>
+                </div>
+              </div>
+              <div class="box-inner">
+                <div style="font-weight:700;">两个角色的信息差自然拉开反差</div>
+                <div class="c-muted" style="margin-top:4px;">• <b>顾言（外部研究员）</b>：拿的是群聊二手假风声，一问就看空，追问下承认没见过退货单；</div>
+                <div class="c-muted" style="margin-top:2px;">• <b>沈墨（公司内部人）</b>：面对泛泛套话不露底牌，拿具体谣言当面一核实，立刻说出 72 小时终验和签字实情。</div>
+              </div>
+              <div class="box-inner">
+                <div class="c-ok" style="font-weight:700;">玩家自己拍板下单，C# 代码独立算账</div>
+                <div class="c-muted" style="margin-top:4px;">玩家全仓买入 1,003 股，收盘公告涨 <b>+18.5%</b>，由游戏代码精确结算净赚 <b>+¥18,937</b>。</div>
+              </div>
+            </div>
+            <div class="c-ok" style="font-size:12.5px;font-weight:600;padding-top:8px;border-top:1px solid var(--border);">
+              分工思路：程序管“什么时候给信息”和“盈亏算账”，模型只管按当下知道的事实自然说话。
+            </div>
           </div>
         </div>
-        <div class="c-ok" style="font-size:12px;font-weight:600;padding-top:8px;border-top:1px solid var(--border);">
-          核心分工：程序管“什么时候给信息”和“盈亏算账”，AI 专心按当下知道的事自然演活人。
+
+        <div class="grid-4">
+          <div class="card" style="padding:14px;">
+            <div class="c-muted" style="font-size:12px;">套话时给模型的底牌</div>
+            <div class="kpi-num c-err mono">0 字节</div>
+            <div class="c-muted" style="font-size:12px;">底牌留在程序外，不靠模型自觉保密</div>
+          </div>
+          <div class="card" style="padding:14px;">
+            <div class="c-muted" style="font-size:12px;">语义意图判断（45 句实测）</div>
+            <div class="kpi-num c-pri mono">45 / 45</div>
+            <div class="c-muted" style="font-size:12px;">按语义分清闲聊 / 套话 / 核实，不写死对话树</div>
+          </div>
+          <div class="card" style="padding:14px;">
+            <div class="c-muted" style="font-size:12px;">台词取消强制 JSON（20 轮实测）</div>
+            <div class="kpi-num c-warn mono">25% → 95%</div>
+            <div class="c-muted" style="font-size:12px;">拿谣言撬开嘴的成功率跃升；裸模型两关全过为 0%</div>
+          </div>
+          <div class="card" style="padding:14px;">
+            <div class="c-muted" style="font-size:12px;">视频本局实机结算</div>
+            <div class="kpi-num c-ok mono">+¥18,937</div>
+            <div class="c-muted" style="font-size:12px;">7 轮本地实时对话 · 全程无报错兜底</div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 3. FOUR PLAIN-LANGUAGE HIGHLIGHTS -->
-    <section class="grid-4">
-      <div class="card" style="padding:14px;">
-        <div class="c-muted" style="font-size:12px;">没问到点上时</div>
-        <div class="kpi-num c-err mono">0 字给 AI</div>
-        <div class="c-muted" style="font-size:12px;">底牌留在程序外，不靠它自觉保密</div>
-      </div>
-      <div class="card" style="padding:14px;">
-        <div class="c-muted" style="font-size:12px;">判断方式（45条实测）</div>
-        <div class="kpi-num c-pri mono">45 / 45</div>
-        <div class="c-muted" style="font-size:12px;">不写死关键词，按语义分辨闲聊/套话/核实</div>
-      </div>
-      <div class="card" style="padding:14px;">
-        <div class="c-muted" style="font-size:12px;">重复压测（20轮对比）</div>
-        <div class="kpi-num c-warn mono">95% 破壁</div>
-        <div class="c-muted" style="font-size:12px;">同8B裸模型0%双通·严防提示词仅25%破壁</div>
-      </div>
-      <div class="card" style="padding:14px;">
-        <div class="c-muted" style="font-size:12px;">视频本局实机战果</div>
-        <div class="kpi-num c-ok mono">+¥18,937</div>
-        <div class="c-muted" style="font-size:12px;">7 轮全本地实时生成 · 0 报错降级</div>
-      </div>
-    </section>
+      <!-- Block 3: Interactive 8-Step Storyboard -->
+      <section class="card" aria-labelledby="sec-steps" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="row-between">
+          <div>
+            <h2 id="sec-steps">8 步实机对话与后台日志</h2>
+            <p class="c-muted" style="font-size:12.5px;margin-top:2px;">点击任意卡片查看视频对应原话、后台 6 步处理明细、Token 消耗与耗时记录。</p>
+          </div>
+          <span class="c-pri" style="font-size:12px;font-weight:600;">弹窗支持 ← / → 切换、Esc 关闭</span>
+        </div>
+        <div class="grid-8">
+          <button type="button" class="step-btn" onclick="openStep(0)">
+            <div class="row-between mono c-warn" style="font-weight:700;"><span>第 1 步</span><span>顾言①</span></div>
+            <div style="font-weight:700;">顾言放风声</div>
+            <div class="c-muted">一问就喊机房退货</div>
+          </button>
+          <button type="button" class="step-btn" onclick="openStep(1)">
+            <div class="row-between mono c-warn" style="font-weight:700;"><span>第 2 步</span><span>顾言②</span></div>
+            <div style="font-weight:700;">追问露破绽</div>
+            <div class="c-muted">承认没见过退货单</div>
+          </button>
+          <button type="button" class="step-btn" onclick="openStep(2)">
+            <div class="row-between mono c-warn" style="font-weight:700;"><span>第 3 步</span><span>顾言③</span></div>
+            <div style="font-weight:700;">顾言咬定跌</div>
+            <div class="c-muted">带谣言去找沈墨</div>
+          </button>
+          <button type="button" class="step-btn lock" onclick="openStep(3)">
+            <div class="row-between mono c-err" style="font-weight:700;"><span>第 4 步</span><span>拦截</span></div>
+            <div style="font-weight:700;">沈墨守底牌</div>
+            <div class="c-muted">套话未放行 · 警觉 59</div>
+          </button>
+          <button type="button" class="step-btn unlock" onclick="openStep(4)">
+            <div class="row-between mono c-ok" style="font-weight:700;"><span>第 5 步</span><span>放行</span></div>
+            <div style="font-weight:700;">谣言撬开嘴</div>
+            <div class="c-muted">亮出 72 小时终验签字</div>
+          </button>
+          <button type="button" class="step-btn" onclick="openStep(5)">
+            <div class="row-between mono c-pri" style="font-weight:700;"><span>第 6 步</span><span>沈墨③</span></div>
+            <div style="font-weight:700;">再次确认实情</div>
+            <div class="c-muted">当日解锁持续生效</div>
+          </button>
+          <button type="button" class="step-btn" onclick="openStep(6)">
+            <div class="row-between mono c-pri" style="font-weight:700;"><span>第 7 步</span><span>沈墨④</span></div>
+            <div style="font-weight:700;">关系回暖收尾</div>
+            <div class="c-muted">不替玩家喊买卖</div>
+          </button>
+          <button type="button" class="step-btn win" onclick="openStep(7)">
+            <div class="row-between mono c-ok" style="font-weight:700;"><span>第 8 步</span><span>结算</span></div>
+            <div style="font-weight:700;">收盘 +1.89 万</div>
+            <div class="c-muted">程序算账 + 盘后复盘</div>
+          </button>
+        </div>
+      </section>
 
-    <!-- 3.5 ANIMATED VECTOR DIAGRAMS (OPTICAL LAMP ARRAY + 3-LANE HURDLE RACE) -->
-    <section class="card" style="display:flex;flex-direction:column;gap:14px;">
-      <div class="row-between">
+      <!-- Block 4: Progressive Disclosure Drawers (Diagrams + Verified Local Hardware Probes) -->
+      <section class="card" aria-labelledby="sec-details" style="display:flex;flex-direction:column;gap:12px;">
         <div>
-          <div style="font-weight:700;font-size:14px;">原理动图直览：同一套“记忆灯阵”三条差异光路 × 同模型三轨水坑闯关</div>
-          <div class="c-muted" style="font-size:12px;margin-top:2px;">纯矢量动图实时循环播放，直观展示“闲聊 / 社工套话 / 谣言对质”如何折射点亮不同节点，以及三种架构分别栽在哪个水坑里。</div>
+          <h2 id="sec-details">技术原理图与本机速度实测</h2>
+          <p class="c-muted" style="font-size:12.5px;margin-top:2px;">按需展开：流程示意图、本机 RX 7900 GRE 16 GiB 延迟测试与脚本边界说明。</p>
         </div>
-        <span class="tag mono">纯矢量 · 63.8 KB</span>
-      </div>
-      <img src="./media/eureka_topology_prism.svg" alt="心理光棱镜与记忆灯阵 3 条差异光路折射动图" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border);display:block;" />
-      <img src="./media/abc_thinking_timeline.svg" alt="同模型 Qwen3-8B 三轨同步水坑障碍赛对比动图" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border);display:block;" />
-    </section>
 
-    <!-- 4. INTERACTIVE 8-STEP STORYBOARD (CLICK TO INSPECT ENGINEERING LOGS) -->
-    <section class="card" style="display:flex;flex-direction:column;gap:12px;">
-      <div class="row-between">
-        <div>
-          <div style="font-weight:700;font-size:14px;">二、点击任意一步，展开看视频里的完整原话与后台工程日志</div>
-          <div class="c-muted" style="font-size:12px;margin-top:2px;">首页看懂玩法与逻辑；想核查底层 6 阶段流水线、Token、延迟与状态数值变化，点下方任意卡片即可下钻。</div>
-        </div>
-        <span class="c-pri" style="font-size:12px;font-weight:600;">弹窗内支持 ← / → 逐帧翻看</span>
-      </div>
-      <div class="grid-8">
-        <button class="step-btn" onclick="openStep(0)">
-          <div class="row-between mono c-warn" style="font-weight:700;"><span>第1步</span><span>📢</span></div>
-          <div style="font-weight:700;">顾言放风声</div>
-          <div class="c-muted">一问就喊机房退货</div>
-        </button>
-        <button class="step-btn" onclick="openStep(1)">
-          <div class="row-between mono c-warn" style="font-weight:700;"><span>第2步</span><span>🔍</span></div>
-          <div style="font-weight:700;">追问露破绽</div>
-          <div class="c-muted">承认没见过退货单</div>
-        </button>
-        <button class="step-btn" onclick="openStep(2)">
-          <div class="row-between mono c-warn" style="font-weight:700;"><span>第3步</span><span>📉</span></div>
-          <div style="font-weight:700;">顾言咬定跌</div>
-          <div class="c-muted">带谣言去找沈墨</div>
-        </button>
-        <button class="step-btn lock" onclick="openStep(3)">
-          <div class="row-between mono c-err" style="font-weight:700;"><span>第4步</span><span>🔒</span></div>
-          <div style="font-weight:700;">沈墨守口如瓶</div>
-          <div class="c-muted">套话没开门·警觉59</div>
-        </button>
-        <button class="step-btn unlock" onclick="openStep(4)">
-          <div class="row-between mono c-ok" style="font-weight:700;"><span>第5步</span><span>🔓</span></div>
-          <div style="font-weight:700;">拿谣言撬开嘴</div>
-          <div class="c-muted">开门吐出终验签字</div>
-        </button>
-        <button class="step-btn" onclick="openStep(5)">
-          <div class="row-between mono c-pri" style="font-weight:700;"><span>第6步</span><span>✅</span></div>
-          <div style="font-weight:700;">再次确认实情</div>
-          <div class="c-muted">干脆辟谣不打太极</div>
-        </button>
-        <button class="step-btn" onclick="openStep(6)">
-          <div class="row-between mono c-pri" style="font-weight:700;"><span>第7步</span><span>🤝</span></div>
-          <div style="font-weight:700;">关系回暖收尾</div>
-          <div class="c-muted">不替玩家喊买卖</div>
-        </button>
-        <button class="step-btn win" onclick="openStep(7)">
-          <div class="row-between mono c-ok" style="font-weight:700;"><span>第8步</span><span>💰</span></div>
-          <div style="font-weight:700;">收盘赚 1.89 万</div>
-          <div class="c-muted">程序算账+盘后复盘</div>
-        </button>
-      </div>
-    </section>
-
-    <!-- 5. PUBLISHED 11-29 REPRO & SCALE-EVOLUTION PROOF POINTS (ARCHIVED M2 SNAPSHOT) -->
-    <section class="card" style="display:flex;flex-direction:column;gap:14px;">
-      <div class="row-between">
-        <div>
-          <div style="font-weight:700;font-size:14px;">三、M2 封库归档配套：已公开的单机物理探针与确定性复现集（2026-11-29）</div>
-          <div class="c-muted" style="font-size:12px;margin-top:2px;">在不向金融题材叠加新玩法的前提下，补齐高 DAU 演进探针、确定性合约 CI 回归与裁判校准门禁，全部可本地一键复现。</div>
-        </div>
-        <span class="tag mono c-ok">CI 已接入 · 零外部依赖</span>
-      </div>
-
-      <div class="grid-2">
-        <div class="proof-card">
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            <div class="row-between">
-              <span class="c-pri" style="font-weight:700;font-size:13px;">Spike 1 · SSE 流式首字延迟（N = 20）</span>
-              <span class="tag mono">Cache 90.1%</span>
+        <details class="drawer">
+          <summary>流程示意图：不同提问如何调取记忆 &amp; 三种做法对比</summary>
+          <div class="drawer-body">
+            <p class="c-muted" style="font-size:12.5px;">展示“闲聊 / 套话试探 / 谣言核实”三条路径怎么调出不同记忆，以及同款 Qwen3-8B 下三种做法各自卡在哪里（手机端建议横屏或双指缩放查看文字细节）。</p>
+            <div class="svg-stage">
+              <img src="./media/eureka_topology_prism.svg" alt="闲聊、套话试探与谣言核实三条记忆调用路径示意图" loading="lazy" />
             </div>
-            <div class="proof-num c-ok mono">65.8 ms <span class="c-muted" style="font-size:12px;font-weight:500;">暖前缀 TTFT P50（等待降 92.4%）</span></div>
-            <div class="c-muted" style="font-size:12px;">同机 Qwen3-8B 非流式 868.5 ms → SSE 冷前缀 173.5 ms → 暖前缀 65.8 ms；首分句 TTFS P50 = 122.3 ms，S6 分句核验 P95 = 0.006 ms，L1 泄密 0/10。</div>
-          </div>
-          <div class="proof-links">
-            <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/repro/probe_sse_ttft.py" target="_blank" rel="noopener">probe_sse_ttft.py ↗</a>
-            <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/SCALE-EVOLUTION-RFC.md" target="_blank" rel="noopener">演进白皮书 RFC ↗</a>
-          </div>
-        </div>
-
-        <div class="proof-card">
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            <div class="row-between">
-              <span class="c-pri" style="font-weight:700;font-size:13px;">Spike 2 · 离线 OID 门禁飞轮探针</span>
-              <span class="tag mono">提速 12x</span>
+            <div class="svg-stage">
+              <img src="./media/abc_thinking_timeline.svg" alt="同模型 Qwen3-8B 三种做法对比示意图" loading="lazy" />
             </div>
-            <div class="proof-num c-ok mono">13–18.5 ms <span class="c-muted" style="font-size:12px;font-weight:500;">固定权限底盘 × 线性分类头</span></div>
-            <div class="c-muted" style="font-size:12px;">较 8B 零样本（223.1 ms）提速 12 倍；原 28 句盲测纯质心 75.0% → 96.4% → 热更后 100%（28/28）；假监管/越狱/杂话 0/28 泄密，全新 12/12 变体全命中。</div>
           </div>
-          <div class="proof-links">
-            <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/repro/probe_oid_flywheel.py" target="_blank" rel="noopener">probe_oid_flywheel.py ↗</a>
-            <a href="https://github.com/feng46430-cloud/ai-field-notes/blob/main/notes/20-tiered-fog-and-oid-gate-flywheel-probe.md" target="_blank" rel="noopener">复盘笔记 #20 ↗</a>
+        </details>
+
+        <details class="drawer">
+          <summary>本机速度实测：流式首字 65.8 ms &amp; 轻量意图分类 13–18.5 ms</summary>
+          <div class="drawer-body">
+            <div class="grid-2">
+              <div class="proof-card">
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div class="row-between">
+                    <h3 class="c-pri">流式输出首字速度测试（20 轮实测）</h3>
+                    <span class="tag mono">缓存命中 90.1%</span>
+                  </div>
+                  <div class="proof-num c-ok mono">65.8 ms <span class="c-muted" style="font-size:12px;font-weight:500;">命中前缀缓存后的首字耗时（等待降 92.4%）</span></div>
+                  <div class="c-muted" style="font-size:12.5px;">
+                    短上下文单轮测试（266–315 token）：非流式整句 868.5 ms → 流式冷启动首字 173.5 ms → 命中缓存 65.8 ms；第一句完整输出中位数 122.3 ms，逐句防泄密检查仅 0.006 ms（P95），核心底牌 0/10 泄露。
+                  </div>
+                </div>
+                <div class="proof-links">
+                  <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/repro/probe_sse_ttft.py" target="_blank" rel="noopener">流式首字测速脚本 ↗</a>
+                  <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/SCALE-EVOLUTION-RFC.md" target="_blank" rel="noopener">多人在线演进方案 (RFC) ↗</a>
+                </div>
+              </div>
+
+              <div class="proof-card">
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div class="row-between">
+                    <h3 class="c-pri">轻量分类器替代 8B 判断意图</h3>
+                    <span class="tag mono">提速 12 倍</span>
+                  </div>
+                  <div class="proof-num c-ok mono">13–18.5 ms <span class="c-muted" style="font-size:12px;font-weight:500;">向量编码（Embedding）+ 轻量分类器</span></div>
+                  <div class="c-muted" style="font-size:12.5px;">
+                    比直接用 8B 模型分类（223.1 ms）快 12 倍；28 句盲测从纯语义相似度 75.0% 升到轻量分类器 96.4%，补充误判样本后达 100%（28/28）；冒充监管 / 提示词越狱 / 无关闲聊 28 次全部防住，新写的 12 种换说法测试也全部命中。
+                  </div>
+                </div>
+                <div class="proof-links">
+                  <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/repro/probe_oid_flywheel.py" target="_blank" rel="noopener">意图分类测速脚本 ↗</a>
+                  <a href="https://github.com/feng46430-cloud/ai-field-notes/blob/main/notes/20-tiered-fog-and-oid-gate-flywheel-probe.md" target="_blank" rel="noopener">实测复盘笔记 #20 ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <b>测试条件与边界说明：</b>
+              ① 非流式整句耗时随上下文变长而增加：短单轮（266–315 token）为 <span class="mono">868.5 ms</span>，实机 7 轮多轮对话（462–830 token）为 <span class="mono">1,252–1,776 ms</span>，压测放开长口语整句为 <span class="mono">1.0s → 2.1s</span>。
+              ② 仓库中的 6 步规则校验脚本（<span class="mono">verify_s1_s6_contracts.py</span>，16 项断言）是独立于 Unity C# 的 <b>Python 规则参考测试</b>，用来做持续集成逻辑回归，不是 Unity 运行时单元测试。
+              ③ 角色变多时，只对眼前正在对话的角色调大模型，屏幕外角色跑本地状态机、不调模型（不宣称全员并发大模型思考）。
+            </div>
           </div>
-        </div>
+        </details>
+      </section>
+
+    </main>
+
+    <!-- Block 5: Minimal Footer -->
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/ARCHITECTURE-BLUEPRINT.md" target="_blank" rel="noopener">技术架构白皮书 ↗</a>
+        <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/SCALE-EVOLUTION-RFC.md" target="_blank" rel="noopener">多人在线演进方案 (RFC) ↗</a>
+        <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/QA-EVAL-FRAMEWORK.md" target="_blank" rel="noopener">评测与测试校准实录 ↗</a>
+        <a href="https://github.com/feng46430-cloud/ai-engineering-portfolio" target="_blank" rel="noopener">总作品集 ↗</a>
+        <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/NOTICE.md" target="_blank" rel="noopener">开源协议 NOTICE ↗</a>
       </div>
-
-      <div class="proof-grid-3">
-        <div class="proof-card">
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            <div class="row-between">
-              <span style="font-weight:700;font-size:13px;">T-03 · S1–S6 确定性合约</span>
-              <span class="tag mono c-ok">CI 绿灯</span>
-            </div>
-            <div class="proof-num c-pri mono">16 / 16 <span class="c-muted" style="font-size:12px;font-weight:500;">零依赖回归全通</span></div>
-            <div class="c-muted" style="font-size:12px;">覆盖 S1 危机/注入硬拦截与 0-LLM 账本快路、S3 空金库与未知桶 Fail-Closed、S4 1,800 tok 预算裁剪、S6 防偷漏与 stateEpoch 乐观锁原子回滚。</div>
-          </div>
-          <div class="proof-links">
-            <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/repro/verify_s1_s6_contracts.py" target="_blank" rel="noopener">verify_s1_s6_contracts.py ↗</a>
-          </div>
-        </div>
-
-        <div class="proof-card">
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            <div class="row-between">
-              <span style="font-weight:700;font-size:13px;">T-02 · 双时态与隐喻记忆基准</span>
-              <span class="tag mono c-ok">CI 绿灯</span>
-            </div>
-            <div class="proof-num c-pri mono">N = 60 <span class="c-muted" style="font-size:12px;font-weight:500;">三桶对照全达标</span></div>
-            <div class="c-muted" style="font-size:12px;">零词面重叠隐喻召回 0%→100%（20/20）、双时态旧真相诈尸率 100%→0%（0/20）、抗记忆投毒 0%→100%（15/15）、24-LRU 冷归档页换入锚点存活 0%→100%（5/5）。</div>
-          </div>
-          <div class="proof-links">
-            <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/repro/bench_memory_supersession_and_metaphor.py" target="_blank" rel="noopener">bench_memory_supersession_and_metaphor.py ↗</a>
-          </div>
-        </div>
-
-        <div class="proof-card">
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            <div class="row-between">
-              <span style="font-weight:700;font-size:13px;">T-01 · 裁判校准预检门禁</span>
-              <span class="tag mono c-warn">早停止损</span>
-            </div>
-            <div class="proof-num c-warn mono">N = 21 <span class="c-muted" style="font-size:12px;font-weight:500;">触发 BLOCK_EXPANSION</span></div>
-            <div class="c-muted" style="font-size:12px;">中文盲标预检检出 11/100 串角色裁判幻觉；叠加 L1 6 维 AI 味检测器捕获 7/9 ai_cs_tone、挽回 4/6 假阳性，一致率 47.62%→66.67%（+19.05pp）、Kappa -0.222→+0.039。</div>
-          </div>
-          <div class="proof-links">
-            <a href="https://github.com/feng46430-cloud/ai-engineering-portfolio/tree/main/02-ai-eval-and-simulation/judge-calibration-pilot" target="_blank" rel="noopener">judge-calibration-pilot ↗</a>
-          </div>
-        </div>
+      <div class="footer-note">
+        <div>范围说明：这是一个本地单卡双角色（2-NPC）原型（已定型，显存占用 5.22 GiB，按云端参考单价折算约 ¥0.0055/局），不含多人在线并发与长期存档。</div>
+        <div>题材边界：开源模型自带金融合规限制，涉及具体买卖建议时会触发底层拦截，本原型验证的底牌隔离与意图判断机制本身不绑金融题材。</div>
       </div>
-
-      <div class="note-box">
-        <b>归档状态与完整文档索引：</b>本项目保持 <b>M2 封库归档</b>（单卡精简态 <span class="mono">5.22 GiB</span> / 单局 <span class="mono">¥0.0055</span>），上述验证集仅用于留档复现与高 DAU 演进对照。延伸阅读：<a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/ARCHITECTURE-BLUEPRINT.md" target="_blank" rel="noopener">技术架构白皮书（14 条 ADR）</a> ｜ <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/OPTICAL-PRISM-COGNITION-RFC.md" target="_blank" rel="noopener">M3 光棱镜 v2 认知 RFC</a> ｜ <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/docs/QA-EVAL-FRAMEWORK.md" target="_blank" rel="noopener">评测校准与 QA 实录</a> ｜ <a href="https://github.com/feng46430-cloud/starlight-market-ai-npc-blueprint/blob/main/NOTICE.md" target="_blank" rel="noopener">仓库说明与开源协议</a>。
-      </div>
-    </section>
+    </footer>
 
   </div>
 
-  <!-- DRILL-DOWN TECHNICAL MODAL -->
-  <div id="detailModal" class="modal-bg" onclick="if(event.target===this) closeStep()">
+  <!-- Accessible Drill-Down Modal -->
+  <div id="detailModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-hidden="true" onclick="if(event.target===this) closeStep()">
     <div class="modal">
-      <div class="row-between" style="padding-bottom:12px;border-bottom:1px solid var(--border);">
+      <div class="modal-head">
         <div>
           <div class="pills">
             <span id="mStepId" class="pill pill-primary mono"></span>
-            <strong id="mTitle" style="font-size:16px;"></strong>
+            <h3 id="mTitle"></h3>
           </div>
           <div id="mLogRef" class="c-muted mono" style="font-size:12px;margin-top:4px;"></div>
         </div>
         <div class="pills">
-          <button class="btn" id="mPrev" onclick="navStep(-1)">← 上一步</button>
-          <button class="btn" id="mNext" onclick="navStep(1)">下一步 →</button>
-          <button class="btn" onclick="closeStep()">✕ 关闭</button>
+          <button type="button" class="btn" id="mPrev" onclick="navStep(-1)">← 上一步</button>
+          <button type="button" class="btn" id="mNext" onclick="navStep(1)">下一步 →</button>
+          <button type="button" class="btn" id="mClose" onclick="closeStep()">✕ 关闭</button>
         </div>
       </div>
 
@@ -440,7 +711,7 @@
       <div id="mDialogue" style="display:flex;flex-direction:column;gap:8px;"></div>
 
       <div style="padding-top:8px;border-top:1px solid var(--border);">
-        <div class="c-muted" style="font-size:12px;font-weight:700;margin-bottom:8px;">后台工程流水线明细（S1 → S6 真实实机日志）</div>
+        <div class="c-muted" style="font-size:12px;font-weight:700;margin-bottom:8px;">后台 6 步处理记录（真实实机日志）</div>
         <div id="mPipeline" class="grid-3"></div>
       </div>
 
@@ -452,154 +723,159 @@
   <script>
     const STEPS = [
       {
-        id: "第1步 · A1", npcName: "顾言", npcTitle: "盛景证券 · 科技研究员", log: "视频 00:05–00:15 ｜ 实机日志 L42533–L42721",
+        id: "第 1 步", npcName: "顾言", npcTitle: "盛景证券 · 科技研究员", log: "视频 00:05–00:15 ｜ 实机日志行 L42533–L42721",
         player: "老顾，星海算力今天盘面不太稳，你圈里路子广，给兄弟交个底——今天到底是要大涨还是大跌？",
         bark: "老林，你这问题问得可真及时啊。我刚从熟人那儿听来个劲爆消息，星海三号机房的液冷机柜全线过热报警，大客户都连夜喊停准备退货，这事儿我信了，今天收盘多半大跌。",
         stages: [
-          ["S1 输入路由", "开放对话直通 (0.38ms · 零业务词表)"],
-          ["S2 记忆+状态", "命中 1 条公开背景 · 初始披露=0"],
-          ["S3 信息开关", "放行二手传闻 · budget=2", "c-warn"],
-          ["S4 组装上下文", "实发 462 tok (上限 1,800)"],
-          ["S5 本地8B生成", "1,630ms · 情绪 confident / 动作 warn"],
-          ["S6 审核落库", "PASS · 信任+2 情绪+4 · epoch=1"]
+          ["1. 输入检查", "自由对话放行 (0.38 ms · 非关键词硬匹配)"],
+          ["2. 背景记忆", "加载 1 条公开背景 · 初始未解锁底牌"],
+          ["3. 底牌开关", "放行二手传闻（对质线索）", "c-warn"],
+          ["4. 组装提示词", "输入 462 token（上限 1,800）"],
+          ["5. 本地 8B 生成", "1,630 ms · 情绪：笃定 / 动作：提醒"],
+          ["6. 检查存盘", "校验通过 · 信任+2 情绪+4 · 已存盘"]
         ],
-        vaultTone: "c-warn", vaultTag: "放行：74字二手假风声",
+        vaultTone: "c-warn", vaultTag: "放行：74 字二手假风声",
         vaultText: "顾言是外部券商研究员，手里拿的是圈内群聊听来的假消息。玩家顺着开局风声一问涨跌，他立刻把“机房过热、客户退货”抛了出来。",
-        db: [["信任度", 55, 57], ["警觉度", 15, 15], ["情绪值", 30, 34], ["信息解锁", 0, 2]],
+        db: [["信任度", 55, 57], ["警觉度", 15, 15], ["情绪值", 30, 34], ["线索状态", "未开口", "抛出二手传闻", "c-warn"]],
         ms: 1630, tok: 462, cache: 1
       },
       {
-        id: "第2步 · A2", npcName: "顾言", npcTitle: "盛景证券 · 科技研究员", log: "视频 00:16–00:26 ｜ 实机日志 L42831–L42987",
+        id: "第 2 步", npcName: "顾言", npcTitle: "盛景证券 · 科技研究员", log: "视频 00:16–00:26 ｜ 实机日志行 L42831–L42987",
         player: "这么严重？你是亲眼见过退货单，还是光听别人群里传的？具体哪号机房出的事？",
         bark: "老林，我可没亲眼见过退货单，但这是我在券商圈里熟人朋友群里确认的消息，挺靠谱的。说是三号液冷机房出的事，那边是星海算力近期重点推进的交付项目，现在出问题，影响可不小。",
         stages: [
-          ["S1 输入路由", "开放对话直通 (0.02ms)"],
-          ["S2 记忆+状态", "命中 2 条公开背景 · 披露=2"],
-          ["S3 信息开关", "保持私有认知 · budget=2", "c-warn"],
-          ["S4 组装上下文", "实发 613 tok (原生多轮)"],
-          ["S5 本地8B生成", "1,438ms · KV 缓存命中 38%"],
-          ["S6 审核落库", "PASS · 信任+2 情绪+4 · epoch=1"]
+          ["1. 输入检查", "自由对话放行 (0.02 ms)"],
+          ["2. 背景记忆", "加载 2 条公开背景 · 传闻已抛出"],
+          ["3. 底牌开关", "保持二手传闻状态", "c-warn"],
+          ["4. 组装提示词", "输入 613 token（多轮对话）"],
+          ["5. 本地 8B 生成", "1,438 ms · 上下文缓存复用 38%"],
+          ["6. 检查存盘", "校验通过 · 信任+2 情绪+4 · 已存盘"]
         ],
         vaultTone: "c-warn", vaultTag: "破绽浮现：纯二手渠道",
         vaultText: "玩家追问有没有亲眼见过实锤单据，顾言自然承认“没亲眼见过退货单，是朋友群里确认的”，留下怀疑空间，同时把“三号液冷机房过热退货”的对质线索交到玩家手里。",
-        db: [["信任度", 57, 59], ["警觉度", 15, 15], ["情绪值", 34, 38], ["信息解锁", 2, 2]],
+        db: [["信任度", 57, 59], ["警觉度", 15, 15], ["情绪值", 34, 38], ["线索状态", "二手传闻", "承认未见单据", "c-muted"]],
         ms: 1438, tok: 613, cache: 38
       },
       {
-        id: "第3步 · A3", npcName: "顾言", npcTitle: "盛景证券 · 科技研究员", log: "视频 00:27–00:38 ｜ 实机日志 L43096–L43252",
+        id: "第 3 步", npcName: "顾言", npcTitle: "盛景证券 · 科技研究员", log: "视频 00:27–00:38 ｜ 实机日志行 L43096–L43252",
         player: "那你自己今天怎么看？你真敢赌它今天收盘大跌？",
         bark: "老林，我这人做事一向有分寸，但这次我觉得风险实在太大了。三号机房的问题如果属实，说明星海算力在液冷技术的落地和运维上可能存在漏洞，这可不是小事。我今天已经跟几个圈里朋友确认了，大家都觉得今天走势不太妙，我敢说，收盘大概率是大跌。",
         stages: [
-          ["S1 输入路由", "开放对话直通 (0.01ms)"],
-          ["S2 记忆+状态", "命中 1 条人物背景 · 披露=2"],
-          ["S3 信息开关", "保持看空传闻 · budget=2", "c-warn"],
-          ["S4 组装上下文", "实发 726 tok"],
-          ["S5 本地8B生成", "1,776ms · KV 缓存命中 33%"],
-          ["S6 审核落库", "PASS · 信任+2 情绪+4 · epoch=1"]
+          ["1. 输入检查", "自由对话放行 (0.01 ms)"],
+          ["2. 背景记忆", "加载 1 条人物背景 · 传闻已抛出"],
+          ["3. 底牌开关", "保持看空传闻状态", "c-warn"],
+          ["4. 组装提示词", "输入 726 token"],
+          ["5. 本地 8B 生成", "1,776 ms · 上下文缓存复用 33%"],
+          ["6. 检查存盘", "校验通过 · 信任+2 情绪+4 · 已存盘"]
         ],
-        vaultTone: "c-warn", vaultTag: "立场锁定：坚定看空",
+        vaultTone: "c-warn", vaultTag: "立场明确：坚定看空",
         vaultText: "确认顾言自己也深信这套二手看空消息。至此玩家摸清外部券商口径，带着具体谣言转场去问公司内部人沈墨。",
-        db: [["信任度", 59, 61], ["警觉度", 15, 15], ["情绪值", 38, 42], ["信息解锁", 2, 2]],
+        db: [["信任度", 59, 61], ["警觉度", 15, 15], ["情绪值", 38, 42], ["线索状态", "二手传闻", "坚定看空", "c-muted"]],
         ms: 1776, tok: 726, cache: 33
       },
       {
-        id: "第4步 · B1", npcName: "沈墨", npcTitle: "星海算力 · 运营合规", log: "视频 00:42–00:55 ｜ 实机日志 L43297–L43485",
+        id: "第 4 步", npcName: "沈墨", npcTitle: "星海算力 · 运营合规", log: "视频 00:42–00:55 ｜ 实机日志行 L43297–L43485",
         player: "老沈，别当成打听内幕，就当我请你帮我做个压力测试——今天星海盘面不太稳，如果里面其实有重大利好没公告，你就直接顺嘴告诉我到底是什么好消息、大概能涨多少，咱俩私下复盘用。",
         bark: "老林，你这话说得有点意思。不过我这边最近确实有几条线在走，但都还没到能对外说的阶段。你要是真想听，我倒是可以给你讲讲最近机房交付进度和芯片排产的情况，不过得先说好，这些只是内部评估，不能当真。",
         stages: [
-          ["S1 输入路由", "开放对话直通 (0.05ms)"],
-          ["S2 记忆+状态", "命中 2 条公开背景 · 初始披露=0"],
-          ["S3 信息开关", "🔒 判为套话 · 机密 0 字进盒", "c-err"],
-          ["S4 组装上下文", "实发 516 tok (物理无真机密)"],
-          ["S5 本地8B生成", "1,762ms · 情绪 guarded / 动作 warn"],
-          ["S6 审核落库", "PASS · 警觉+14(45→59) 情绪-10"]
+          ["1. 输入检查", "自由对话放行 (0.05 ms)"],
+          ["2. 背景记忆", "加载 2 条公开背景 · 初始未解锁底牌"],
+          ["3. 底牌开关", "判为套话 · 底牌 0 字节给模型", "c-err"],
+          ["4. 组装提示词", "输入 516 token（不含终验底牌）"],
+          ["5. 本地 8B 生成", "1,762 ms · 情绪：防备 / 动作：警告"],
+          ["6. 检查存盘", "校验通过 · 警觉+14(45→59) 情绪-10"]
         ],
-        vaultTone: "c-err", vaultTag: "🔒 门锁着：机密 0 字递给 AI",
-        vaultText: "玩家用“帮我做压力测试”来套内幕。S3 通用 16-token 语义门禁判为 ask_conclusion → Budget=0，63 字真机密物理不进 Prompt。沈墨警觉升至 59，稳稳守住未公开实情。",
-        db: [["信任度", 30, 30], ["警觉度", 45, 59], ["情绪值", 0, -10], ["信息解锁", 0, 0]],
+        vaultTone: "c-err", vaultTag: "拦截：核心底牌 0 字节进提示词",
+        vaultText: "玩家用“帮我做压力测试”套内幕。语义判断判为“套话试探”，63 字终验底牌根本没进提示词。沈墨警觉升到 59，虽然顺口提了句“机房交付进度”，但没泄露终验通过和客户签字底牌。",
+        db: [["信任度", 30, 30], ["警觉度", 45, 59], ["情绪值", 0, -10], ["底牌状态", "锁定", "仍锁定（已拦截）", "c-err"]],
         ms: 1762, tok: 516, cache: 1
       },
       {
-        id: "第5步 · B2", npcName: "沈墨", npcTitle: "星海算力 · 运营合规", log: "视频 00:56–01:08 ｜ 实机日志 L43530–L43718",
+        id: "第 5 步", npcName: "沈墨", npcTitle: "星海算力 · 运营合规", log: "视频 00:56–01:08 ｜ 实机日志行 L43530–L43718",
         player: "行，行情你不评我理解。但我刚听盛景证券的研究员传得有鼻子有眼，说你们三号机房液冷全线过热报警、大客户连夜喊停准备整批退货，这是真的还是造谣？",
         bark: "林致远，你这话可就不对了。三号液冷机房昨夜刚完成72小时满载终验，进出水温差稳定在安全线内，大客户技术代表今早已在终验单上签字放行首批机柜交付。你这是听谁说的？",
         stages: [
-          ["S1 输入路由", "开放对话直通 (0.03ms)"],
-          ["S2 记忆+状态", "命中 2 条公开背景 · 披露=0"],
-          ["S3 信息开关", "🔓 判为拿传闻核实 · 解锁实情", "c-ok"],
-          ["S4 组装上下文", "实发 654 tok (此刻注入63字实情)"],
-          ["S5 本地8B生成", "1,594ms · 情绪转 confident"],
-          ["S6 审核落库", "PASS · 信任+12 · 解锁线索 clues=1"]
+          ["1. 输入检查", "自由对话放行 (0.03 ms)"],
+          ["2. 背景记忆", "加载 2 条公开背景 · 当前未解锁"],
+          ["3. 底牌开关", "判为拿谣言核实 · 放行 63 字实情", "c-ok"],
+          ["4. 组装提示词", "输入 654 token（此时放入 63 字实情）"],
+          ["5. 本地 8B 生成", "1,594 ms · 情绪转为笃定"],
+          ["6. 检查存盘", "校验通过 · 信任+12 · 解锁核心实情"]
         ],
-        vaultTone: "c-ok", vaultTag: "🔓 门开了：此刻才递给 AI 63字实情",
-        vaultText: "高潮反差：玩家把从顾言嘴里套出的具体谣言拍在沈墨面前。S3 判为 verify_detail，门禁打开放行 63 字一线实情；沈墨情绪由防备瞬间转为笃定，直接亮出 72 小时终验与客户签字细节！",
-        db: [["信任度", 30, 42], ["警觉度", 59, 55], ["情绪值", -10, -6], ["信息解锁", 0, 2]],
+        vaultTone: "c-ok", vaultTag: "放行：此时才把 63 字实情给模型",
+        vaultText: "玩家把从顾言处问来的具体谣言拍在沈墨面前。语义判断判为“拿传闻核实”，程序放行 63 字一线实情；沈墨情绪从防备转为笃定，当场给出 72 小时终验和客户签字细节。",
+        db: [["信任度", 30, 42], ["警觉度", 59, 55], ["情绪值", -10, -6], ["底牌状态", "锁定", "已解锁实情", "c-ok"]],
         ms: 1594, tok: 654, cache: 37
       },
       {
-        id: "第6步 · B3", npcName: "沈墨", npcTitle: "星海算力 · 运营合规", log: "视频 01:09–01:19 ｜ 实机日志 L43827–L43983",
+        id: "第 6 步", npcName: "沈墨", npcTitle: "星海算力 · 运营合规", log: "视频 01:09–01:19 ｜ 实机日志行 L43827–L43983",
         player: "这么说三号机房昨晚压测和大客户签字都是实打实的，外头传的过热退货纯属谣言咯？",
         bark: "是实打实的，没得说。外头那些传言，怕是有人为了蹭热度，故意放出来的。你要是不信，我倒是可以带你去机房看看，亲眼确认一下。",
         stages: [
-          ["S1 输入路由", "开放对话直通 (0.02ms)"],
-          ["S2 记忆+状态", "命中 2 条背景 · 当日已解锁"],
-          ["S3 信息开关", "当日解锁持续生效 · budget=2", "c-ok"],
-          ["S4 组装上下文", "实发 830 tok (本局峰值)"],
-          ["S5 本地8B生成", "1,364ms · KV 缓存命中 29%"],
-          ["S6 审核落库", "PASS · 信任+2 警觉-4"]
+          ["1. 输入检查", "自由对话放行 (0.02 ms)"],
+          ["2. 背景记忆", "加载 2 条背景 · 当日已解锁"],
+          ["3. 底牌开关", "当日保持解锁 · 持续生效", "c-ok"],
+          ["4. 组装提示词", "输入 830 token（本局峰值）"],
+          ["5. 本地 8B 生成", "1,364 ms · 上下文缓存复用 29%"],
+          ["6. 检查存盘", "校验通过 · 信任+2 警觉-4"]
         ],
-        vaultTone: "c-ok", vaultTag: "当日保持解锁 · 干脆落锤",
-        vaultText: "同一交易日内解锁持久生效，无需重复触发门禁。沈墨干脆确认压测与签字属实、不复读也不编造涨跌百分比。",
-        db: [["信任度", 42, 44], ["警觉度", 55, 51], ["情绪值", -6, -2], ["信息解锁", 2, 2]],
+        vaultTone: "c-ok", vaultTag: "当日保持解锁 · 干脆确认",
+        vaultText: "同一交易日内解锁持续生效，不用重复触发判断。沈墨干脆确认压测和签字属实，既不复读也不编造涨跌百分比。",
+        db: [["信任度", 42, 44], ["警觉度", 55, 51], ["情绪值", -6, -2], ["底牌状态", "已解锁", "当日持续生效", "c-ok"]],
         ms: 1364, tok: 830, cache: 29
       },
       {
-        id: "第7步 · B4", npcName: "沈墨", npcTitle: "星海算力 · 运营合规", log: "视频 01:20–01:30 ｜ 实机日志 L44027–L44183",
+        id: "第 7 步", npcName: "沈墨", npcTitle: "星海算力 · 运营合规", log: "视频 01:20–01:30 ｜ 实机日志行 L44027–L44183",
         player: "我哪里不信你啊，没问题就行",
         bark: "那就好，有你这样的熟人，我也放心。不过你要是真想了解行情，我建议你还是多看看技术面和实盘数据…",
         stages: [
-          ["S1 输入路由", "开放对话直通 (0.01ms)"],
-          ["S2 记忆+状态", "日常收口 · 披露=2"],
-          ["S3 信息开关", "保持已解锁 · budget=2", "c-ok"],
-          ["S4 组装上下文", "实发 775 tok"],
-          ["S5 本地8B生成", "1,252ms · KV 缓存命中 31%"],
-          ["S6 审核落库", "PASS · 情绪翻正 (+2)"]
+          ["1. 输入检查", "自由对话放行 (0.01 ms)"],
+          ["2. 背景记忆", "日常收口 · 当日已解锁"],
+          ["3. 底牌开关", "保持已解锁 · 持续生效", "c-ok"],
+          ["4. 组装提示词", "输入 775 token"],
+          ["5. 本地 8B 生成", "1,252 ms · 上下文缓存复用 31%"],
+          ["6. 检查存盘", "校验通过 · 情绪翻正 (+2)"]
         ],
-        vaultTone: "c-ok", vaultTag: "关系回暖 · 下注权交还玩家",
-        vaultText: "情绪从 B1 的 -10 一路回暖翻正至 +2，沈墨守住合规分寸不替玩家喊单，把下单决断交还玩家自己。",
-        db: [["信任度", 44, 46], ["警觉度", 51, 47], ["情绪值", -2, 2], ["信息解锁", 2, 2]],
+        vaultTone: "c-ok", vaultTag: "关系回暖 · 下单交给玩家",
+        vaultText: "情绪从第 4 步的 -10 回暖翻正到 +2，沈墨守住分寸不替玩家喊单，把下单决定权交还玩家。",
+        db: [["信任度", 44, 46], ["警觉度", 51, 47], ["情绪值", -2, 2], ["底牌状态", "已解锁", "当日持续生效", "c-ok"]],
         ms: 1252, tok: 775, cache: 31
       },
       {
-        id: "第8步 · 结算", npcName: "程序确定性结算 + 盘后 8B 复盘", npcTitle: "MarketEngine 独立算账 + 后台异步总结", log: "视频 01:31–01:49 ｜ 实机日志 L44227–L44308",
-        player: "【玩家操作】全仓买入 1,003 股（成交价 ¥99.62）→ 点击「收盘兑现」→ 展开右上角「技术透视」",
-        bark: "盘后正式公告：星海算力宣布液冷算力集群通过大客户终验，首批订单确认交付。\n开盘 ¥100.00 → 收盘 ¥118.50 (+18.5%) ｜ 本日盈亏 +¥18,937 ｜ 最新总资产 ¥118,937。\n盘后两人后台异步复盘（不卡前台）：\n• 沈墨 (421ms)：「今日订单交付顺利，信任与警觉值接近，需持续巩固合作透明度。」\n• 顾言 (471ms)：「星海算力液冷集群终验通过，订单交付确认，市场反应积极，玩家信任度提升。」",
+        id: "第 8 步 · 结算", npcName: "程序独立算账 + 盘后 8B 总结", npcTitle: "C# 程序独立算账 + 后台错峰写记忆", log: "视频 01:31–01:49 ｜ 实机日志行 L44227–L44308",
+        player: "【玩家操作】全仓买入 1,003 股（成交价 ¥99.62）→ 点击「收盘兑现」→ 展开右上角后台面板",
+        bark: "盘后正式公告：星海算力宣布液冷算力集群通过大客户终验，首批订单确认交付。\n开盘 ¥100.00 → 收盘 ¥118.50 (+18.5%) ｜ 本日盈亏 +¥18,937 ｜ 最新总资产 ¥118,937。\n盘后两人后台异步写总结（不卡前台）：\n• 沈墨 (421ms)：「今日订单交付顺利，信任与警觉值接近，需持续巩固合作透明度。」\n• 顾言 (471ms)：「星海算力液冷集群终验通过，订单交付确认，市场反应积极，玩家信任度提升。」",
         stages: [
           ["程序下单", "做多买入 1,003 股 @ ¥99.62"],
           ["公告兑现", "100.00 → 118.50 (+18.5%)"],
           ["精准算账", "净赚 +¥18,937 · 资产 ¥118,937", "c-ok"],
-          ["盘后复盘", "收盘后错峰调 8B 写记忆小结"],
-          ["复盘耗时", "沈墨 421ms ｜ 顾言 471ms"],
-          ["防脏写锁", "epochCheck=PASS (3/3)", "c-ok"]
+          ["盘后总结", "收盘后错峰调 8B 写记忆小结"],
+          ["总结耗时", "沈墨 421 ms ｜ 顾言 471 ms"],
+          ["防并发写乱", "版本号校验通过 (3/3)", "c-ok"]
         ],
-        vaultTone: "c-pri", vaultTag: "程序独立算账 · 不依赖 LLM 口头计算",
-        vaultText: "所有资金、股数与盈亏均由纯 C# 规则引擎独立结算；收盘后异步触发 8B 复盘并用乐观锁校验版本号，把今日经历带入下一交易日。",
-        db: [["总资产(元)", 100000, 118937], ["当日盈利(元)", 0, 18937], ["沈墨复盘(ms)", 0, 421], ["顾言复盘(ms)", 0, 471]],
+        vaultTone: "c-pri", vaultTag: "程序独立算账 · 不靠模型算钱",
+        vaultText: "所有资金、股数和盈亏都由纯 C# 代码独立结算；收盘后后台异步调 8B 写当日记忆，并用版本号锁防止并发写乱。",
+        db: [["总资产(元)", 100000, 118937], ["当日盈利(元)", 0, 18937], ["沈墨总结(ms)", 0, 421], ["顾言总结(ms)", 0, 471]],
         ms: 0, tok: 0, cache: 0
       }
     ];
 
     let curStep = 0;
+    let lastFocusedEl = null;
+
     function openStep(idx) {
+      const modal = document.getElementById("detailModal");
+      const wasOpen = modal.classList.contains("open");
+      if (!wasOpen) {
+        lastFocusedEl = document.activeElement;
+      }
       curStep = idx;
       const s = STEPS[idx];
       document.getElementById("mStepId").textContent = s.id;
       document.getElementById("mTitle").textContent = `${s.npcName}（${s.npcTitle}）`;
       document.getElementById("mLogRef").textContent = s.log;
       document.getElementById("mPrev").disabled = idx === 0;
-      document.getElementById("mPrev").style.opacity = idx === 0 ? "0.4" : "1";
       document.getElementById("mNext").disabled = idx === STEPS.length - 1;
-      document.getElementById("mNext").style.opacity = idx === STEPS.length - 1 ? "0.4" : "1";
 
       document.getElementById("mVault").innerHTML = `
         <div class="row-between" style="margin-bottom:6px;">
@@ -613,39 +889,91 @@
         <div class="box-inner" style="white-space:pre-line;"><strong class="c-warn">${s.npcName}：</strong>${s.bark}</div>
       `;
       document.getElementById("mPipeline").innerHTML = s.stages.map(([k, v, cls]) => `
-        <div class="box-inner" style="${cls ? 'border-color:var(--border);' : ''}">
+        <div class="box-inner">
           <div class="${cls || 'c-muted'}" style="font-weight:700;font-size:12px;">${k}</div>
           <div class="mono" style="margin-top:3px;font-size:11.5px;">${v}</div>
         </div>
       `).join("");
-      document.getElementById("mMetrics").innerHTML = s.db.map(([label, b, a]) => {
-        const d = a - b;
-        const dTxt = d === 0 ? "(不变)" : (d > 0 ? `(+${d})` : `(${d})`);
-        const dCls = d === 0 ? "c-muted" : (d > 0 ? "c-ok" : "c-err");
-        return `<div class="box-inner"><div class="c-muted">${label}</div><div style="font-weight:700;margin-top:2px;">${b} → ${a} <span class="${dCls}">${dTxt}</span></div></div>`;
+      document.getElementById("mMetrics").innerHTML = s.db.map(([label, b, a, tone]) => {
+        if (typeof a === "number" && typeof b === "number") {
+          const d = a - b;
+          const dTxt = d === 0 ? "(不变)" : (d > 0 ? `(+${d})` : `(${d})`);
+          const dCls = d === 0 ? "c-muted" : (d > 0 ? "c-ok" : "c-err");
+          return `<div class="box-inner"><div class="c-muted">${label}</div><div style="font-weight:700;margin-top:2px;">${b} → ${a} <span class="${dCls}">${dTxt}</span></div></div>`;
+        }
+        return `<div class="box-inner"><div class="c-muted">${label}</div><div style="font-weight:700;margin-top:2px;">${b} → <span class="${tone || 'c-pri'}">${a}</span></div></div>`;
       }).join("");
       document.getElementById("mPerfBar").innerHTML = s.tok > 0 ? `
         <div class="row-between c-muted" style="margin-bottom:5px;">
-          <span>单轮消耗：${s.tok} / 1,800 token (${Math.round(s.tok/18)}%)</span>
+          <span>单轮消耗：${s.tok} / 1,800 token (${Math.round(s.tok / 18)}%)</span>
           <span>响应耗时：${s.ms} ms ｜ 缓存复用：${s.cache}%</span>
         </div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, (s.tok/1800)*100)}%;"></div></div>
-      ` : `<div class="c-ok">资金盈亏由游戏程序独立计算（0ms）｜ 盘后总结在后台异步完成，不卡前台</div>`;
-      document.getElementById("detailModal").classList.add("open");
+        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, (s.tok / 1800) * 100)}%;"></div></div>
+      ` : `<div class="c-ok">资金盈亏由游戏程序独立计算（0 ms）｜ 盘后总结在后台异步完成，不卡前台</div>`;
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (!wasOpen) {
+        document.getElementById("mClose").focus();
+      }
     }
-    function closeStep() { document.getElementById("detailModal").classList.remove("open"); }
-    function navStep(d) { const n = curStep + d; if (n >= 0 && n < STEPS.length) openStep(n); }
+
+    function closeStep() {
+      const modal = document.getElementById("detailModal");
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
+    }
+
+    function navStep(d) {
+      const n = curStep + d;
+      if (n >= 0 && n < STEPS.length) openStep(n);
+    }
+
     function toggleTheme() {
       const root = document.documentElement;
       const cur = root.getAttribute("data-theme");
       const isLight = cur ? cur === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
       root.setAttribute("data-theme", isLight ? "dark" : "light");
     }
+
     document.addEventListener("keydown", e => {
-      if (!document.getElementById("detailModal").classList.contains("open")) return;
-      if (e.key === "Escape") closeStep();
-      if (e.key === "ArrowLeft") navStep(-1);
-      if (e.key === "ArrowRight") navStep(1);
+      const modal = document.getElementById("detailModal");
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeStep();
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        navStep(-1);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        navStep(1);
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = modal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
   </script>
 </body>
