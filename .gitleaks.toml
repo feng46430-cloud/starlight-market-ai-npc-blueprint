@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "local-user-path"
+description = "Absolute local user or workspace path"
+regex = '(?i)(?:[A-Za-z]:[\\/](?:Users|Workspace|codex|agy)[\\/]|/Users/[A-Za-z0-9._-]+/)'

@@ -71,7 +71,7 @@ jobs:
                       continue
                   m = secret_re.findall(txt)
                   if m:
-                      errs.append(f'SECRET_OR_PATH:{rel}:{set(m)}')
+                      errs.append(f'SECRET_OR_PATH:{rel}:count={len(m)}')
                   if f.suffix.lower() == '.md':
                       nums = h2_num_re.findall(txt)
                       seen = set()
