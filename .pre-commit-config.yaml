@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks secret scan (staged, redacted)
+        entry: gitleaks git --pre-commit --staged --redact --no-banner
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: lychee
+        name: lychee offline link check
+        entry: lychee --offline --no-progress .
+        language: system
+        pass_filenames: false
+        always_run: true
